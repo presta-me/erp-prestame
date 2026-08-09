@@ -3,7 +3,7 @@ options:
   logStreamingOption: STREAM_ON
 
 substitutions:
-  _SERVICE_NAME: erp-prestame-service
+  _SERVICE_NAME: prestame-erp-service
   _APP_PORT: "8080"
 
 steps:
@@ -25,7 +25,7 @@ steps:
         set -euo pipefail
         IMAGE_TAG=$(cat /workspace/image_tag.txt)
         echo "Building Docker image $$IMAGE_TAG"
-        docker build -t us-central1-docker.pkg.dev/$PROJECT_ID/$$IMAGE_TAG .
+        docker build -f Dockerfile.cloudrun -t us-central1-docker.pkg.dev/$PROJECT_ID/$$IMAGE_TAG .
 
   - name: 'gcr.io/cloud-builders/gcloud'
     id: 'configure-docker-auth'
@@ -65,7 +65,6 @@ steps:
          --update-secrets "$$SECRET_VARS" \
          --region us-central1 \
          --platform managed \
-         --no-allow-unauthenticated \
          --ingress internal \
          --min-instances 0 \
          --max-instances 1 \
