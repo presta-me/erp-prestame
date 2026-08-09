@@ -1,0 +1,165 @@
+.css_medicos_enfpropias_label { }
+.css_medicos_enfpropias_line { }
+.css_medicos_enfpropias_obj { }
+.css_medicos_enffamiliares_label { }
+.css_medicos_enffamiliares_line { }
+.css_medicos_enffamiliares_obj { }
+.css_medicos_psiquiatricos_label { }
+.css_medicos_psiquiatricos_line { }
+.css_medicos_psiquiatricos_obj { }
+.css_medicamentos_label { }
+.css_medicamentos_line { }
+.css_medicamentos_obj { }
+.css_alergias_label { }
+.css_alergias_line { }
+.css_alergias_obj { }
+.css_quirurgicos_label { }
+.css_quirurgicos_line { }
+.css_quirurgicos_obj { }
+.css_traumaticos_label { }
+.css_traumaticos_line { }
+.css_traumaticos_obj { }
+.css_chk_ginob_label { }
+.css_chk_ginob_line { }
+.css_chk_ginob_obj { }
+.css_gine_menarca_label { }
+.css_gine_menarca_line {text-align:left;}
+.css_gine_menarca_obj {text-align:left;}
+.css_gine_ciclos_label { }
+.css_gine_ciclos_line { }
+.css_gine_ciclos_obj { }
+.css_gine_fur_label { }
+.css_gine_fur_line { }
+.css_gine_fur_obj { }
+.css_gine_planifica_label { }
+.css_gine_planifica_line { }
+.css_gine_planifica_obj { }
+.css_gine_sex_activa_label { }
+.css_gine_sex_activa_line {text-align:left;}
+.css_gine_sex_activa_obj {text-align:left;}
+.css_gine_obsevaciones_label { }
+.css_gine_obsevaciones_line { }
+.css_gine_obsevaciones_obj { }
+.css_obs_gestaciones_label { }
+.css_obs_gestaciones_line {text-align:left;}
+.css_obs_gestaciones_obj {text-align:left;}
+.css_obs_partos_label { }
+.css_obs_partos_line {text-align:left;}
+.css_obs_partos_obj {text-align:left;}
+.css_obs_cesareas_label { }
+.css_obs_cesareas_line {text-align:left;}
+.css_obs_cesareas_obj {text-align:left;}
+.css_obs_upn_label { }
+.css_obs_upn_line { }
+.css_obs_upn_obj { }
+.css_obs_hijosvivos_label { }
+.css_obs_hijosvivos_line {text-align:left;}
+.css_obs_hijosvivos_obj {text-align:left;}
+.css_pulmonar_label { }
+.css_pulmonar_line { }
+.css_pulmonar_obj { }
+.css_chk_pulmonar_label { }
+.css_chk_pulmonar_line { }
+.css_chk_pulmonar_obj { }
+.css_otros_fuma_label { }
+.css_otros_fuma_line {text-align:left;}
+.css_otros_fuma_obj {text-align:left;}
+.css_otros_psicoactivas_label { }
+.css_otros_psicoactivas_line { }
+.css_otros_psicoactivas_obj { }
+.css_gastro_label { }
+.css_gastro_line { }
+.css_gastro_obj { }
+.css_endocrino_label { }
+.css_endocrino_line { }
+.css_endocrino_obj { }
+.css_hematologico_label { }
+.css_hematologico_line { }
+.css_hematologico_obj { }
+.css_cardio_label { }
+.css_cardio_line { }
+.css_cardio_obj { }
+.css_renal_label { }
+.css_renal_line { }
+.css_renal_obj { }
+.css_infecciones_label { }
+.css_infecciones_line { }
+.css_infecciones_obj { }
+.css_neuro_label { }
+.css_neuro_line { }
+.css_neuro_obj { }
+.css_anestesico_label { }
+.css_anestesico_line { }
+.css_anestesico_obj { }
+.css_drogas_label { }
+.css_drogas_line { }
+.css_drogas_obj { }
+.css_medicos_ocupacionales_label { }
+.css_medicos_ocupacionales_line { }
+.css_medicos_ocupacionales_obj { }
+.css_opto_quirurgicos_label { }
+.css_opto_quirurgicos_line { }
+.css_opto_quirurgicos_obj { }
+.css_opto_correccion_label { }
+.css_opto_correccion_line { }
+.css_opto_correccion_obj { }
+.css_opto_otros_label { }
+.css_opto_otros_line { }
+.css_opto_otros_obj { }
+.css_hist_alergias_label { }
+.css_hist_alergias_line { }
+.css_hist_alergias_obj { }
+.css_hist_anestesico_label { }
+.css_hist_anestesico_line { }
+.css_hist_anestesico_obj { }
+.css_hist_cardio_label { }
+.css_hist_cardio_line { }
+.css_hist_cardio_obj { }
+.css_hist_drogas_label { }
+.css_hist_drogas_line { }
+.css_hist_drogas_obj { }
+.css_hist_endocrino_label { }
+.css_hist_endocrino_line { }
+.css_hist_endocrino_obj { }
+.css_hist_enffamiliares_label { }
+.css_hist_enffamiliares_line { }
+.css_hist_enffamiliares_obj { }
+.css_hist_enfpropias_label { }
+.css_hist_enfpropias_line {border-width:3px;border-color:#000000;}
+.css_hist_enfpropias_obj {border-width:3px;border-color:#000000;}
+.css_hist_enfpsiquiatricas_label { }
+.css_hist_enfpsiquiatricas_line { }
+.css_hist_enfpsiquiatricas_obj { }
+.css_hist_gastro_label { }
+.css_hist_gastro_line { }
+.css_hist_gastro_obj { }
+.css_hist_hematologico_label { }
+.css_hist_hematologico_line { }
+.css_hist_hematologico_obj { }
+.css_hist_infecciones_label { }
+.css_hist_infecciones_line { }
+.css_hist_infecciones_obj { }
+.css_hist_medicamentos_label { }
+.css_hist_medicamentos_line { }
+.css_hist_medicamentos_obj { }
+.css_hist_neuro_label { }
+.css_hist_neuro_line { }
+.css_hist_neuro_obj { }
+.css_hist_ocupacional_label { }
+.css_hist_ocupacional_line { }
+.css_hist_ocupacional_obj { }
+.css_hist_pulmonar_label { }
+.css_hist_pulmonar_line { }
+.css_hist_pulmonar_obj { }
+.css_hist_qirurgicos_label { }
+.css_hist_qirurgicos_line { }
+.css_hist_qirurgicos_obj { }
+.css_hist_renal_label { }
+.css_hist_renal_line { }
+.css_hist_renal_obj { }
+.css_hist_sustancias_label { }
+.css_hist_sustancias_line { }
+.css_hist_sustancias_obj { }
+.css_hist_traumaticos_label { }
+.css_hist_traumaticos_line { }
+.css_hist_traumaticos_obj { }

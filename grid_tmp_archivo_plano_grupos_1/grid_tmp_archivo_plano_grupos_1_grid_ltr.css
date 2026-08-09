@@ -1,0 +1,12 @@
+.css_linea_negocio_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_linea_negocio_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_articulo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_tipo_articulo_grid_line {vertical-align: top;text-align: right;}
+.css_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;text-align: left;}
+.css_ctrl_inventario_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_ctrl_inventario_grid_line {vertical-align: top;text-align: right;}
+.css_ctrl_existencia_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_ctrl_existencia_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

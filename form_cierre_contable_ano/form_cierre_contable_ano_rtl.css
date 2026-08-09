@@ -1,0 +1,21 @@
+.css_fecha_operacion_label { }
+.css_fecha_operacion_line { }
+.css_fecha_operacion_obj { }
+.css_ano_cierre_label { }
+.css_ano_cierre_line { }
+.css_ano_cierre_obj { }
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_fuente_label { }
+.css_fuente_line {text-align:left;}
+.css_fuente_obj {text-align:left;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_total_debito_label { }
+.css_total_debito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_debito_obj {text-align:left;}
+.css_total_credito_label { }
+.css_total_credito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_credito_obj {text-align:left;}

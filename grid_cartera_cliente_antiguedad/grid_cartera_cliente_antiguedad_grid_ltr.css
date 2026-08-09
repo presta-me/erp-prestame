@@ -1,0 +1,44 @@
+.css_cliente_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cliente_grid_line {vertical-align: top;text-align: left;}
+.css_concepto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_concepto_grid_line {vertical-align: top;text-align: right;}
+.css_id_sucursal_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_sucursal_grid_line {vertical-align: top;text-align: right;}
+.css_centrocost_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centrocost_grid_line {vertical-align: top;text-align: left;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_vence_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_vence_grid_line {vertical-align: top;text-align: center;}
+.css_dife_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_dife_grid_line {vertical-align: top;text-align: right;}
+.css_factura_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_factura_grid_line {vertical-align: top;text-align: left;}
+.css_no_vencida_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_no_vencida_grid_line {text-align: right;}
+.css_no_vencida_sub_tot {text-align: right;}
+.css_no_vencida_tot_ger {text-align: right;}
+.css_mayor_0_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mayor_0_grid_line {text-align: right;}
+.css_mayor_0_sub_tot {text-align: right;}
+.css_mayor_0_tot_ger {text-align: right;}
+.css_mayor_30_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mayor_30_grid_line {text-align: right;}
+.css_mayor_30_sub_tot {text-align: right;}
+.css_mayor_30_tot_ger {text-align: right;}
+.css_mayor_60_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mayor_60_grid_line {text-align: right;}
+.css_mayor_60_sub_tot {text-align: right;}
+.css_mayor_60_tot_ger {text-align: right;}
+.css_mayor_90_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mayor_90_grid_line {text-align: right;}
+.css_mayor_90_sub_tot {text-align: right;}
+.css_mayor_90_tot_ger {text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_grid_line {text-align: right;}
+.css_total_sub_tot {text-align: right;}
+.css_total_tot_ger {text-align: right;}
+.css_usu_ventas_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usu_ventas_grid_line {vertical-align: top;text-align: left;}
+.css_aliado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_aliado_grid_line {vertical-align: top;text-align: right;}

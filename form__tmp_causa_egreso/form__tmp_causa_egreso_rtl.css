@@ -1,0 +1,72 @@
+.css_tipo_egreso_label { }
+.css_tipo_egreso_line {text-align:left;}
+.css_tipo_egreso_obj {text-align:left;}
+.css_total_label { }
+.css_total_line {font-size:15px;color:#1d6520;font-weight:bold;text-align:left;}
+.css_total_obj {text-align:left;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj {width:280px;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_sede_label { }
+.css_sede_line {text-align:left;}
+.css_sede_obj {text-align:left;}
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line { }
+.css_mov_dinamico_obj {width:300px;}
+.css_tercero_label { }
+.css_tercero_line {text-align:left;}
+.css_tercero_obj {text-align:left;width:300px;}
+.css_tercero_2_label { }
+.css_tercero_2_line {text-align:left;}
+.css_tercero_2_obj {text-align:left;width:300px;}
+.css_cant_label { }
+.css_cant_line {font-weight:bold;text-align:left;}
+.css_cant_obj {text-align:left;}
+.css_subtotal_label { }
+.css_subtotal_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_subtotal_obj {text-align:left;}
+.css_iva_label { }
+.css_iva_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_iva_obj {text-align:left;}
+.css_retefuente_label { }
+.css_retefuente_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_retefuente_obj {text-align:left;}
+.css_reteiva_label { }
+.css_reteiva_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_reteiva_obj {text-align:left;}
+.css_reteica_label { }
+.css_reteica_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_reteica_obj {text-align:left;}
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line {text-align:left;}
+.css_tipo_cuenta_obj {text-align:left;width:300px;}
+.css_cuentas_banc_label { }
+.css_cuentas_banc_line {text-align:left;}
+.css_cuentas_banc_obj {text-align:left;width:300px;}
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj {background-color:#DFDFDF;width:280px;}
+.css_estado_label { }
+.css_estado_line { }
+.css_estado_obj { }
+.css_total_debito_label { }
+.css_total_debito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_debito_obj {text-align:left;}
+.css_total_credito_label { }
+.css_total_credito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_credito_obj {text-align:left;}
+.css_caja_egreso_label { }
+.css_caja_egreso_line {text-align:left;}
+.css_caja_egreso_obj {text-align:left;width:300px;}
+.css_det_label { }
+.css_det_line { }
+.css_det_obj { }
+.css_det_cont_label { }
+.css_det_cont_line { }
+.css_det_cont_obj { }

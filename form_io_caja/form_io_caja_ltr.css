@@ -1,0 +1,54 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;}
+.css_tercero_label { }
+.css_tercero_line {text-align:left;}
+.css_tercero_obj {text-align:left;width:320px;}
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_tipo_tercero_label { }
+.css_tipo_tercero_line { }
+.css_tipo_tercero_obj { }
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj { }
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_tot_retefuente_label { }
+.css_tot_retefuente_line {text-align:left;width:150px;}
+.css_tot_retefuente_obj {text-align:left;}
+.css_tot_reteiva_label { }
+.css_tot_reteiva_line {text-align:left;width:150px;}
+.css_tot_reteiva_obj {text-align:left;}
+.css_tot_reteica_label { }
+.css_tot_reteica_line {text-align:left;width:150px;}
+.css_tot_reteica_obj {text-align:left;}
+.css_tot_desc_label { }
+.css_tot_desc_line {text-align:left;width:150px;}
+.css_tot_desc_obj {text-align:left;}
+.css_tot_abono_label { }
+.css_tot_abono_line {text-align:left;width:150px;}
+.css_tot_abono_obj {text-align:left;}
+.css_total_label { }
+.css_total_line {font-size:15px;color:#336600;font-weight:bold;text-align:left;width:150px;}
+.css_total_obj {text-align:left;}
+.css_tot_saldo_label { }
+.css_tot_saldo_line {font-size:15px;color:#FF3300;font-weight:bold;text-align:left;width:150px;}
+.css_tot_saldo_obj {text-align:left;}
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line {text-align:left;}
+.css_tipo_cuenta_obj {text-align:left;}
+.css_caja_detalle_label { }
+.css_caja_detalle_line { }
+.css_caja_detalle_obj { }
+.css_caja_pagos_label { }
+.css_caja_pagos_line { }
+.css_caja_pagos_obj { }
+.css_pagar_label { }
+.css_pagar_line { }
+.css_pagar_obj { }

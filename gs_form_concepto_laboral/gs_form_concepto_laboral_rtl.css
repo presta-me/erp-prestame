@@ -1,0 +1,249 @@
+.css_restricciones_label { }
+.css_restricciones_line {text-align:left;}
+.css_restricciones_obj {text-align:left;}
+.css_obs_restricciones_label { }
+.css_obs_restricciones_line { }
+.css_obs_restricciones_obj { }
+.css_concepto_otro_label { }
+.css_concepto_otro_line { }
+.css_concepto_otro_obj { }
+.css_concepto_medico_label { }
+.css_concepto_medico_line {text-align:left;}
+.css_concepto_medico_obj {text-align:left;}
+.css_observaciones_concepto_label { }
+.css_observaciones_concepto_line { }
+.css_observaciones_concepto_obj { }
+.css_requ_alturas_label { }
+.css_requ_alturas_line {text-align:left;}
+.css_requ_alturas_obj {text-align:left;}
+.css_obs_alturas_label { }
+.css_obs_alturas_line { }
+.css_obs_alturas_obj { }
+.css_requ_confinados_label { }
+.css_requ_confinados_line {text-align:left;}
+.css_requ_confinados_obj {text-align:left;}
+.css_obs_confinados_label { }
+.css_obs_confinados_line { }
+.css_obs_confinados_obj { }
+.css_requ_alimentos_label { }
+.css_requ_alimentos_line {text-align:left;}
+.css_requ_alimentos_obj {text-align:left;}
+.css_obs_alimentos_label { }
+.css_obs_alimentos_line { }
+.css_obs_alimentos_obj { }
+.css_dejar_fumar_label { }
+.css_dejar_fumar_line {text-align:left;}
+.css_dejar_fumar_obj {text-align:left;}
+.css_obs_dejarfumar_label { }
+.css_obs_dejarfumar_line { }
+.css_obs_dejarfumar_obj { }
+.css_habitos_saludables_label { }
+.css_habitos_saludables_line {text-align:left;}
+.css_habitos_saludables_obj {text-align:left;}
+.css_obs_habitos_label { }
+.css_obs_habitos_line { }
+.css_obs_habitos_obj { }
+.css_fortaleci_muscular_label { }
+.css_fortaleci_muscular_line {text-align:left;}
+.css_fortaleci_muscular_obj {text-align:left;}
+.css_obs_fortaleci_label { }
+.css_obs_fortaleci_line { }
+.css_obs_fortaleci_obj { }
+.css_control_peso_label { }
+.css_control_peso_line {text-align:left;}
+.css_control_peso_obj {text-align:left;}
+.css_obs_controlpeso_label { }
+.css_obs_controlpeso_line { }
+.css_obs_controlpeso_obj { }
+.css_acti_fisica_label { }
+.css_acti_fisica_line {text-align:left;}
+.css_acti_fisica_obj {text-align:left;}
+.css_obs_acti_label { }
+.css_obs_acti_line { }
+.css_obs_acti_obj { }
+.css_hacer_deporte_label { }
+.css_hacer_deporte_line {text-align:left;}
+.css_hacer_deporte_obj {text-align:left;}
+.css_obs_deporte_label { }
+.css_obs_deporte_line { }
+.css_obs_deporte_obj { }
+.css_dejar_alcohol_label { }
+.css_dejar_alcohol_line {text-align:left;}
+.css_dejar_alcohol_obj {text-align:left;}
+.css_obs_alcohol_label { }
+.css_obs_alcohol_line { }
+.css_obs_alcohol_obj { }
+.css_dieta_label { }
+.css_dieta_line {text-align:left;}
+.css_dieta_obj {text-align:left;}
+.css_obs_dieta_label { }
+.css_obs_dieta_line { }
+.css_obs_dieta_obj { }
+.css_manejo_medico_label { }
+.css_manejo_medico_line {text-align:left;}
+.css_manejo_medico_obj {text-align:left;}
+.css_obs_manejo_label { }
+.css_obs_manejo_line { }
+.css_obs_manejo_obj { }
+.css_seguimiento_arp_label { }
+.css_seguimiento_arp_line {text-align:left;}
+.css_seguimiento_arp_obj {text-align:left;}
+.css_obs_seguimiento_label { }
+.css_obs_seguimiento_line { }
+.css_obs_seguimiento_obj { }
+.css_remision_eps_label { }
+.css_remision_eps_line {text-align:left;}
+.css_remision_eps_obj {text-align:left;}
+.css_obs_remision_label { }
+.css_obs_remision_line { }
+.css_obs_remision_obj { }
+.css_medias_antivarices_label { }
+.css_medias_antivarices_line {text-align:left;}
+.css_medias_antivarices_obj {text-align:left;}
+.css_obs_medias_label { }
+.css_obs_medias_line { }
+.css_obs_medias_obj { }
+.css_gafas_formuladas_label { }
+.css_gafas_formuladas_line {text-align:left;}
+.css_gafas_formuladas_obj {text-align:left;}
+.css_obs_gafas_label { }
+.css_obs_gafas_line { }
+.css_obs_gafas_obj { }
+.css_correccion_visual_label { }
+.css_correccion_visual_line {text-align:left;}
+.css_correccion_visual_obj {text-align:left;}
+.css_obs_visual_label { }
+.css_obs_visual_line { }
+.css_obs_visual_obj { }
+.css_visual_control_label { }
+.css_visual_control_line {text-align:left;}
+.css_visual_control_obj {text-align:left;}
+.css_obs_visualcontrol_label { }
+.css_obs_visualcontrol_line { }
+.css_obs_visualcontrol_obj { }
+.css_audio_control_label { }
+.css_audio_control_line {text-align:left;}
+.css_audio_control_obj {text-align:left;}
+.css_obs_audiocontrol_label { }
+.css_obs_audiocontrol_line { }
+.css_obs_audiocontrol_obj { }
+.css_espriometria_control_label { }
+.css_espriometria_control_line {text-align:left;}
+.css_espriometria_control_obj {text-align:left;}
+.css_obs_espirometria_label { }
+.css_obs_espirometria_line { }
+.css_obs_espirometria_obj { }
+.css_especialista_label { }
+.css_especialista_line {text-align:left;}
+.css_especialista_obj {text-align:left;}
+.css_obs_especialista_label { }
+.css_obs_especialista_line { }
+.css_obs_especialista_obj { }
+.css_uso_epp_label { }
+.css_uso_epp_line {text-align:left;}
+.css_uso_epp_obj {text-align:left;}
+.css_obs_epp_label { }
+.css_obs_epp_line { }
+.css_obs_epp_obj { }
+.css_sve_visual_label { }
+.css_sve_visual_line {text-align:left;}
+.css_sve_visual_obj {text-align:left;}
+.css_obs_svevisual_label { }
+.css_obs_svevisual_line { }
+.css_obs_svevisual_obj { }
+.css_sve_cardio_label { }
+.css_sve_cardio_line {text-align:left;}
+.css_sve_cardio_obj {text-align:left;}
+.css_obs_cardio_label { }
+.css_obs_cardio_line { }
+.css_obs_cardio_obj { }
+.css_pausa_activa_label { }
+.css_pausa_activa_line {text-align:left;}
+.css_pausa_activa_obj {text-align:left;}
+.css_obs_pausa_label { }
+.css_obs_pausa_line { }
+.css_obs_pausa_obj { }
+.css_sve_osteo_label { }
+.css_sve_osteo_line {text-align:left;}
+.css_sve_osteo_obj {text-align:left;}
+.css_obs_sveosteo_label { }
+.css_obs_sveosteo_line { }
+.css_obs_sveosteo_obj { }
+.css_doble_auditiva_label { }
+.css_doble_auditiva_line {text-align:left;}
+.css_doble_auditiva_obj {text-align:left;}
+.css_obs_dobleauditiva_label { }
+.css_obs_dobleauditiva_line { }
+.css_obs_dobleauditiva_obj { }
+.css_peso_mayor_label { }
+.css_peso_mayor_line {text-align:left;}
+.css_peso_mayor_obj {text-align:left;}
+.css_obs_pesomayor_label { }
+.css_obs_pesomayor_line { }
+.css_obs_pesomayor_obj { }
+.css_capacitacion_label { }
+.css_capacitacion_line {text-align:left;}
+.css_capacitacion_obj {text-align:left;}
+.css_obs_capacitacion_label { }
+.css_obs_capacitacion_line { }
+.css_obs_capacitacion_obj { }
+.css_revision_puesto_label { }
+.css_revision_puesto_line {text-align:left;}
+.css_revision_puesto_obj {text-align:left;}
+.css_obs_puesto_label { }
+.css_obs_puesto_line { }
+.css_obs_puesto_obj { }
+.css_reubicacion_label { }
+.css_reubicacion_line {text-align:left;}
+.css_reubicacion_obj {text-align:left;}
+.css_obs_reubicacion_label { }
+.css_obs_reubicacion_line { }
+.css_obs_reubicacion_obj { }
+.css_sve_auditivo_label { }
+.css_sve_auditivo_line {text-align:left;}
+.css_sve_auditivo_obj {text-align:left;}
+.css_obs_sveauditivo_label { }
+.css_obs_sveauditivo_line { }
+.css_obs_sveauditivo_obj { }
+.css_otros_label { }
+.css_otros_line { }
+.css_otros_obj { }
+.css_obs_otros_label { }
+.css_obs_otros_line { }
+.css_obs_otros_obj { }
+.css_fecha_retiro_label { }
+.css_fecha_retiro_line { }
+.css_fecha_retiro_obj { }
+.css_presunta_enfermedad_label { }
+.css_presunta_enfermedad_line {text-align:left;}
+.css_presunta_enfermedad_obj {text-align:left;}
+.css_obs_presunta_label { }
+.css_obs_presunta_line { }
+.css_obs_presunta_obj { }
+.css_secuelas_accidente_label { }
+.css_secuelas_accidente_line {text-align:left;}
+.css_secuelas_accidente_obj {text-align:left;}
+.css_obs_secuelas_label { }
+.css_obs_secuelas_line { }
+.css_obs_secuelas_obj { }
+.css_enfermedad_calificada_label { }
+.css_enfermedad_calificada_line {text-align:left;}
+.css_enfermedad_calificada_obj {text-align:left;}
+.css_obs_calificada_label { }
+.css_obs_calificada_line { }
+.css_obs_calificada_obj { }
+.css_enfermedad_comun_label { }
+.css_enfermedad_comun_line {text-align:left;}
+.css_enfermedad_comun_obj {text-align:left;}
+.css_obs_comun_label { }
+.css_obs_comun_line { }
+.css_obs_comun_obj { }
+.css_recomendaciones_label { }
+.css_recomendaciones_line { }
+.css_recomendaciones_obj { }
+.css_plantilla_label { }
+.css_plantilla_line { }
+.css_plantilla_obj { }
+.css_plantilla_rec_label { }
+.css_plantilla_rec_line { }
+.css_plantilla_rec_obj { }

@@ -1,0 +1,18 @@
+.css_id_cargo__label {text-align:right;}
+.css_id_cargo__line {text-align:left;}
+.css_id_cargo__obj {text-align:left;}
+.css_id_funcion__label {text-align:right;}
+.css_id_funcion__line {text-align:left;}
+.css_id_funcion__obj {text-align:left;width:10px;}
+.css_indicador__label {text-align:right;}
+.css_indicador__line {text-align:left;}
+.css_indicador__obj {text-align:left;}
+.css_texto_funcion__label { }
+.css_texto_funcion__line {width:250px;height:40px;}
+.css_texto_funcion__obj { }
+.css_procedimiento__label { }
+.css_procedimiento__line {width:400px;height:40px;}
+.css_procedimiento__obj {width:400px;}
+.css_riesgo__label { }
+.css_riesgo__line {color:#FF3300;text-decoration:none;text-align:left;vertical-align:middle;width:400px;}
+.css_riesgo__obj {color:#FF3300;text-decoration:none;text-align:left;}

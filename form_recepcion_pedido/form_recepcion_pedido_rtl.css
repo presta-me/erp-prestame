@@ -1,0 +1,78 @@
+.css_id_recibido_label { }
+.css_id_recibido_line {text-align:left;}
+.css_id_recibido_obj {text-align:left;}
+.css_id_oc_label { }
+.css_id_oc_line { }
+.css_id_oc_obj { }
+.css_fecha_recibido_label { }
+.css_fecha_recibido_line { }
+.css_fecha_recibido_obj { }
+.css_transportadora_label { }
+.css_transportadora_line { }
+.css_transportadora_obj { }
+.css_num_unidades_label { }
+.css_num_unidades_line {text-align:left;}
+.css_num_unidades_obj {text-align:left;}
+.css_numuni_esperado_label { }
+.css_numuni_esperado_line {text-align:left;}
+.css_numuni_esperado_obj {text-align:left;}
+.css_valor_flete_label { }
+.css_valor_flete_line {text-align:left;}
+.css_valor_flete_obj {text-align:left;}
+.css_recibo_factura_label { }
+.css_recibo_factura_line { }
+.css_recibo_factura_obj { }
+.css_guia_label { }
+.css_guia_line { }
+.css_guia_obj { }
+.css_id_traslado_label { }
+.css_id_traslado_line {text-align:left;}
+.css_id_traslado_obj {text-align:left;}
+.css_centrocosto_label { }
+.css_centrocosto_line {text-align:left;}
+.css_centrocosto_obj {text-align:left;}
+.css_hora_recibido_label { }
+.css_hora_recibido_line { }
+.css_hora_recibido_obj { }
+.css_tipo_label { }
+.css_tipo_line {text-align:left;}
+.css_tipo_obj {text-align:left;}
+.css_id_inconsistencias_label { }
+.css_id_inconsistencias_line {text-align:left;}
+.css_id_inconsistencias_obj {text-align:left;}
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line {text-align:left;}
+.css_tipo_cuenta_obj {text-align:left;}
+.css_num_consecutivo_label { }
+.css_num_consecutivo_line {font-size:15px;color:#009900;font-weight:bold;}
+.css_num_consecutivo_obj { }
+.css_retefuente_label { }
+.css_retefuente_line {font-size:16px;font-weight:bold;text-align:left;}
+.css_retefuente_obj {text-align:left;}
+.css_reteica_label { }
+.css_reteica_line {font-size:16px;font-weight:bold;text-align:left;}
+.css_reteica_obj {text-align:left;}
+.css_reteiva_label { }
+.css_reteiva_line {font-size:16px;font-weight:bold;text-align:left;}
+.css_reteiva_obj {text-align:left;}
+.css_iva_recepcion_label { }
+.css_iva_recepcion_line {font-size:16px;font-weight:bold;text-align:left;}
+.css_iva_recepcion_obj {text-align:left;}
+.css_total_flete_label { }
+.css_total_flete_line {font-size:18px;color:#0000EE;font-weight:bold;text-align:left;}
+.css_total_flete_obj {text-align:left;}
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_idmovi_label { }
+.css_idmovi_line {text-align:left;}
+.css_idmovi_obj {text-align:left;}
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line { }
+.css_mov_dinamico_obj { }
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:320px;}
+.css_fotoguia_label { }
+.css_fotoguia_line { }
+.css_fotoguia_obj { }

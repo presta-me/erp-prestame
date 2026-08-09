@@ -1,0 +1,18 @@
+.css_vehiculo_id_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_vehiculo_id_grid_line {vertical-align: top;text-align: center;}
+.css_conductor_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_conductor_id_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: center;}
+.css_kilometraje_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_kilometraje_grid_line {vertical-align: top;text-align: right;}
+.css_kilometraje_actual_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_kilometraje_actual_grid_line {vertical-align: top;text-align: right;}
+.css_recorrido_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_recorrido_grid_line {vertical-align: top;text-align: right;}
+.css_exento_tarifa_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_exento_tarifa_grid_line {vertical-align: top;text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_maestro_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_maestro_id_grid_line {vertical-align: top;text-align: right;}

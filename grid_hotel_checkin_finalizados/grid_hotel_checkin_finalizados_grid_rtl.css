@@ -1,0 +1,28 @@
+.css_serial_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_serial_grid_line {font-weight:bold;vertical-align: top;text-align: center;}
+.css_fecha_entrada_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_entrada_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_salida_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_salida_grid_line {vertical-align: top;text-align: center;}
+.css_cliente_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cliente_id_grid_line {vertical-align: top;text-align: right;}
+.css_client_factura_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_client_factura_id_grid_line {font-weight:bold;vertical-align: top;text-align: right;}
+.css_estado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: center;}
+.css_documento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_documento_grid_line {text-align: center;}
+.css_codigo_tra_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_codigo_tra_grid_line {vertical-align: top;text-align: center;}
+.css_proposito_viaje_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_proposito_viaje_grid_line {vertical-align: top;text-align: right;}
+.css_cant_maletas_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_cant_maletas_grid_line {vertical-align: top;text-align: center;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_creacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_creacion_grid_line {vertical-align: top;text-align: center;}
+.css_centro_costo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_habitac_grid_line {text-align: center;}
+.css_facturas_grid_line {text-align: center;}

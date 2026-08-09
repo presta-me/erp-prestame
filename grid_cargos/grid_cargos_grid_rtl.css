@@ -1,0 +1,10 @@
+.css_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;text-align: right;}
+.css_salario_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_salario_grid_line {vertical-align: top;text-align: right;}
+.css_nivel_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nivel_grid_line {vertical-align: middle;text-align: right;}
+.css_id_cargo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_cargo_grid_line {vertical-align: top;text-align: right;}
+.css_conocimiento_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_conocimiento_grid_line {vertical-align: top;text-align: right;}

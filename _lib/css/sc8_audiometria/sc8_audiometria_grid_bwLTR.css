@@ -1,0 +1,14 @@
+.scGridFieldEvenFont { text-align: right }
+.scGridFieldEvenVert { text-align: right }
+.scGridFieldOddFont { text-align: right }
+.scGridFieldOddVert { text-align: right }
+.scGridLabelVert { text-align: center }
+.scGridLabelFont { text-align: center }
+.scGridSummarySearchLabel { text-align: left }
+.scGridSummaryLabel { text-align: left }
+.scGridSummaryLineEven { text-align: right }
+.scGridSummaryLineOdd { text-align: right }
+.scGridSummaryGroupbySeq { text-align: center }
+.SumoSelect > .optWrapper.multiple > .MultiControls > p.btnOk { text-align: center }
+.SumoSelect > .optWrapper.multiple > .MultiControls { text-align: css_summarysearch_multiselectbuttonline_text_align }
+.SumoSelect > .optWrapper.multiple > .MultiControls > p.btnCancel { text-align: center }

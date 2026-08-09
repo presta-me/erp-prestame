@@ -1,0 +1,156 @@
+.css_referencia_anter_label { }
+.css_referencia_anter_line {font-size:14px;color:#3366CC;font-weight:bold;}
+.css_referencia_anter_obj { }
+.css_codigo_bar_label { }
+.css_codigo_bar_line { }
+.css_codigo_bar_obj {width:300px;}
+.css_kit_inventario_label { }
+.css_kit_inventario_line { }
+.css_kit_inventario_obj { }
+.css_estado_label { }
+.css_estado_line { }
+.css_estado_obj { }
+.css_grupo_label { }
+.css_grupo_line {width:300px;}
+.css_grupo_obj {width:300px;}
+.css_subgrupo_label { }
+.css_subgrupo_line {width:270px;}
+.css_subgrupo_obj {width:270px;}
+.css_nombre_label { }
+.css_nombre_line { }
+.css_nombre_obj { }
+.css_unidad_label { }
+.css_unidad_line {width:143px;}
+.css_unidad_obj {width:200px;}
+.css_marca_label { }
+.css_marca_line {width:270px;}
+.css_marca_obj {width:270px;}
+.css_garantia_label { }
+.css_garantia_line {text-align:left;}
+.css_garantia_obj {text-align:left;}
+.css_peso_label { }
+.css_peso_line {width:178px;}
+.css_peso_obj {text-align:left;width:178px;}
+.css_cacteristicas_label { }
+.css_cacteristicas_line { }
+.css_cacteristicas_obj {width:200px;}
+.css_centrocost_label { }
+.css_centrocost_line {text-align:left;}
+.css_centrocost_obj {text-align:left;}
+.css_ultimo_costo_label { }
+.css_ultimo_costo_line {font-size:16px;color:#0033FF;font-weight:bold;}
+.css_ultimo_costo_obj {text-align:left;}
+.css_pagina_label { }
+.css_pagina_line { }
+.css_pagina_obj { }
+.css_parte_numero_label { }
+.css_parte_numero_line { }
+.css_parte_numero_obj { }
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_prioritario_label { }
+.css_prioritario_line {text-align:left;}
+.css_prioritario_obj {text-align:left;}
+.css_video_label { }
+.css_video_line { }
+.css_video_obj { }
+.css_tipo_articulo_label { }
+.css_tipo_articulo_line {text-align:left;}
+.css_tipo_articulo_obj {text-align:left;}
+.css_es_equivalente_label { }
+.css_es_equivalente_line {text-align:left;}
+.css_es_equivalente_obj {text-align:left;}
+.css_talla_label { }
+.css_talla_line {text-align:left;width:178px;}
+.css_talla_obj {text-align:left;width:178px;}
+.css_color_label { }
+.css_color_line {width:300px;}
+.css_color_obj {width:178px;}
+.css_ano_modelo_label { }
+.css_ano_modelo_line { }
+.css_ano_modelo_obj { }
+.css_tipo_atributo_label { }
+.css_tipo_atributo_line {text-align:left;}
+.css_tipo_atributo_obj {text-align:left;}
+.css_fecha_compra_label { }
+.css_fecha_compra_line { }
+.css_fecha_compra_obj { }
+.css_art_descontinuado_label { }
+.css_art_descontinuado_line {text-align:left;}
+.css_art_descontinuado_obj {text-align:left;}
+.css_categoria_label { }
+.css_categoria_line {text-align:left;width:270px;}
+.css_categoria_obj {text-align:left;width:270px;}
+.css_inc_valor_label { }
+.css_inc_valor_line {text-align:left;}
+.css_inc_valor_obj {text-align:left;}
+.css_inc_porcentaje_label { }
+.css_inc_porcentaje_line {text-align:left;}
+.css_inc_porcentaje_obj {text-align:left;}
+.css_sobretasa_label { }
+.css_sobretasa_line {text-align:left;}
+.css_sobretasa_obj {text-align:left;}
+.css_caracteristica_cotizacion_label { }
+.css_caracteristica_cotizacion_line {text-align:left;}
+.css_caracteristica_cotizacion_obj {text-align:left;}
+.css_equiv_label { }
+.css_equiv_line { }
+.css_equiv_obj { }
+.css_et_label { }
+.css_et_line { }
+.css_et_obj { }
+.css_foto1_label {color:#FF3300;vertical-align:sub;}
+.css_foto1_line { }
+.css_foto1_obj { }
+.css_kit_det_label { }
+.css_kit_det_line { }
+.css_kit_det_obj { }
+.css_list_label { }
+.css_list_line { }
+.css_list_obj { }
+.css_lista_venta_label { }
+.css_lista_venta_line { }
+.css_lista_venta_obj { }
+.css_listavta2_label { }
+.css_listavta2_line { }
+.css_listavta2_obj { }
+.css_listvta3_label { }
+.css_listvta3_line { }
+.css_listvta3_obj { }
+.css_listvta4_label { }
+.css_listvta4_line { }
+.css_listvta4_obj { }
+.css_listvta5_label { }
+.css_listvta5_line { }
+.css_listvta5_obj { }
+.css_lote_label { }
+.css_lote_line { }
+.css_lote_obj { }
+.css_modelos_label { }
+.css_modelos_line { }
+.css_modelos_obj { }
+.css_presen_label { }
+.css_presen_line { }
+.css_presen_obj { }
+.css_provee_label { }
+.css_provee_line { }
+.css_provee_obj { }
+.css_rangos_label { }
+.css_rangos_line { }
+.css_rangos_obj { }
+.css_stock_label { }
+.css_stock_line { }
+.css_stock_obj { }
+.css_ultima_ref_label { }
+.css_ultima_ref_line {font-size:14px;color:#0033FF;font-weight:bold;}
+.css_ultima_ref_obj { }
+.css_uti_gen_label { }
+.css_uti_gen_line { }
+.css_uti_gen_obj {text-align:right;}
+.css_vehic_label { }
+.css_vehic_line { }
+.css_vehic_obj { }
+.css_cant_tmp_label { }
+.css_cant_tmp_line {font-size:16px;color:#0033FF;font-weight:bold;}
+.css_cant_tmp_obj {text-align:right;}

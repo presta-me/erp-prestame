@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>ONE ERP</title>
+        <!--SC_PAGE_CHARSET-->
+        <link rel="stylesheet" type="text/css" href="{SC_LIB_CURRENT}login/css/login.css">
+        <link rel="stylesheet" type="text/css" href="{SC_LIB_CURRENT}libs/css/styles.css">
+		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+		<style type="text/css">
+			.wrapper { position: relative; }
+			i.fa-user, i.fa-key, i.fa-building { position: absolute; top: 35px; right: 10px; }
+		</style>
+
+
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+	
+    </head>
+    <body class="page-background">
+        <div class="page">
+            <div class="container-small container-color">
+				<div class="background">
+                    <div class="content">
+                        <p>
+							<img src="{SC_LIB_CURRENT}login/img/usr__NM__img__NM__fondo ONE COLOR.png" width:30%>	
+                        </p>                
+                    </div>
+                </div>
+                <form class="form" action="" {SC_FORM_ATTR}> 
+                    <!--SC_FORM_HIDDEN-->
+                    <h2>
+                        Iniciar Sesion
+                    </h2>				
+					
+					
+					<div class="control">
+						<div class="wrapper">
+							<label class="label" for="name">Nit - Empresa</label>
+							<input class="input {SC_FIELD_CLASS}" {SC_FIELD_INFO_serial} type="password" placeholder="Serial" name="serial" size="40" autofocus>
+							<i class="fa fa-building"></i>
+						</div>	
+                    </div>
+					
+                    <div class="control">
+						<div class="wrapper">
+							<label class="label" for="name">Usuario</label>
+							<input id="usu" class="input {SC_FIELD_CLASS}" {SC_FIELD_INFO_login} type="text" placeholder="Ingrese Su Usuario" name="login">
+							<i class= "fa fa-user"></i>
+						</div>
+                    </div>
+                    <div class="control">
+						<div class="wrapper">
+							<label class="label" for="pass">Contraseña</label>
+							<input id="pass" class="input {SC_FIELD_CLASS}" {SC_FIELD_INFO_pswd} type="password" placeholder="Password" name="pswd">
+							<i class= "fa fa-key"></i>
+						</div>
+                    </div>						
+					<!--SC_CAPTCHA-->
+					<!--SC_REQUIRED_MSG-->
+                    <div class="submit">
+                        <input id="sub" class="button" type="submit" value="Iniciar Sesion" /><!--{SC_FORM_SUBMIT_CALL}-->
+                    </div>
+					{SC_FIELD_INFO_Links}	
+                </form>
+            </div>
+        </div>
+         
+        <!--<div class="alert-message negative">
+            <span class="message"></span>
+            <span class="close">&times;</span>
+        </div>-->
+		
+        
+        <!--SC_JS_LIB-->
+        <script type="text/javascript" src="{SC_LIB_CURRENT}libs/js/error.js"></script>
+    </body>
+</html>

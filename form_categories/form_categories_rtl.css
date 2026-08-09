@@ -1,0 +1,147 @@
+.css_nombre_label { }
+.css_nombre_line { }
+.css_nombre_obj { }
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj { }
+.css_linea_negocio_label { }
+.css_linea_negocio_line {text-align:left;}
+.css_linea_negocio_obj {text-align:left;width:300px;}
+.css_base_grav_ventas_label { }
+.css_base_grav_ventas_line {text-align:left;}
+.css_base_grav_ventas_obj {text-align:left;width:280px;}
+.css_costos_grava_ventas_label { }
+.css_costos_grava_ventas_line {text-align:left;}
+.css_costos_grava_ventas_obj {text-align:left;width:280px;}
+.css_base_grav_sinflecomp_label { }
+.css_base_grav_sinflecomp_line {text-align:left;}
+.css_base_grav_sinflecomp_obj {text-align:left;width:280px;}
+.css_retefuente_compras_label { }
+.css_retefuente_compras_line {text-align:left;}
+.css_retefuente_compras_obj {text-align:left;width:300px;}
+.css_aux_iva_compras_label { }
+.css_aux_iva_compras_line {text-align:left;}
+.css_aux_iva_compras_obj {text-align:left;width:300px;}
+.css_inv_costvta_grav_label { }
+.css_inv_costvta_grav_line {text-align:left;}
+.css_inv_costvta_grav_obj {text-align:left;width:280px;}
+.css_base_grav_ventasdev_label { }
+.css_base_grav_ventasdev_line {text-align:left;}
+.css_base_grav_ventasdev_obj {text-align:left;width:280px;}
+.css_costos_grava_ventasdev_label { }
+.css_costos_grava_ventasdev_line {text-align:left;}
+.css_costos_grava_ventasdev_obj {text-align:left;width:280px;}
+.css_base_grav_sinflecompdev_label { }
+.css_base_grav_sinflecompdev_line {text-align:left;}
+.css_base_grav_sinflecompdev_obj {text-align:left;width:280px;}
+.css_retefuente_compdev_label { }
+.css_retefuente_compdev_line {text-align:left;}
+.css_retefuente_compdev_obj {text-align:left;width:300px;}
+.css_aux_iva_comprasdev_label { }
+.css_aux_iva_comprasdev_line {text-align:left;}
+.css_aux_iva_comprasdev_obj {text-align:left;width:300px;}
+.css_inv_costvta_gravdev_label { }
+.css_inv_costvta_gravdev_line {text-align:left;}
+.css_inv_costvta_gravdev_obj {text-align:left;width:280px;}
+.css_iva_grupo_label { }
+.css_iva_grupo_line {text-align:left;}
+.css_iva_grupo_obj {text-align:left;width:300px;}
+.css_retegrupo_label { }
+.css_retegrupo_line {text-align:left;}
+.css_retegrupo_obj {text-align:left;width:300px;}
+.css_aux_iva_ventas_label { }
+.css_aux_iva_ventas_line {text-align:left;}
+.css_aux_iva_ventas_obj {text-align:left;width:300px;}
+.css_aux_iva_devventas_label { }
+.css_aux_iva_devventas_line {text-align:left;}
+.css_aux_iva_devventas_obj {text-align:left;width:300px;}
+.css_retefuente_vta_label { }
+.css_retefuente_vta_line {text-align:left;}
+.css_retefuente_vta_obj {text-align:left;width:300px;}
+.css_retefuente_vtadev_label { }
+.css_retefuente_vtadev_line {text-align:left;}
+.css_retefuente_vtadev_obj {text-align:left;width:300px;}
+.css_grupo_tipo_label { }
+.css_grupo_tipo_line {text-align:left;}
+.css_grupo_tipo_obj {text-align:left;width:300px;}
+.css_retegrupo_vta_label { }
+.css_retegrupo_vta_line {text-align:left;}
+.css_retegrupo_vta_obj {text-align:left;width:300px;}
+.css_retegrupo_dev_label { }
+.css_retegrupo_dev_line {text-align:left;}
+.css_retegrupo_dev_obj {text-align:left;width:300px;}
+.css_iva_compra_label { }
+.css_iva_compra_line {text-align:left;}
+.css_iva_compra_obj {text-align:left;width:300px;}
+.css_iva_dev_label { }
+.css_iva_dev_line {text-align:left;}
+.css_iva_dev_obj {text-align:left;width:300px;}
+.css_rete_dev_compra_label { }
+.css_rete_dev_compra_line {text-align:left;}
+.css_rete_dev_compra_obj {text-align:left;width:300px;}
+.css_iva_dev_compra_label { }
+.css_iva_dev_compra_line {text-align:left;}
+.css_iva_dev_compra_obj {text-align:left;width:300px;}
+.css_otros_imp_ventas_label { }
+.css_otros_imp_ventas_line {text-align:left;}
+.css_otros_imp_ventas_obj {text-align:left;width:300px;}
+.css_cod_interno_label { }
+.css_cod_interno_line { }
+.css_cod_interno_obj { }
+.css_control_inv_label { }
+.css_control_inv_line {text-align:left;}
+.css_control_inv_obj {text-align:left;}
+.css_impuesto_bolsa_label { }
+.css_impuesto_bolsa_line {text-align:left;}
+.css_impuesto_bolsa_obj {text-align:left;}
+.css_otros_imp_dev_label { }
+.css_otros_imp_dev_line {text-align:left;}
+.css_otros_imp_dev_obj {text-align:left;width:300px;}
+.css_otros_imp_ventas2_label { }
+.css_otros_imp_ventas2_line {text-align:left;}
+.css_otros_imp_ventas2_obj {text-align:left;width:300px;}
+.css_otros_imp_dev2_label { }
+.css_otros_imp_dev2_line {text-align:left;}
+.css_otros_imp_dev2_obj {text-align:left;width:300px;}
+.css_imp_consumo_compra_label { }
+.css_imp_consumo_compra_line {text-align:left;}
+.css_imp_consumo_compra_obj {text-align:left;width:300px;}
+.css_imp_consumo_devcompra_label { }
+.css_imp_consumo_devcompra_line {text-align:left;}
+.css_imp_consumo_devcompra_obj {text-align:left;width:300px;}
+.css_sob_tasa_compra_label { }
+.css_sob_tasa_compra_line {text-align:left;}
+.css_sob_tasa_compra_obj {text-align:left;width:300px;}
+.css_sob_tasa_devcompra_label { }
+.css_sob_tasa_devcompra_line {text-align:left;}
+.css_sob_tasa_devcompra_obj {text-align:left;width:300px;}
+.css_manejo_contol_inv_label { }
+.css_manejo_contol_inv_line {text-align:left;}
+.css_manejo_contol_inv_obj {text-align:left;width:300px;}
+.css_excluido_label { }
+.css_excluido_line {text-align:left;}
+.css_excluido_obj {text-align:left;}
+.css_ocultar_venta_label { }
+.css_ocultar_venta_line {text-align:left;}
+.css_ocultar_venta_obj {text-align:left;}
+.css_impuestos_compra_label { }
+.css_impuestos_compra_line { }
+.css_impuestos_compra_obj { }
+.css_impuestos_devcompra_label { }
+.css_impuestos_devcompra_line { }
+.css_impuestos_devcompra_obj { }
+.css_impuestos_venta_label { }
+.css_impuestos_venta_line { }
+.css_impuestos_venta_obj { }
+.css_g_gastos_label { }
+.css_g_gastos_line {text-align:left;}
+.css_g_gastos_obj {text-align:left;}
+.css_cuenta_consumo_label { }
+.css_cuenta_consumo_line {text-align:left;}
+.css_cuenta_consumo_obj {text-align:left;}
+.css_idgrupo_aux_label { }
+.css_idgrupo_aux_line {text-align:left;}
+.css_idgrupo_aux_obj {text-align:left;}
+.css_base_gastos_compra_label { }
+.css_base_gastos_compra_line {text-align:left;}
+.css_base_gastos_compra_obj {text-align:left;width:280px;}

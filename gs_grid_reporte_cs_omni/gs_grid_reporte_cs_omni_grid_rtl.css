@@ -1,0 +1,110 @@
+.css_nombre_sucursal_empre_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_nombre_sucursal_empre_grid_line {text-align: right;}
+.css_gs_consulta_lab_empresa_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_gs_consulta_lab_empresa_grid_line {vertical-align: top;text-align: right;}
+.css_gs_consulta_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_gs_consulta_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_empresa_certificado_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_empresa_certificado_grid_line {text-align: right;}
+.css_clientes_identificacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_clientes_identificacion_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_razon_social_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_clientes_razon_social_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_sexo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_sexo_grid_line {vertical-align: top;text-align: right;}
+.css_estrato_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_estrato_grid_line {text-align: right;}
+.css_edad_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_edad_grid_line {text-align: right;}
+.css_clientes_nivel_estudio_gs_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_nivel_estudio_gs_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_estado_civil_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_estado_civil_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_grupo_sanguineo_gs_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_grupo_sanguineo_gs_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_eps_gs_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_eps_gs_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_fondo_pensiones_gs_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_fondo_pensiones_gs_grid_line {vertical-align: top;text-align: right;}
+.css_gs_consulta_lab_cargo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_gs_consulta_lab_cargo_grid_line {vertical-align: top;text-align: right;}
+.css_gs_consulta_lab_tipo_consulta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_gs_consulta_lab_tipo_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_concepto_medico_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_concepto_medico_grid_line {text-align: right;}
+.css_biologicos_actual_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_biologicos_actual_grid_line {text-align: right;}
+.css_fisicos_actual_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_fisicos_actual_grid_line {text-align: right;}
+.css_quimicos_actual_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_quimicos_actual_grid_line {text-align: right;}
+.css_biomecanicos_actual_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_biomecanicos_actual_grid_line {text-align: right;}
+.css_psicosociales_actual_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_psicosociales_actual_grid_line {text-align: right;}
+.css_condiciones_seguridad_a_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_condiciones_seguridad_a_grid_line {text-align: right;}
+.css_fenomenos_naturales_a_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_fenomenos_naturales_a_grid_line {text-align: right;}
+.css_enfermedad_laboral_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_enfermedad_laboral_grid_line {text-align: right;}
+.css_accidente_trabajo_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_accidente_trabajo_grid_line {text-align: right;}
+.css_tipo_fumador_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_fumador_grid_line {text-align: right;}
+.css_tiempo_bebedor_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tiempo_bebedor_grid_line {text-align: right;}
+.css_deporte_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_deporte_grid_line {text-align: right;}
+.css_peso_ef_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_peso_ef_grid_line {text-align: right;}
+.css_talla_ef_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_talla_ef_grid_line {text-align: right;}
+.css_imc_ef_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_imc_ef_grid_line {text-align: right;}
+.css_imc_rango_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_imc_rango_grid_line {text-align: right;}
+.css_vision_lejana_oi_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_vision_lejana_oi_grid_line {text-align: right;}
+.css_vision_cercana_oi_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_vision_cercana_oi_grid_line {text-align: right;}
+.css_vision_lejana_od_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_vision_lejana_od_grid_line {text-align: right;}
+.css_vision_cercana_od_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_vision_cercana_od_grid_line {text-align: right;}
+.css_vision_lejana_ao_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_vision_lejana_ao_grid_line {text-align: right;}
+.css_vision_cercana_ao_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_vision_cercana_ao_grid_line {text-align: right;}
+.css_diagnosticos_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnosticos_grid_line {text-align: right;}
+.css_audiometria_cie10_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_audiometria_cie10_grid_line {text-align: right;}
+.css_optometria_diagnostico_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_optometria_diagnostico_grid_line {text-align: right;}
+.css_interpretacion_visiometria_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_interpretacion_visiometria_grid_line {text-align: right;}
+.css_espirometria_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_espirometria_grid_line {text-align: right;}
+.css_visiometria_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_visiometria_grid_line {text-align: right;}
+.css_visiometria_iz_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_visiometria_iz_grid_line {text-align: right;}
+.css_optometria_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_optometria_grid_line {text-align: right;}
+.css_optometria_iz_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_optometria_iz_grid_line {text-align: right;}
+.css_gs_consulta_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_gs_consulta_estado_grid_line {vertical-align: top;text-align: right;}
+.css_gs_agenda_category_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_gs_agenda_category_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_id_cliente_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_id_cliente_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_tipo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_tipo_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_tipo_identi_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_clientes_tipo_identi_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_primer_nom_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_clientes_primer_nom_grid_line {vertical-align: top;text-align: right;}
+.css_clientes_segundo_nom_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_clientes_segundo_nom_grid_line {vertical-align: top;text-align: right;}

@@ -1,0 +1,61 @@
+.css_fec_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fec_grid_line {vertical-align: top;text-align: left;}
+.css_id_ptv_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_id_ptv_grid_line {vertical-align: top;text-align: left;}
+.css_doc_factura_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_doc_factura_grid_line {vertical-align: top;text-align: left;}
+.css_identificacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_identificacion_grid_line {vertical-align: top;text-align: left;}
+.css_nom_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nom_grid_line {vertical-align: top;text-align: left;}
+.css_valor_bruto_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_valor_bruto_grid_line {vertical-align: top;text-align: left;}
+.css_valor_bruto_tot_ger {text-align: left;}
+.css_valor_iva_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_iva_grid_line {vertical-align: top;text-align: right;}
+.css_valor_iva_sub_tot {text-align: right;}
+.css_valor_iva_tot_ger {text-align: right;}
+.css_reteiva_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_reteiva_grid_line {vertical-align: top;text-align: right;}
+.css_reteiva_sub_tot {text-align: right;}
+.css_reteiva_tot_ger {text-align: right;}
+.css_reteica_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_reteica_grid_line {vertical-align: top;text-align: right;}
+.css_reteica_sub_tot {text-align: right;}
+.css_reteica_tot_ger {text-align: right;}
+.css_retefuente_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_retefuente_grid_line {vertical-align: top;text-align: right;}
+.css_retefuente_sub_tot {text-align: right;}
+.css_retefuente_tot_ger {text-align: right;}
+.css_efectivo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_efectivo_grid_line {vertical-align: top;text-align: left;}
+.css_efectivo_sub_tot {text-align: left;}
+.css_efectivo_tot_ger {text-align: left;}
+.css_tdebito_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_tdebito_grid_line {vertical-align: top;text-align: right;}
+.css_tdebito_sub_tot {text-align: right;}
+.css_tdebito_tot_ger {text-align: right;}
+.css_tcredito_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_tcredito_grid_line {vertical-align: top;text-align: right;}
+.css_tcredito_sub_tot {text-align: right;}
+.css_tcredito_tot_ger {text-align: right;}
+.css_otros_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_otros_grid_line {vertical-align: top;text-align: right;}
+.css_otros_sub_tot {text-align: right;}
+.css_otros_tot_ger {text-align: right;}
+.css_impo_consumo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_impo_consumo_grid_line {vertical-align: top;text-align: left;}
+.css_impo_consumo_tot_ger {text-align: left;}
+.css_valor_neto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_neto_grid_line {vertical-align: top;text-align: right;}
+.css_valor_neto_sub_tot {text-align: right;}
+.css_valor_neto_tot_ger {text-align: right;}
+.css_costo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_costo_grid_line {vertical-align: top;text-align: left;}
+.css_costo_tot_ger {text-align: left;}
+.css_ren_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_ren_grid_line {vertical-align: top;text-align: left;}
+.css_id_t_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_t_grid_line {vertical-align: top;text-align: right;}
+.css_cliente_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cliente_grid_line {vertical-align: top;text-align: right;}

@@ -1,0 +1,12 @@
+.css_placa_label {font-size:48px;font-weight:bold;}
+.css_placa_line { }
+.css_placa_obj {font-size:48px;color:#0066FF;font-weight:bold;width:300px;height:50px;}
+.css_marca_label {font-size:26px;font-weight:bold;}
+.css_marca_line { }
+.css_marca_obj {font-size:20px;width:300px;}
+.css_tipo_vehiculo_label {font-size:26px;font-weight:bold;}
+.css_tipo_vehiculo_line { }
+.css_tipo_vehiculo_obj {font-size:20px;width:300px;}
+.css_fec_label {font-size:28px;font-weight:bold;}
+.css_fec_line {font-size:28px;color:#CC3300;font-weight:bold;width:300px;height:80px;}
+.css_fec_obj {font-size:28px;color:#CC3300;font-weight:bold;width:300px;height:80px;}

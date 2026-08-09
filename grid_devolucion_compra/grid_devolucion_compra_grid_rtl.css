@@ -1,0 +1,18 @@
+.css_consecutivo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_consecutivo_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_centro_costo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_documento_nota_credito_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_documento_nota_credito_grid_line {text-align: center;}
+.css_tirilla_nc_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tirilla_nc_grid_line {text-align: center;}
+.css_id_t_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_t_grid_line {vertical-align: top;text-align: right;}

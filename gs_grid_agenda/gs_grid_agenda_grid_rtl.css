@@ -1,0 +1,23 @@
+.css_start_time_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_start_time_grid_line {vertical-align: middle;text-align: center;}
+.css_end_time_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_end_time_grid_line {vertical-align: middle;text-align: center;}
+.css_label_medico_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_label_medico_grid_line {vertical-align: middle;}
+.css_label_paciente_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_label_paciente_grid_line {color:#0066FF;vertical-align: middle;}
+.css_consentimiento_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_consentimiento_grid_line {vertical-align: middle;text-align: center;}
+.css_tele_medicina_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tele_medicina_grid_line {vertical-align: middle;text-align: center;}
+.css_estado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_estado_grid_line {}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_start_date_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_start_date_grid_line {vertical-align: top;text-align: center;}
+.css_end_date_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_end_date_grid_line {vertical-align: top;text-align: center;}
+.css_id_medico_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_medico_grid_line {vertical-align: top;text-align: right;}
+.css_medicos_agenda_grid_line {vertical-align: middle;text-align: center;}

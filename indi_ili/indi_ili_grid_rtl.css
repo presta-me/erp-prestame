@@ -1,0 +1,35 @@
+.css_mes_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_mes_grid_line {vertical-align: middle;text-align: right;}
+.css_casos_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_casos_grid_line {vertical-align: middle;text-align: center;}
+.css_dias_lost_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_dias_lost_grid_line {vertical-align: middle;text-align: center;}
+.css_dias_lost_tot_ger {text-align: center;}
+.css_num_emp_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_num_emp_grid_line {vertical-align: middle;text-align: center;}
+.css_num_emp_tot_ger {text-align: center;}
+.css_horashombre_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_horashombre_grid_line {vertical-align: middle;text-align: center;}
+.css_horashombre_tot_ger {text-align: center;}
+.css_tasaacc_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_tasaacc_grid_line {vertical-align: middle;text-align: center;}
+.css_tasaacc_tot_ger {text-align: center;}
+.css_is_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_is_grid_line {vertical-align: middle;text-align: center;}
+.css_is_tot_ger {text-align: center;}
+.css_if_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_if_grid_line {vertical-align: middle;text-align: center;}
+.css_if_tot_ger {text-align: center;}
+.css_ili_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_ili_grid_line {vertical-align: middle;text-align: center;}
+.css_ili_tot_ger {text-align: center;}
+.css_id_accidente_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_accidente_grid_line {vertical-align: top;text-align: right;}
+.css_id_trabajador_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_trabajador_grid_line {vertical-align: top;text-align: right;}
+.css_dias_perdidos_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_dias_perdidos_grid_line {vertical-align: top;text-align: right;}
+.css_depto_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_depto_grid_line {vertical-align: top;text-align: right;}
+.css_proyecto_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_proyecto_grid_line {vertical-align: top;text-align: right;}

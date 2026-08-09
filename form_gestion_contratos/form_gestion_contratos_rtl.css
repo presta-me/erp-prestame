@@ -1,0 +1,99 @@
+.css_numero_contrato_label { }
+.css_numero_contrato_line { }
+.css_numero_contrato_obj {width:280px;}
+.css_fecha_asignacion_label { }
+.css_fecha_asignacion_line { }
+.css_fecha_asignacion_obj {background-color:#DFDFDF;width:260px;}
+.css_fecha_inicio_label { }
+.css_fecha_inicio_line { }
+.css_fecha_inicio_obj {width:260px;}
+.css_fecha_final_label { }
+.css_fecha_final_line { }
+.css_fecha_final_obj {width:260px;}
+.css_presupuesto_asignado_label { }
+.css_presupuesto_asignado_line {text-align:left;}
+.css_presupuesto_asignado_obj {text-align:left;width:280px;}
+.css_contratante_label { }
+.css_contratante_line {text-align:left;}
+.css_contratante_obj {text-align:left;}
+.css_gestor_contrato_label { }
+.css_gestor_contrato_line {text-align:left;}
+.css_gestor_contrato_obj {text-align:left;}
+.css_tiempo_meses_label { }
+.css_tiempo_meses_line {text-align:left;}
+.css_tiempo_meses_obj {text-align:left;width:280px;}
+.css_objeto_label { }
+.css_objeto_line { }
+.css_objeto_obj {width:280px;}
+.css_admin_label { }
+.css_admin_line {text-align:left;}
+.css_admin_obj {text-align:left;width:280px;}
+.css_imprevistos_label { }
+.css_imprevistos_line {text-align:left;}
+.css_imprevistos_obj {text-align:left;width:280px;}
+.css_observa_label { }
+.css_observa_line { }
+.css_observa_obj {width:280px;}
+.css_titulo_label { }
+.css_titulo_line { }
+.css_titulo_obj {width:280px;}
+.css_retegarantias_label { }
+.css_retegarantias_line {text-align:left;}
+.css_retegarantias_obj {text-align:left;width:280px;}
+.css_tipo_contrato_label { }
+.css_tipo_contrato_line {text-align:left;}
+.css_tipo_contrato_obj {text-align:left;width:240px;}
+.css_utilidad_label { }
+.css_utilidad_line {text-align:left;}
+.css_utilidad_obj {text-align:left;width:280px;}
+.css_val_iva_label { }
+.css_val_iva_line {text-align:left;}
+.css_val_iva_obj {text-align:left;width:280px;}
+.css_periodicidad_pago_label { }
+.css_periodicidad_pago_line {text-align:left;}
+.css_periodicidad_pago_obj {text-align:left;width:300px;}
+.css_vlr_pago_periodico_label { }
+.css_vlr_pago_periodico_line {text-align:left;}
+.css_vlr_pago_periodico_obj {text-align:left;width:280px;}
+.css_sede_label { }
+.css_sede_line {text-align:left;}
+.css_sede_obj {text-align:left;width:300px;}
+.css_tiempo_entrega_mat_label { }
+.css_tiempo_entrega_mat_line {text-align:left;}
+.css_tiempo_entrega_mat_obj {text-align:left;}
+.css_valor_facturado_label { }
+.css_valor_facturado_line {text-align:left;}
+.css_valor_facturado_obj {background-color:#DFDFDF;text-align:left;}
+.css_crea_req_label { }
+.css_crea_req_line { }
+.css_crea_req_obj { }
+.css_crea_ods_label { }
+.css_crea_ods_line { }
+.css_crea_ods_obj { }
+.css_personal_compras_label { }
+.css_personal_compras_line { }
+.css_personal_compras_obj { }
+.css_autoriza_rq_label { }
+.css_autoriza_rq_line { }
+.css_autoriza_rq_obj { }
+.css_aprobadores_rq_label { }
+.css_aprobadores_rq_line { }
+.css_aprobadores_rq_obj { }
+.css_activar_label { }
+.css_activar_line {text-align:left;}
+.css_activar_obj {text-align:left;}
+.css_personal_solicitudes_label { }
+.css_personal_solicitudes_line { }
+.css_personal_solicitudes_obj { }
+.css_item_pago_periodico_label { }
+.css_item_pago_periodico_line {text-align:left;}
+.css_item_pago_periodico_obj {text-align:left;}
+.css_otro_si_label { }
+.css_otro_si_line { }
+.css_otro_si_obj { }
+.css_poli_label { }
+.css_poli_line { }
+.css_poli_obj { }
+.css_servici_label { }
+.css_servici_line { }
+.css_servici_obj { }

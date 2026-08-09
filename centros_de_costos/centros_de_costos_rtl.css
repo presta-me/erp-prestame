@@ -1,0 +1,171 @@
+.css_codigoempresa_label { }
+.css_codigoempresa_line {text-align:left;}
+.css_codigoempresa_obj {text-align:left;}
+.css_centrocostos_label { }
+.css_centrocostos_line { }
+.css_centrocostos_obj { }
+.css_razonsocial_label { }
+.css_razonsocial_line { }
+.css_razonsocial_obj { }
+.css_replegal_label { }
+.css_replegal_line { }
+.css_replegal_obj {width:280px;}
+.css_direccion_label { }
+.css_direccion_line { }
+.css_direccion_obj {width:280px;}
+.css_municipio_label { }
+.css_municipio_line { }
+.css_municipio_obj { }
+.css_departamento_label { }
+.css_departamento_line { }
+.css_departamento_obj { }
+.css_telempresa_label { }
+.css_telempresa_line { }
+.css_telempresa_obj {text-align:left;width:280px;}
+.css_ext_label { }
+.css_ext_line { }
+.css_ext_obj {text-align:left;width:280px;}
+.css_correo_label { }
+.css_correo_line { }
+.css_correo_obj { }
+.css_pagina_label { }
+.css_pagina_line { }
+.css_pagina_obj { }
+.css_idmatriz_label { }
+.css_idmatriz_line { }
+.css_idmatriz_obj { }
+.css_bodega_inv_label { }
+.css_bodega_inv_line {text-align:left;}
+.css_bodega_inv_obj {text-align:left;}
+.css_bodega_con_label { }
+.css_bodega_con_line {text-align:left;}
+.css_bodega_con_obj {text-align:left;}
+.css_movil_label { }
+.css_movil_line { }
+.css_movil_obj {width:280px;}
+.css_cod_dane_dpto_label { }
+.css_cod_dane_dpto_line { }
+.css_cod_dane_dpto_obj {background-color:#DFDFDF;width:280px;}
+.css_cod_dane_mun_label { }
+.css_cod_dane_mun_line { }
+.css_cod_dane_mun_obj {background-color:#DFDFDF;width:280px;}
+.css_num_personas_label { }
+.css_num_personas_line {text-align:left;}
+.css_num_personas_obj {text-align:left;width:280px;}
+.css_vlr_max_inv_label { }
+.css_vlr_max_inv_line {text-align:left;}
+.css_vlr_max_inv_obj {text-align:left;}
+.css_margen_inv_label { }
+.css_margen_inv_line {text-align:left;}
+.css_margen_inv_obj {text-align:left;}
+.css_distribuir_label { }
+.css_distribuir_line {text-align:left;}
+.css_distribuir_obj {text-align:left;}
+.css_es_bodega_label { }
+.css_es_bodega_line {text-align:left;}
+.css_es_bodega_obj {text-align:left;}
+.css_nit_oculto_label { }
+.css_nit_oculto_line { }
+.css_nit_oculto_obj { }
+.css_razon_oculto_label { }
+.css_razon_oculto_line { }
+.css_razon_oculto_obj { }
+.css_cod_autoriza_label { }
+.css_cod_autoriza_line { }
+.css_cod_autoriza_obj {width:280px;}
+.css_pie_facturapdf_label { }
+.css_pie_facturapdf_line { }
+.css_pie_facturapdf_obj { }
+.css_pie_facturapos_label { }
+.css_pie_facturapos_line { }
+.css_pie_facturapos_obj { }
+.css_pie_cotizacion_label { }
+.css_pie_cotizacion_line { }
+.css_pie_cotizacion_obj { }
+.css_piepdf_label { }
+.css_piepdf_line {text-align:left;}
+.css_piepdf_obj {text-align:left;}
+.css_piepos_label { }
+.css_piepos_line {text-align:left;}
+.css_piepos_obj {text-align:left;}
+.css_piecoti_label { }
+.css_piecoti_line {text-align:left;}
+.css_piecoti_obj {text-align:left;}
+.css_resp_autorizacion_label { }
+.css_resp_autorizacion_line {text-align:left;}
+.css_resp_autorizacion_obj {text-align:left;}
+.css_resp_autorizacion1_label { }
+.css_resp_autorizacion1_line {text-align:left;}
+.css_resp_autorizacion1_obj {text-align:left;}
+.css_resp_dev_label { }
+.css_resp_dev_line {text-align:left;}
+.css_resp_dev_obj {text-align:left;}
+.css_resp_dev1_label { }
+.css_resp_dev1_line {text-align:left;}
+.css_resp_dev1_obj {text-align:left;}
+.css_resp_cupos_label { }
+.css_resp_cupos_line {text-align:left;}
+.css_resp_cupos_obj {text-align:left;}
+.css_resp_cupos1_label { }
+.css_resp_cupos1_line {text-align:left;}
+.css_resp_cupos1_obj {text-align:left;}
+.css_reporte_label { }
+.css_reporte_line {text-align:left;}
+.css_reporte_obj {text-align:left;}
+.css_resolucion_compra_label { }
+.css_resolucion_compra_line {text-align:left;}
+.css_resolucion_compra_obj {text-align:left;width:300px;}
+.css_whatsapp_label { }
+.css_whatsapp_line { }
+.css_whatsapp_obj { }
+.css_auto_turno_label { }
+.css_auto_turno_line {text-align:left;}
+.css_auto_turno_obj {text-align:left;}
+.css_dscto_gen_label { }
+.css_dscto_gen_line {text-align:left;}
+.css_dscto_gen_obj {text-align:left;}
+.css_valor_consignacion_label { }
+.css_valor_consignacion_line {text-align:left;}
+.css_valor_consignacion_obj {text-align:left;}
+.css_crea_req_label { }
+.css_crea_req_line { }
+.css_crea_req_obj { }
+.css_personal_compras_label { }
+.css_personal_compras_line { }
+.css_personal_compras_obj { }
+.css_autoriza_req_label { }
+.css_autoriza_req_line { }
+.css_autoriza_req_obj { }
+.css_autoriza_label { }
+.css_autoriza_line {text-align:left;}
+.css_autoriza_obj {text-align:left;}
+.css_permiso_crear_req_label { }
+.css_permiso_crear_req_line {text-align:left;}
+.css_permiso_crear_req_obj {text-align:left;}
+.css_aprobador_rq_label { }
+.css_aprobador_rq_line { }
+.css_aprobador_rq_obj { }
+.css_zona_id_label { }
+.css_zona_id_line {text-align:left;}
+.css_zona_id_obj {text-align:left;width:300px;}
+.css_autoica_label { }
+.css_autoica_line {text-align:left;}
+.css_autoica_obj {text-align:left;}
+.css_resp_inv1_label { }
+.css_resp_inv1_line { }
+.css_resp_inv1_obj { }
+.css_resp_inv2_label { }
+.css_resp_inv2_line { }
+.css_resp_inv2_obj { }
+.css_cen_label { }
+.css_cen_line { }
+.css_cen_obj { }
+.css_cod_label { }
+.css_cod_line { }
+.css_cod_obj { }
+.css_presu_label { }
+.css_presu_line { }
+.css_presu_obj { }
+.css_subcentro_label { }
+.css_subcentro_line { }
+.css_subcentro_obj { }

@@ -1,0 +1,14 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_medico_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_medico_grid_line {text-align: right;}
+.css_evolucion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_evolucion_grid_line {vertical-align: top;text-align: right;}
+.css_id_evolucion_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_evolucion_grid_line {vertical-align: top;text-align: right;}
+.css_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_control_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_control_grid_line {vertical-align: top;text-align: right;}
+.css_hora_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_hora_grid_line {vertical-align: top;text-align: center;}

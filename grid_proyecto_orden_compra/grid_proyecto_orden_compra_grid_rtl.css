@@ -1,0 +1,17 @@
+.css_eliminar_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_eliminar_grid_line {text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {color:#0066FF;font-size:14px;font-weight:bold;vertical-align: top;text-align: right;}
+.css_nom_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nom_grid_line {text-align: right;}
+.css_numsedes_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numsedes_grid_line {text-align: center;}
+.css_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_plan_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_plan_grid_line {text-align: center;}
+.css_proveedor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_proveedor_grid_line {vertical-align: top;text-align: right;}
+.css_matriz_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_matriz_grid_line {vertical-align: top;text-align: right;}
+.css_oc_cc_grid_line {text-align: center;}

@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+grid_tipo_cuentas
+SIM
+cons
+grid_tipo_cuentas
+LigMd5

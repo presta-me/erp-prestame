@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+blank_venta_credito_JC
+SIM
+blank
+blank_venta_credito_JC
+LigMd5

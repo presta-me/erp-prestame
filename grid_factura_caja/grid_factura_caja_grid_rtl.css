@@ -1,0 +1,38 @@
+.css_doc_factura_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_doc_factura_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_fact_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_fact_grid_line {vertical-align: top;text-align: right;}
+.css_identificacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_identificacion_grid_line {vertical-align: top;text-align: right;}
+.css_cliente_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cliente_grid_line {vertical-align: top;text-align: right;}
+.css_observacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: right;}
+.css_valor_neto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_neto_grid_line {vertical-align: top;text-align: right;}
+.css_centrocost_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centrocost_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_venta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_venta_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_fel_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fel_grid_line {font-weight:bold;vertical-align: top;text-align: right;}
+.css_documento_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_documento_grid_line {text-align: center;}
+.css_enviar_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_enviar_grid_line {text-align: center;}
+.css_anular_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_anular_grid_line {text-align: center;}
+.css_obs_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_obs_grid_line {text-align: right;}
+.css_ticket_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_ticket_grid_line {text-align: center;}
+.css_ticket_movil_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_ticket_movil_grid_line {text-align: center;}
+.css_fecha_vence_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_vence_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_usu_ventas_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usu_ventas_grid_line {vertical-align: top;text-align: right;}

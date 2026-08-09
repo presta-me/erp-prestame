@@ -1,0 +1,8562 @@
+<?php
+
+class devs_en_tramite2_pesq
+{
+   var $Db;
+   var $Erro;
+   var $Ini;
+   var $Lookup;
+   var $cmp_formatado;
+   var $nm_data;
+   var $Campos_Mens_erro;
+
+   var $comando;
+   var $comando_sum;
+   var $comando_filtro;
+   var $comando_ini;
+   var $comando_fim;
+   var $NM_operador;
+   var $NM_data_qp;
+   var $NM_path_filter;
+   var $NM_curr_fil;
+   var $nm_location;
+   var $NM_ajax_opcao;
+   var $nmgp_botoes = array();
+   var $NM_fil_ant = array();
+
+   /**
+    * @access  public
+    */
+   function __construct()
+   {
+   }
+
+   /**
+    * @access  public
+    * @global  string  $bprocessa  
+    */
+   function monta_busca()
+   {
+      global $bprocessa;
+      include("../_lib/css/" . $this->Ini->str_schema_filter . "_filter.php");
+      $this->Ini->Str_btn_filter = trim($str_button) . "/" . trim($str_button) . $_SESSION['scriptcase']['reg_conf']['css_dir'] . ".php";
+      $this->Str_btn_filter_css  = trim($str_button) . "/" . trim($str_button) . ".css";
+      include($this->Ini->path_btn . $this->Ini->Str_btn_filter);
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['path_libs_php'] = $this->Ini->path_lib_php;
+      $this->Img_sep_filter = "/" . trim($str_toolbar_separator);
+      $this->Block_img_col  = trim($str_block_col);
+      $this->Block_img_exp  = trim($str_block_exp);
+      $this->Bubble_tail    = trim($str_bubble_tail);
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_gp_config_btn.php", "F", "nmButtonOutput"); 
+      $this->init();
+      if ($this->NM_ajax_flag)
+      {
+          ob_start();
+          $this->Arr_result = array();
+          $this->processa_ajax();
+          $Temp = ob_get_clean();
+          if ($Temp !== false && trim($Temp) != "")
+          {
+              $this->Arr_result['htmOutput'] = NM_charset_to_utf8($Temp);
+          }
+          $oJson = new Services_JSON();
+          echo $oJson->encode($this->Arr_result);
+          if ($this->Db)
+          {
+              $this->Db->Close(); 
+          }
+          exit;
+      }
+      if (isset($bprocessa) && "pesq" == $bprocessa)
+      {
+         $this->processa_busca();
+      }
+      else
+      {
+         $this->monta_formulario();
+      }
+   }
+
+   /**
+    * @access  public
+    */
+   function monta_formulario()
+   {
+      $this->monta_html_ini();
+      $this->monta_cabecalho();
+      $this->monta_form();
+      $this->monta_html_fim();
+   }
+
+   /**
+    * @access  public
+    */
+   function init()
+   {
+      global $bprocessa;
+      $_SESSION['scriptcase']['sc_tab_meses']['int'] = array(
+                                  $this->Ini->Nm_lang['lang_mnth_janu'],
+                                  $this->Ini->Nm_lang['lang_mnth_febr'],
+                                  $this->Ini->Nm_lang['lang_mnth_marc'],
+                                  $this->Ini->Nm_lang['lang_mnth_apri'],
+                                  $this->Ini->Nm_lang['lang_mnth_mayy'],
+                                  $this->Ini->Nm_lang['lang_mnth_june'],
+                                  $this->Ini->Nm_lang['lang_mnth_july'],
+                                  $this->Ini->Nm_lang['lang_mnth_augu'],
+                                  $this->Ini->Nm_lang['lang_mnth_sept'],
+                                  $this->Ini->Nm_lang['lang_mnth_octo'],
+                                  $this->Ini->Nm_lang['lang_mnth_nove'],
+                                  $this->Ini->Nm_lang['lang_mnth_dece']);
+      $_SESSION['scriptcase']['sc_tab_meses']['abr'] = array(
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_janu'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_febr'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_marc'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_apri'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_mayy'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_june'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_july'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_augu'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_sept'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_octo'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_nove'],
+                                  $this->Ini->Nm_lang['lang_shrt_mnth_dece']);
+      $_SESSION['scriptcase']['sc_tab_dias']['int'] = array(
+                                  $this->Ini->Nm_lang['lang_days_sund'],
+                                  $this->Ini->Nm_lang['lang_days_mond'],
+                                  $this->Ini->Nm_lang['lang_days_tued'],
+                                  $this->Ini->Nm_lang['lang_days_wend'],
+                                  $this->Ini->Nm_lang['lang_days_thud'],
+                                  $this->Ini->Nm_lang['lang_days_frid'],
+                                  $this->Ini->Nm_lang['lang_days_satd']);
+      $_SESSION['scriptcase']['sc_tab_dias']['abr'] = array(
+                                  $this->Ini->Nm_lang['lang_shrt_days_sund'],
+                                  $this->Ini->Nm_lang['lang_shrt_days_mond'],
+                                  $this->Ini->Nm_lang['lang_shrt_days_tued'],
+                                  $this->Ini->Nm_lang['lang_shrt_days_wend'],
+                                  $this->Ini->Nm_lang['lang_shrt_days_thud'],
+                                  $this->Ini->Nm_lang['lang_shrt_days_frid'],
+                                  $this->Ini->Nm_lang['lang_shrt_days_satd']);
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_functions.php", "", "") ; 
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_api.php", "", "") ; 
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_data.class.php", "C", "nm_data") ; 
+      $this->nm_data = new nm_data("es");
+      $pos_path = strrpos($this->Ini->path_prod, "/");
+      $this->NM_path_filter = $this->Ini->root . substr($this->Ini->path_prod, 0, $pos_path) . "/conf/filters/";
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['opcao'] = "igual";
+    if (!$this->NM_ajax_flag && (!isset($bprocessa) || $bprocessa != "pesq"))
+    {
+      global $fecha_cond, $fecha, $fecha_dia, $fecha_mes, $fecha_ano, $fecha_input_2_dia, $fecha_input_2_mes, $fecha_input_2_ano,
+             $centro_costo_cond, $centro_costo,
+             $tipo_mov_cond, $tipo_mov, $tipo_mov_autocomp,
+             $proveedor_cond, $proveedor, $proveedor_autocomp;
+      $_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+if (!isset($_SESSION['usr_centrocostos'])) {$_SESSION['usr_centrocostos'] = "";}
+if (!isset($this->sc_temp_usr_centrocostos)) {$this->sc_temp_usr_centrocostos = (isset($_SESSION['usr_centrocostos'])) ? $_SESSION['usr_centrocostos'] : "";}
+if (!isset($_SESSION['entrada_select'])) {$_SESSION['entrada_select'] = "";}
+if (!isset($this->sc_temp_entrada_select)) {$this->sc_temp_entrada_select = (isset($_SESSION['entrada_select'])) ? $_SESSION['entrada_select'] : "";}
+if (!isset($_SESSION['sqlcc'])) {$_SESSION['sqlcc'] = "";}
+if (!isset($this->sc_temp_sqlcc)) {$this->sc_temp_sqlcc = (isset($_SESSION['sqlcc'])) ? $_SESSION['sqlcc'] : "";}
+                                                                                                     $sub=$this->sc_temp_sqlcc;
+
+
+if($sub !='')
+	{
+		$this->sc_temp_entrada_select="where codigoempresa=$this->sc_temp_usr_centrocostos";
+	}
+else
+	{
+		$this->sc_temp_entrada_select=$sub;
+	}
+
+$momento_actual=date('Y-m-d');
+
+$fecha =$momento_actual;
+if (isset($this->sc_temp_sqlcc)) {$_SESSION['sqlcc'] = $this->sc_temp_sqlcc;}
+if (isset($this->sc_temp_entrada_select)) {$_SESSION['entrada_select'] = $this->sc_temp_entrada_select;}
+if (isset($this->sc_temp_usr_centrocostos)) {$_SESSION['usr_centrocostos'] = $this->sc_temp_usr_centrocostos;}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off'; 
+      if (isset($fecha_day))
+      {
+          $fecha_dia = $fecha_day; 
+      }
+      if (isset($fecha_month))
+      {
+          $fecha_mes = $fecha_month; 
+      }
+      if (isset($fecha_year))
+      {
+          $fecha_ano = $fecha_year; 
+      }
+      if (isset($fecha))
+      {
+          $fecha = str_replace("0000", "", $fecha);
+          $fecha = str_replace("-00", "-", $fecha);
+          $fechaXX = explode("-", $fecha);
+          if (isset($fechaXX[2]))
+          {
+              $fecha_dia = $fechaXX[2]; 
+          }
+          if (isset($fechaXX[1]))
+          {
+              $fecha_mes = $fechaXX[1]; 
+          }
+          if (isset($fechaXX[0]))
+          {
+              $fecha_ano = $fechaXX[0]; 
+          }
+      }
+      if (isset($fecha_input_2_day))
+      {
+          $fecha_input_2_dia = $fecha_input_2_day; 
+      }
+      if (isset($fecha_input_2_month))
+      {
+          $fecha_input_2_mes = $fecha_input_2_month; 
+      }
+      if (isset($fecha_input_2_year))
+      {
+          $fecha_input_2_ano = $fecha_input_2_year; 
+      }
+      if (isset($fecha_2))
+      {
+          $fecha_2 = str_replace("0000", "", $fecha_2);
+          $fecha_2 = str_replace("-00", "-", $fecha_2);
+          $fechaXX = explode("-", $fecha_2);
+          if (isset($fechaXX[2]))
+          {
+              $fecha_input_2_dia = $fechaXX[2]; 
+          }
+          if (isset($fechaXX[1]))
+          {
+              $fecha_input_2_mes = $fechaXX[1]; 
+          }
+          if (isset($fechaXX[0]))
+          {
+              $fecha_input_2_ano = $fechaXX[0]; 
+          }
+      }
+    }
+   }
+
+   function processa_ajax()
+   {
+      global $NM_filters, $NM_filters_del, $nmgp_save_name, $nmgp_save_option, $NM_fields_refresh, $NM_parms_refresh, $Campo_bi, $Opc_bi, $NM_operador, $nmgp_save_origem;
+//-- ajax metodos ---
+      if ($this->NM_ajax_opcao == "ajax_filter_save")
+      {
+          ob_end_clean();
+          ob_end_clean();
+          $this->salva_filtro($nmgp_save_origem);
+          $this->NM_fil_ant = $this->gera_array_filtros();
+          $Nome_filter = "";
+          $Opt_filter  = "<option value=\"\"></option>\r\n";
+          foreach ($this->NM_fil_ant as $Cada_filter => $Tipo_filter)
+          {
+              if ($_SESSION['scriptcase']['charset'] != "UTF-8")
+              {
+                  $Tipo_filter[1] = sc_convert_encoding($Tipo_filter[1], "UTF-8", $_SESSION['scriptcase']['charset']);
+              }
+              if ($Tipo_filter[1] != $Nome_filter)
+              {
+                  $Nome_filter = $Tipo_filter[1];
+                  $Opt_filter .= "<option value=\"\">" . devs_en_tramite2_pack_protect_string($Nome_filter) . "</option>\r\n";
+              }
+              $Opt_filter .= "<option value=\"" . devs_en_tramite2_pack_protect_string($Tipo_filter[0]) . "\">.." . devs_en_tramite2_pack_protect_string($Cada_filter) .  "</option>\r\n";
+          }
+          $Ajax_select  = "<SELECT id=\"sel_recup_filters_bot\" name=\"NM_filters_bot\" onChange=\"nm_submit_filter(this, 'bot')\" size=\"1\">\r\n";
+          $Ajax_select .= $Opt_filter;
+          $Ajax_select .= "</SELECT>\r\n";
+          $this->Arr_result['setValue'][] = array('field' => "idAjaxSelect_NM_filters_bot", 'value' => $Ajax_select);
+          $Ajax_select = "<SELECT id=\"sel_filters_del_bot\" name=\"NM_filters_del_bot\" size=\"1\">\r\n";
+          $Ajax_select .= $Opt_filter;
+          $Ajax_select .= "</SELECT>\r\n";
+          $this->Arr_result['setValue'][] = array('field' => "idAjaxSelect_NM_filters_del_bot", 'value' => $Ajax_select);
+      }
+
+      if ($this->NM_ajax_opcao == "ajax_filter_delete")
+      {
+          ob_end_clean();
+          ob_end_clean();
+          $this->apaga_filtro();
+          $this->NM_fil_ant = $this->gera_array_filtros();
+          $Nome_filter = "";
+          $Opt_filter  = "<option value=\"\"></option>\r\n";
+          foreach ($this->NM_fil_ant as $Cada_filter => $Tipo_filter)
+          {
+              if ($_SESSION['scriptcase']['charset'] != "UTF-8")
+              {
+                  $Tipo_filter[1] = sc_convert_encoding($Tipo_filter[1], "UTF-8", $_SESSION['scriptcase']['charset']);
+              }
+              if ($Tipo_filter[1] != $Nome_filter)
+              {
+                  $Nome_filter  = $Tipo_filter[1];
+                  $Opt_filter .= "<option value=\"\">" .  devs_en_tramite2_pack_protect_string($Nome_filter) . "</option>\r\n";
+              }
+              $Opt_filter .= "<option value=\"" . devs_en_tramite2_pack_protect_string($Tipo_filter[0]) . "\">.." . devs_en_tramite2_pack_protect_string($Cada_filter) .  "</option>\r\n";
+          }
+          $Ajax_select  = "<SELECT id=\"sel_recup_filters_bot\" style=\"display:". (count($this->NM_fil_ant)>0?'':'none') .";\" name=\"NM_filters_bot\" onChange=\"nm_submit_filter(this, 'bot')\" size=\"1\">\r\n";
+          $Ajax_select .= $Opt_filter;
+          $Ajax_select .= "</SELECT>\r\n";
+          $this->Arr_result['setValue'][] = array('field' => "idAjaxSelect_NM_filters_bot", 'value' => $Ajax_select);
+          $Ajax_select = "<SELECT id=\"sel_filters_del_bot\" name=\"NM_filters_del_bot\" size=\"1\">\r\n";
+          $Ajax_select .= $Opt_filter;
+          $Ajax_select .= "</SELECT>\r\n";
+          $this->Arr_result['setValue'][] = array('field' => "idAjaxSelect_NM_filters_del_bot", 'value' => $Ajax_select);
+      }
+      if ($this->NM_ajax_opcao == "ajax_filter_select")
+      {
+          $this->Arr_result = $this->recupera_filtro($NM_filters);
+      }
+
+      if ($this->NM_ajax_opcao == 'autocomp_tipo_mov')
+      {
+          $tipo_mov = ($_SESSION['scriptcase']['charset'] != "UTF-8" && NM_is_utf8($_GET['q'])) ? sc_convert_encoding($_GET['q'], $_SESSION['scriptcase']['charset'], "UTF-8") : $_GET['q'];
+          $nmgp_def_dados = $this->lookup_ajax_tipo_mov($tipo_mov);
+          ob_end_clean();
+          ob_end_clean();
+          $count_aut_comp = 0;
+          $resp_aut_comp  = array();
+          foreach ($nmgp_def_dados as $Ind => $Lista)
+          {
+             if (is_array($Lista))
+             {
+                 foreach ($Lista as $Cod => $Valor)
+                 {
+                     if ($_GET['cod_desc'] == "S")
+                     {
+                         $Valor = $Cod . " - " . $Valor;
+                     }
+                     $resp_aut_comp[] = array('label' => $Valor , 'value' => $Cod);
+                     $count_aut_comp++;
+                 }
+             }
+             if ($count_aut_comp == $_GET['max_itens'])
+             {
+                 break;
+             }
+          }
+          $oJson = new Services_JSON();
+          echo $oJson->encode($resp_aut_comp);
+          $this->Db->Close(); 
+          exit;
+      }
+      if ($this->NM_ajax_opcao == 'autocomp_proveedor')
+      {
+          $proveedor = ($_SESSION['scriptcase']['charset'] != "UTF-8" && NM_is_utf8($_GET['q'])) ? sc_convert_encoding($_GET['q'], $_SESSION['scriptcase']['charset'], "UTF-8") : $_GET['q'];
+          $nmgp_def_dados = $this->lookup_ajax_proveedor($proveedor);
+          ob_end_clean();
+          ob_end_clean();
+          $count_aut_comp = 0;
+          $resp_aut_comp  = array();
+          foreach ($nmgp_def_dados as $Ind => $Lista)
+          {
+             if (is_array($Lista))
+             {
+                 foreach ($Lista as $Cod => $Valor)
+                 {
+                     if ($_GET['cod_desc'] == "S")
+                     {
+                         $Valor = $Cod . " - " . $Valor;
+                     }
+                     $resp_aut_comp[] = array('label' => $Valor , 'value' => $Cod);
+                     $count_aut_comp++;
+                 }
+             }
+             if ($count_aut_comp == $_GET['max_itens'])
+             {
+                 break;
+             }
+          }
+          $oJson = new Services_JSON();
+          echo $oJson->encode($resp_aut_comp);
+          $this->Db->Close(); 
+          exit;
+      }
+   }
+   function lookup_ajax_tipo_mov($tipo_mov)
+   {
+      $tipo_mov = substr($this->Db->qstr($tipo_mov), 1, -1);
+            $tipo_mov_look = substr($this->Db->qstr($tipo_mov), 1, -1); 
+      $nmgp_def_dados = array(); 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where   CAST (nombre AS TEXT)  like '%" . $tipo_mov . "%' order by nombre"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where   CAST (nombre AS VARCHAR)  like '%" . $tipo_mov . "%' order by nombre"; 
+      }
+      else
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where  nombre like '%" . $tipo_mov . "%' order by nombre"; 
+      }
+      foreach ($this->Ini->nm_col_dinamica as $nm_cada_col => $nm_nova_col)
+      {
+          $nm_comando = str_replace($nm_cada_col, $nm_nova_col, $nm_comando); 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_comando; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      if ($rs = $this->Db->Execute($nm_comando)) 
+      { 
+         while (!$rs->EOF) 
+         { 
+            $cmp1 = NM_charset_to_utf8(trim($rs->fields[0]));
+            $cmp2 = NM_charset_to_utf8(trim($rs->fields[1]));
+            $nmgp_def_dados[] = array($cmp1 => $cmp2); 
+            $rs->MoveNext() ; 
+         } 
+         $rs->Close() ; 
+      } 
+      else  
+      {  
+         $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+         exit; 
+      } 
+
+      return $nmgp_def_dados;
+   }
+   
+   function lookup_ajax_proveedor($proveedor)
+   {
+      $proveedor = substr($this->Db->qstr($proveedor), 1, -1);
+            $proveedor_look = substr($this->Db->qstr($proveedor), 1, -1); 
+      $nmgp_def_dados = array(); 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where   CAST (razon_social AS TEXT)  like '%" . $proveedor . "%' order by razon_social"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where   CAST (razon_social AS VARCHAR)  like '%" . $proveedor . "%' order by razon_social"; 
+      }
+      else
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where  razon_social like '%" . $proveedor . "%' order by razon_social"; 
+      }
+      foreach ($this->Ini->nm_col_dinamica as $nm_cada_col => $nm_nova_col)
+      {
+          $nm_comando = str_replace($nm_cada_col, $nm_nova_col, $nm_comando); 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_comando; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      if ($rs = $this->Db->Execute($nm_comando)) 
+      { 
+         while (!$rs->EOF) 
+         { 
+            $cmp1 = NM_charset_to_utf8(trim($rs->fields[0]));
+            $cmp2 = NM_charset_to_utf8(trim($rs->fields[1]));
+            $nmgp_def_dados[] = array($cmp1 => $cmp2); 
+            $rs->MoveNext() ; 
+         } 
+         $rs->Close() ; 
+      } 
+      else  
+      {  
+         $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+         exit; 
+      } 
+
+      return $nmgp_def_dados;
+   }
+   
+
+   /**
+    * @access  public
+    */
+   function processa_busca()
+   {
+      $this->inicializa_vars();
+      $this->trata_campos();
+      if (!empty($this->Campos_Mens_erro)) 
+      {
+          scriptcase_error_display($this->Campos_Mens_erro, ""); 
+          $this->monta_formulario();
+      }
+      else
+      {
+          $this->finaliza_resultado();
+      }
+   }
+
+   /**
+    * @access  public
+    */
+   function and_or()
+   {
+      $posWhere = strpos(strtolower($this->comando), "where");
+      if (FALSE === $posWhere)
+      {
+         $this->comando     .= " where (";
+         $this->comando_sum .= " and (";
+         $this->comando_fim  = " ) ";
+      }
+      if ($this->comando_ini == "ini")
+      {
+          if (FALSE !== $posWhere)
+          {
+              $this->comando     .= " and ( ";
+              $this->comando_sum .= " and ( ";
+              $this->comando_fim  = " ) ";
+          }
+         $this->comando_ini  = "";
+      }
+      elseif ("or" == $this->NM_operador)
+      {
+         $this->comando        .= " or ";
+         $this->comando_sum    .= " or ";
+         $this->comando_filtro .= " or ";
+      }
+      else
+      {
+         $this->comando        .= " and ";
+         $this->comando_sum    .= " and ";
+         $this->comando_filtro .= " and ";
+      }
+   }
+
+   /**
+    * @access  public
+    * @param  string  $nome  
+    * @param  string  $condicao  
+    * @param  mixed  $campo  
+    * @param  mixed  $campo2  
+    * @param  string  $nome_campo  
+    * @param  string  $tp_campo  
+    * @global  array  $nmgp_tab_label  
+    */
+   function monta_condicao($nome, $condicao, $campo, $campo2 = "", $nome_campo="", $tp_campo="")
+   {
+      global $nmgp_tab_label;
+      $condicao   = strtoupper($condicao);
+      $nm_aspas   = "'";
+      $nm_aspas1  = "'";
+      $Nm_numeric = array();
+      $nm_esp_postgres = array();
+      $nm_ini_lower = "";
+      $nm_fim_lower = "";
+      $Nm_numeric[] = "id";$Nm_numeric[] = "tipo_mov";$Nm_numeric[] = "centro_costo";$Nm_numeric[] = "articulos";$Nm_numeric[] = "cantidad";$Nm_numeric[] = "vr_unit";$Nm_numeric[] = "vt_total";$Nm_numeric[] = "idmov";$Nm_numeric[] = "proveedor";$Nm_numeric[] = "mala_calidad";$Nm_numeric[] = "estado_dev";$Nm_numeric[] = "id_envio_central";
+      $campo_join = strtolower(str_replace(".", "_", $nome));
+      if (in_array($campo_join, $Nm_numeric))
+      {
+          if ($condicao == "EP" || $condicao == "NE")
+          {
+              return;
+          }
+         if ($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['decimal_db'] == ".")
+         {
+            $nm_aspas  = "";
+            $nm_aspas1 = "";
+         }
+         if ($condicao != "IN")
+         {
+            if ($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['decimal_db'] == ".")
+            {
+               $campo  = str_replace(",", ".", $campo);
+               $campo2 = str_replace(",", ".", $campo2);
+            }
+            if ($campo == "")
+            {
+               $campo = 0;
+            }
+            if ($campo2 == "")
+            {
+               $campo2 = 0;
+            }
+         }
+      }
+      $Nm_datas[] = "fecha";
+      if (in_array($campo_join, $Nm_datas))
+      {
+          if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access))
+          {
+             $nm_aspas  = "#";
+             $nm_aspas1 = "#";
+          }
+          if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['SC_sep_date']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['SC_sep_date']))
+          {
+              $nm_aspas  = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['SC_sep_date'];
+              $nm_aspas1 = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['SC_sep_date1'];
+          }
+      }
+      if ($campo == "" && $condicao != "NU" && $condicao != "NN" && $condicao != "EP" && $condicao != "NE")
+      {
+         return;
+      }
+      else
+      {
+         $tmp_pos = strpos($campo, "##@@");
+         if ($tmp_pos === false)
+         {
+             $res_lookup = $campo;
+         }
+         else
+         {
+             $res_lookup = substr($campo, $tmp_pos + 4);
+             $campo = substr($campo, 0, $tmp_pos);
+             if ($campo == "" && $condicao != "NU" && $condicao != "NN" && $condicao != "EP" && $condicao != "NE")
+             {
+                 return;
+             }
+         }
+         $tmp_pos = strpos($this->cmp_formatado[$nome_campo], "##@@");
+         if ($tmp_pos !== false)
+         {
+             $this->cmp_formatado[$nome_campo] = substr($this->cmp_formatado[$nome_campo], $tmp_pos + 4);
+         }
+         $this->and_or();
+         $campo  = substr($this->Db->qstr($campo), 1, -1);
+         $campo2 = substr($this->Db->qstr($campo2), 1, -1);
+         $nome_sum = "bodega_virtual.$nome";
+         if ($tp_campo == "TIMESTAMP")
+         {
+             $tp_campo = "DATETIME";
+         }
+         if (in_array($campo_join, $Nm_numeric) && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres) && ($condicao == "II" || $condicao == "QP" || $condicao == "NP"))
+         {
+             $nome     = "CAST ($nome AS TEXT)";
+             $nome_sum = "CAST ($nome_sum AS TEXT)";
+         }
+         if (in_array($campo_join, $nm_esp_postgres) && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+         {
+             $nome     = "CAST ($nome AS TEXT)";
+             $nome_sum = "CAST ($nome_sum AS TEXT)";
+         }
+         if (substr($tp_campo, 0, 8) == "DATETIME" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres) && !$this->Date_part)
+         {
+             if (in_array($condicao, array('II','QP','NP','IN','EP','NE'))) {
+                 $nome     = "to_char ($nome, 'YYYY-MM-DD hh24:mi:ss')";
+                 $nome_sum = "to_char ($nome_sum, 'YYYY-MM-DD hh24:mi:ss')";
+             }
+         }
+         elseif (substr($tp_campo, 0, 4) == "DATE" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres) && !$this->Date_part)
+         {
+             if (in_array($condicao, array('II','QP','NP','IN','EP','NE'))) {
+                 $nome     = "to_char ($nome, 'YYYY-MM-DD')";
+                 $nome_sum = "to_char ($nome_sum, 'YYYY-MM-DD')";
+             }
+         }
+         elseif (substr($tp_campo, 0, 4) == "TIME" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres) && !$this->Date_part)
+         {
+             if (in_array($condicao, array('II','QP','NP','IN','EP','NE'))) {
+                 $nome     = "to_char ($nome, 'hh24:mi:ss')";
+                 $nome_sum = "to_char ($nome_sum, 'hh24:mi:ss')";
+             }
+         }
+         if ($tp_campo == "DATE" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql) && !$this->Date_part)
+         {
+             if (in_array($condicao, array('II','QP','NP','IN','EP','NE'))) {
+                 $nome     = "convert(char(10),$nome,121)";
+                 $nome_sum = "convert(char(10),$nome_sum,121)";
+             }
+         }
+         if ($tp_campo == "DATETIME" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql) && !$this->Date_part)
+         {
+             if (in_array($condicao, array('II','QP','NP','IN','EP','NE'))) {
+                 $nome     = "convert(char(19),$nome,121)";
+                 $nome_sum = "convert(char(19),$nome_sum,121)";
+             }
+         }
+         if (substr($tp_campo, 0, 8) == "DATETIME" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle) && !$this->Date_part)
+         {
+             $nome     = "TO_DATE(TO_CHAR($nome, 'yyyy-mm-dd hh24:mi:ss'), 'yyyy-mm-dd hh24:mi:ss')";
+             $nome_sum = "TO_DATE(TO_CHAR($nome_sum, 'yyyy-mm-dd hh24:mi:ss'), 'yyyy-mm-dd hh24:mi:ss')";
+             $tp_campo = "DATETIME";
+         }
+         if (substr($tp_campo, 0, 8) == "DATETIME" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix) && !$this->Date_part)
+         {
+             $nome     = "EXTEND($nome, YEAR TO FRACTION)";
+             $nome_sum = "EXTEND($nome_sum, YEAR TO FRACTION)";
+         }
+         elseif (substr($tp_campo, 0, 4) == "DATE" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix) && !$this->Date_part)
+         {
+             $nome     = "EXTEND($nome, YEAR TO DAY)";
+             $nome_sum = "EXTEND($nome_sum, YEAR TO DAY)";
+         }
+         if (in_array($campo_join, $Nm_numeric) && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress) && ($condicao == "II" || $condicao == "QP" || $condicao == "NP"))
+         {
+             $nome     = "CAST ($nome AS VARCHAR(255))";
+             $nome_sum = "CAST ($nome_sum AS VARCHAR(255))";
+         }
+         if (substr($tp_campo, 0, 8) == "DATETIME" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress) && !$this->Date_part)
+         {
+             if (in_array($condicao, array('II','QP','NP','IN','EP','NE'))) {
+                 $nome     = "to_char ($nome, 'YYYY-MM-DD hh24:mi:ss')";
+                 $nome_sum = "to_char ($nome_sum, 'YYYY-MM-DD hh24:mi:ss')";
+             }
+         }
+         if (substr($tp_campo, 0, 4) == "DATE" && in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress) && !$this->Date_part)
+         {
+             if (in_array($condicao, array('II','QP','NP','IN','EP','NE'))) {
+                 $nome     = "to_char ($nome, 'YYYY-MM-DD')";
+                 $nome_sum = "to_char ($nome_sum, 'YYYY-MM-DD')";
+             }
+         }
+         switch ($condicao)
+         {
+            case "EQ":     // 
+               $this->comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " = " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_sum    .= $nm_ini_lower . $nome_sum . $nm_fim_lower . " = " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_filtro .= $nm_ini_lower . $nome . $nm_fim_lower. " = " . $nm_aspas . $campo . $nm_aspas1;
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_equl'] . " " . $this->cmp_formatado[$nome_campo] . "##*@@";
+            break;
+            case "II":     // 
+               $this->comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " like '" . $campo . "%'";
+               $this->comando_sum    .= $nm_ini_lower . $nome_sum . $nm_fim_lower . " like '" . $campo . "%'";
+               $this->comando_filtro .= $nm_ini_lower . $nome . $nm_fim_lower . " like '" . $campo . "%'";
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_strt'] . " " . $this->cmp_formatado[$nome_campo] . "##*@@";
+            break;
+             case "QP";     // 
+             case "NP";     // 
+                $concat = " " . $this->NM_operador . " ";
+                if ($condicao == "QP")
+                {
+                    $op_all    = " like ";
+                    $lang_like = $this->Ini->Nm_lang['lang_srch_like'];
+                }
+                else
+                {
+                    $op_all    = " not like ";
+                    $lang_like = $this->Ini->Nm_lang['lang_srch_not_like'];
+                }
+               $NM_cond    = "";
+               $NM_cmd     = "";
+               $NM_cmd_sum = "";
+               if (substr($tp_campo, 0, 4) == "DATE" && $this->Date_part)
+               {
+                   if ($this->NM_data_qp['ano'] != "____")
+                   {
+                       $NM_cond    .= (empty($NM_cmd)) ? "" : " " . $this->Ini->Nm_lang['lang_srch_and_cond'] . " ";
+                       $NM_cond    .= $this->Ini->Nm_lang['lang_srch_year'] . " " . $this->Lang_date_part . " " . $this->NM_data_qp['ano'];
+                       $NM_cmd     .= (empty($NM_cmd)) ? "" : $concat;
+                       $NM_cmd_sum .= (empty($NM_cmd_sum)) ? "" : $concat;
+                       if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+                       {
+                           $NM_cmd     .= "strftime('%Y', " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           $NM_cmd_sum .= "strftime('%Y', " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+                       {
+                           $NM_cmd     .= "extract(year from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(year from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'YYYY') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'YYYY') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= $this->Ini_date_char . "extract('year' from " . $nome . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                               $NM_cmd_sum .= $this->Ini_date_char . "extract('year' from " . $nome_sum . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           }
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+                       {
+                           $NM_cmd     .= "extract(year from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(year from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+                       {
+                           $NM_cmd     .= "TO_CHAR(" . $nome . ", 'YYYY')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           $NM_cmd_sum .= "TO_CHAR(" . $nome_sum . ", 'YYYY')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+                       {
+                           $NM_cmd     .= "DATEPART(year, " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           $NM_cmd_sum .= "DATEPART(year, " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'YYYY') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'YYYY') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= "year (" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                               $NM_cmd_sum .= "year (" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           }
+                       }
+                       else
+                       {
+                           $NM_cmd     .= "year(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                           $NM_cmd_sum .= "year(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['ano'] . $this->End_date_part;
+                       }
+                   }
+                   if ($this->NM_data_qp['mes'] != "__")
+                   {
+                       $NM_cond    .= (empty($NM_cmd)) ? "" : " " . $this->Ini->Nm_lang['lang_srch_and_cond'] . " ";
+                       $NM_cond    .= $this->Ini->Nm_lang['lang_srch_mnth'] . " " . $this->Lang_date_part . " " . $this->NM_data_qp['mes'];
+                       $NM_cmd     .= (empty($NM_cmd)) ? "" : $concat;
+                       $NM_cmd_sum .= (empty($NM_cmd_sum)) ? "" : $concat;
+                       if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+                       {
+                           $NM_cmd     .= "strftime('%m', " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           $NM_cmd_sum .= "strftime('%m', " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+                       {
+                           $NM_cmd     .= "extract(month from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(month from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'MM') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'MM') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= $this->Ini_date_char . "extract('month' from " . $nome . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                               $NM_cmd_sum .= $this->Ini_date_char . "extract('month' from " . $nome_sum . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           }
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+                       {
+                           $NM_cmd     .= "extract(month from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(month from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+                       {
+                           $NM_cmd     .= "TO_CHAR(" . $nome . ", 'MM')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           $NM_cmd_sum .= "TO_CHAR(" . $nome_sum . ", 'MM')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+                       {
+                           $NM_cmd     .= "DATEPART(month, " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           $NM_cmd_sum .= "DATEPART(month, " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'MM') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'MM') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= "month (" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                               $NM_cmd_sum .= "month (" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           }
+                       }
+                       else
+                       {
+                           $NM_cmd     .= "month(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                           $NM_cmd_sum .= "month(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['mes'] . $this->End_date_part;
+                       }
+                   }
+                   if ($this->NM_data_qp['dia'] != "__")
+                   {
+                       $NM_cond    .= (empty($NM_cmd)) ? "" : " " . $this->Ini->Nm_lang['lang_srch_and_cond'] . " ";
+                       $NM_cond    .= $this->Ini->Nm_lang['lang_srch_days'] . " " . $this->Lang_date_part . " " . $this->NM_data_qp['dia'];
+                       $NM_cmd     .= (empty($NM_cmd)) ? "" : $concat;
+                       $NM_cmd_sum .= (empty($NM_cmd_sum)) ? "" : $concat;
+                       if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+                       {
+                           $NM_cmd     .= "strftime('%d', " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           $NM_cmd_sum .= "strftime('%d', " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+                       {
+                           $NM_cmd     .= "extract(day from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(day from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'DD') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'DD') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= $this->Ini_date_char . "extract('day' from " . $nome . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                               $NM_cmd_sum .= $this->Ini_date_char . "extract('day' from " . $nome_sum . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           }
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+                       {
+                           $NM_cmd     .= "extract(day from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(day from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+                       {
+                           $NM_cmd     .= "TO_CHAR(" . $nome . ", 'DD')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           $NM_cmd_sum .= "TO_CHAR(" . $nome_sum . ", 'DD')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+                       {
+                           $NM_cmd     .= "DATEPART(day, " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           $NM_cmd_sum .= "DATEPART(day, " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'DD') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'DD') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= "DAYOFMONTH(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                               $NM_cmd_sum .= "DAYOFMONTH(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           }
+                       }
+                       else
+                       {
+                           $NM_cmd     .= "day(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                           $NM_cmd_sum .= "day(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['dia'] . $this->End_date_part;
+                       }
+                   }
+               }
+               if (strpos($tp_campo, "TIME") !== false && $this->Date_part)
+               {
+                   if ($this->NM_data_qp['hor'] != "__")
+                   {
+                       $NM_cond    .= (empty($NM_cmd)) ? "" : " " . $this->Ini->Nm_lang['lang_srch_and_cond'] . " ";
+                       $NM_cond    .= $this->Ini->Nm_lang['lang_srch_time'] . " " . $this->Lang_date_part . " " . $this->NM_data_qp['hor'];
+                       $NM_cmd     .= (empty($NM_cmd)) ? "" : $concat;
+                       $NM_cmd_sum .= (empty($NM_cmd_sum)) ? "" : $concat;
+                       if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+                       {
+                           $NM_cmd     .= "strftime('%H', " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           $NM_cmd_sum .= "strftime('%H', " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+                       {
+                           $NM_cmd     .= "extract(hour from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(hour from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'hh24') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'hh24') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= $this->Ini_date_char . "extract('hour' from " . $nome . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                               $NM_cmd_sum .= $this->Ini_date_char . "extract('hour' from " . $nome_sum . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           }
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+                       {
+                           $NM_cmd     .= "extract(hour from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(hour from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+                       {
+                           $NM_cmd     .= "TO_CHAR(" . $nome . ", 'HH24')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           $NM_cmd_sum .= "TO_CHAR(" . $nome_sum . ", 'HH24')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+                       {
+                           $NM_cmd     .= "DATEPART(hour, " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           $NM_cmd_sum .= "DATEPART(hour, " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'hh24') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'hh24') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= "hour(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                               $NM_cmd_sum .= "hour(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           }
+                       }
+                       else
+                       {
+                           $NM_cmd     .= "hour(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                           $NM_cmd_sum .= "hour(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['hor'] . $this->End_date_part;
+                       }
+                   }
+                   if ($this->NM_data_qp['min'] != "__")
+                   {
+                       $NM_cond    .= (empty($NM_cmd)) ? "" : " " . $this->Ini->Nm_lang['lang_srch_and_cond'] . " ";
+                       $NM_cond    .= $this->Ini->Nm_lang['lang_srch_mint'] . " " . $this->Lang_date_part . " " . $this->NM_data_qp['min'];
+                       $NM_cmd     .= (empty($NM_cmd)) ? "" : $concat;
+                       $NM_cmd_sum .= (empty($NM_cmd_sum)) ? "" : $concat;
+                       if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+                       {
+                           $NM_cmd     .= "strftime('%M', " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           $NM_cmd_sum .= "strftime('%M', " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+                       {
+                           $NM_cmd     .= "extract(minute from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(minute from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'mi') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'mi') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= $this->Ini_date_char . "extract('minute' from " . $nome . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                               $NM_cmd_sum .= $this->Ini_date_char . "extract('minute' from " . $nome_sum . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           }
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+                       {
+                           $NM_cmd     .= "extract(minute from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(minute from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+                       {
+                           $NM_cmd     .= "TO_CHAR(" . $nome . ", 'MI')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           $NM_cmd_sum .= "TO_CHAR(" . $nome_sum . ", 'MI')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+                       {
+                           $NM_cmd     .= "DATEPART(minute, " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           $NM_cmd_sum .= "DATEPART(minute, " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'mi') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'mi') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= "minute(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                               $NM_cmd_sum .= "minute(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           }
+                       }
+                       else
+                       {
+                           $NM_cmd     .= "minute(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                           $NM_cmd_sum .= "minute(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['min'] . $this->End_date_part;
+                       }
+                   }
+                   if ($this->NM_data_qp['seg'] != "__")
+                   {
+                       $NM_cond    .= (empty($NM_cmd)) ? "" : " " . $this->Ini->Nm_lang['lang_srch_and_cond'] . " ";
+                       $NM_cond    .= $this->Ini->Nm_lang['lang_srch_scnd'] . " " . $this->Lang_date_part . " " . $this->NM_data_qp['seg'];
+                       $NM_cmd     .= (empty($NM_cmd)) ? "" : $concat;
+                       $NM_cmd_sum .= (empty($NM_cmd_sum)) ? "" : $concat;
+                       if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+                       {
+                           $NM_cmd     .= "strftime('%S', " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           $NM_cmd_sum .= "strftime('%S', " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+                       {
+                           $NM_cmd     .= "extract(second from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(second from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'ss') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'ss') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= $this->Ini_date_char . "extract('second' from " . $nome . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                               $NM_cmd_sum .= $this->Ini_date_char . "extract('second' from " . $nome_sum . ")" . $this->End_date_char . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           }
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_ibase))
+                       {
+                           $NM_cmd     .= "extract(second from " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           $NM_cmd_sum .= "extract(second from " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+                       {
+                           $NM_cmd     .= "TO_CHAR(" . $nome . ", 'SS')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           $NM_cmd_sum .= "TO_CHAR(" . $nome_sum . ", 'SS')" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+                       {
+                           $NM_cmd     .= "DATEPART(second, " . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           $NM_cmd_sum .= "DATEPART(second, " . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                       }
+                       elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_progress))
+                       {
+                           if (trim($this->Operador_date_part) == "like" || trim($this->Operador_date_part) == "not like")
+                           {
+                               $NM_cmd     .= "to_char (" . $nome . ", 'ss') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                               $NM_cmd_sum .= "to_char (" . $nome_sum . ", 'ss') " . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           }
+                           else
+                           {
+                               $NM_cmd     .= "second(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                               $NM_cmd_sum .= "second(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           }
+                       }
+                       else
+                       {
+                           $NM_cmd     .= "second(" . $nome . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                           $NM_cmd_sum .= "second(" . $nome_sum . ")" . $this->Operador_date_part . $this->Ini_date_part . $this->NM_data_qp['seg'] . $this->End_date_part;
+                       }
+                   }
+               }
+               if ($this->Date_part)
+               {
+                   if (!empty($NM_cmd))
+                   {
+                       $NM_cmd     = " (" . $NM_cmd . ")";
+                       $NM_cmd_sum = " (" . $NM_cmd_sum . ")";
+                       $this->comando        .= $NM_cmd;
+                       $this->comando_sum    .= $NM_cmd_sum;
+                       $this->comando_filtro .= $NM_cmd;
+                       $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . ": " . $NM_cond . "##*@@";
+                   }
+               }
+               else
+               {
+                   $this->comando        .= $nm_ini_lower . $nome . $nm_fim_lower . $op_all . "'%" . $campo . "%'";
+                   $this->comando_sum    .= $nm_ini_lower . $nome_sum . $nm_fim_lower . $op_all . "'%" . $campo . "%'";
+                   $this->comando_filtro .= $nm_ini_lower . $nome . $nm_fim_lower . $op_all . "'%" . $campo . "%'";
+                   $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $lang_like . " " . $this->cmp_formatado[$nome_campo] . "##*@@";
+               }
+            break;
+            case "DF":     // 
+               $this->comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " <> " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_sum    .= $nm_ini_lower . $nome_sum . $nm_fim_lower . " <> " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_filtro .= $nm_ini_lower . $nome . $nm_fim_lower . " <> " . $nm_aspas . $campo . $nm_aspas1;
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_diff'] . " " . $this->cmp_formatado[$nome_campo] . "##*@@";
+            break;
+            case "GT":     // 
+               $this->comando        .= " $nome > " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_sum    .= " $nome_sum > " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_filtro .= " $nome > " . $nm_aspas . $campo . $nm_aspas1;
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_grtr'] . " " . $this->cmp_formatado[$nome_campo] . "##*@@";
+            break;
+            case "GE":     // 
+               $this->comando        .= " $nome >= " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_sum    .= " $nome_sum >= " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_filtro .= " $nome >= " . $nm_aspas . $campo . $nm_aspas1;
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_grtr_equl'] . " " . $this->cmp_formatado[$nome_campo] . "##*@@";
+            break;
+            case "LT":     // 
+               $this->comando        .= " $nome < " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_sum    .= " $nome_sum < " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_filtro .= " $nome < " . $nm_aspas . $campo . $nm_aspas1;
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_less'] . " " . $this->cmp_formatado[$nome_campo] . "##*@@";
+            break;
+            case "LE":     // 
+               $this->comando        .= " $nome <= " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_sum    .= " $nome_sum <= " . $nm_aspas . $campo . $nm_aspas1;
+               $this->comando_filtro .= " $nome <= " . $nm_aspas . $campo . $nm_aspas1;
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_less_equl'] . " " . $this->cmp_formatado[$nome_campo] . "##*@@";
+            break;
+            case "BW":     // 
+               $this->comando        .= " $nome between " . $nm_aspas . $campo . $nm_aspas1 . " and " . $nm_aspas . $campo2 . $nm_aspas1;
+               $this->comando_sum    .= " $nome_sum between " . $nm_aspas . $campo . $nm_aspas1 . " and " . $nm_aspas . $campo2 . $nm_aspas1;
+               $this->comando_filtro .= " $nome between " . $nm_aspas . $campo . $nm_aspas1 . " and " . $nm_aspas . $campo2 . $nm_aspas1;
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_betw'] . " " . $this->cmp_formatado[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_and_cond'] . " " . $this->cmp_formatado[$nome_campo . "_input_2"] . "##*@@";
+            break;
+            case "IN":     // 
+               $nm_sc_valores = explode(",", $campo);
+               $cond_str  = "";
+               $nm_cond   = "";
+               if (!empty($nm_sc_valores))
+               {
+                   foreach ($nm_sc_valores as $nm_sc_valor)
+                   {
+                      if (in_array($campo_join, $Nm_numeric) && substr_count($nm_sc_valor, ".") > 1)
+                      {
+                         $nm_sc_valor = str_replace(".", "", $nm_sc_valor);
+                      }
+                      if ("" != $cond_str)
+                      {
+                         $cond_str .= ",";
+                         $nm_cond  .= " " . $this->Ini->Nm_lang['lang_srch_orr_cond'] . " ";
+                      }
+                      $cond_str .= $nm_aspas . $nm_sc_valor . $nm_aspas1;
+                      $nm_cond  .= $nm_aspas . $nm_sc_valor . $nm_aspas1;
+                   }
+               }
+               $this->comando        .= $nm_ini_lower . $nome . $nm_fim_lower . " in (" . $cond_str . ")";
+               $this->comando_sum    .= $nm_ini_lower . $nome_sum . $nm_fim_lower . " in (" . $cond_str . ")";
+               $this->comando_filtro .= $nm_ini_lower . $nome . $nm_fim_lower . " in (" . $cond_str . ")";
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_like'] . " " . $nm_cond . "##*@@";
+            break;
+            case "NU":     // 
+               $this->comando        .= " $nome IS NULL ";
+               $this->comando_sum    .= " $nome_sum IS NULL ";
+               $this->comando_filtro .= " $nome IS NULL ";
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_null'] . "##*@@";
+            break;
+            case "NN":     // 
+               $this->comando        .= " $nome IS NOT NULL ";
+               $this->comando_sum    .= " $nome_sum IS NOT NULL ";
+               $this->comando_filtro .= " $nome IS NOT NULL ";
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_nnul'] . "##*@@";
+            break;
+            case "EP":     // 
+               $this->comando        .= " $nome = '' ";
+               $this->comando_sum    .= " $nome_sum = '' ";
+               $this->comando_filtro .= " $nome = '' ";
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_empty'] . "##*@@";
+            break;
+            case "NE":     // 
+               $this->comando        .= " $nome <> '' ";
+               $this->comando_sum    .= " $nome_sum <> '' ";
+               $this->comando_filtro .= " $nome <> '' ";
+               $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $nmgp_tab_label[$nome_campo] . " " . $this->Ini->Nm_lang['lang_srch_nempty'] . "##*@@";
+            break;
+         }
+      }
+   }
+
+   function nm_prep_date(&$val, $tp, $tsql, &$cond, $format_nd, $tp_nd)
+   {
+       $fill_dt = false;
+       if ($tsql == "TIMESTAMP")
+       {
+           $tsql = "DATETIME";
+       }
+       $cond = strtoupper($cond);
+       if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_access) && $tp != "ND")
+       {
+           if ($cond == "EP")
+           {
+               $cond = "NU";
+           }
+           if ($cond == "NE")
+           {
+               $cond = "NN";
+           }
+       }
+       if ($cond == "NU" || $cond == "NN" || $cond == "EP" || $cond == "NE")
+       {
+           $val    = array();
+           $val[0] = "";
+           return;
+       }
+       if ($cond != "II" && $cond != "QP" && $cond != "NP")
+       {
+           $fill_dt = true;
+       }
+       if ($fill_dt)
+       {
+           $val[0]['dia'] = (!empty($val[0]['dia']) && strlen($val[0]['dia']) == 1) ? "0" . $val[0]['dia'] : $val[0]['dia'];
+           $val[0]['mes'] = (!empty($val[0]['mes']) && strlen($val[0]['mes']) == 1) ? "0" . $val[0]['mes'] : $val[0]['mes'];
+           if ($tp == "DH")
+           {
+               $val[0]['hor'] = (!empty($val[0]['hor']) && strlen($val[0]['hor']) == 1) ? "0" . $val[0]['hor'] : $val[0]['hor'];
+               $val[0]['min'] = (!empty($val[0]['min']) && strlen($val[0]['min']) == 1) ? "0" . $val[0]['min'] : $val[0]['min'];
+               $val[0]['seg'] = (!empty($val[0]['seg']) && strlen($val[0]['seg']) == 1) ? "0" . $val[0]['seg'] : $val[0]['seg'];
+           }
+           if ($cond == "BW")
+           {
+               $val[1]['dia'] = (!empty($val[1]['dia']) && strlen($val[1]['dia']) == 1) ? "0" . $val[1]['dia'] : $val[1]['dia'];
+               $val[1]['mes'] = (!empty($val[1]['mes']) && strlen($val[1]['mes']) == 1) ? "0" . $val[1]['mes'] : $val[1]['mes'];
+               if ($tp == "DH")
+               {
+                   $val[1]['hor'] = (!empty($val[1]['hor']) && strlen($val[1]['hor']) == 1) ? "0" . $val[1]['hor'] : $val[1]['hor'];
+                   $val[1]['min'] = (!empty($val[1]['min']) && strlen($val[1]['min']) == 1) ? "0" . $val[1]['min'] : $val[1]['min'];
+                   $val[1]['seg'] = (!empty($val[1]['seg']) && strlen($val[1]['seg']) == 1) ? "0" . $val[1]['seg'] : $val[1]['seg'];
+               }
+           }
+       }
+       if ($cond == "BW")
+       {
+           $this->NM_data_1 = array();
+           $this->NM_data_1['ano'] = (isset($val[0]['ano']) && !empty($val[0]['ano'])) ? $val[0]['ano'] : "____";
+           $this->NM_data_1['mes'] = (isset($val[0]['mes']) && !empty($val[0]['mes'])) ? $val[0]['mes'] : "__";
+           $this->NM_data_1['dia'] = (isset($val[0]['dia']) && !empty($val[0]['dia'])) ? $val[0]['dia'] : "__";
+           $this->NM_data_1['hor'] = (isset($val[0]['hor']) && !empty($val[0]['hor'])) ? $val[0]['hor'] : "__";
+           $this->NM_data_1['min'] = (isset($val[0]['min']) && !empty($val[0]['min'])) ? $val[0]['min'] : "__";
+           $this->NM_data_1['seg'] = (isset($val[0]['seg']) && !empty($val[0]['seg'])) ? $val[0]['seg'] : "__";
+           $this->data_menor($this->NM_data_1);
+           $this->NM_data_2 = array();
+           $this->NM_data_2['ano'] = (isset($val[1]['ano']) && !empty($val[1]['ano'])) ? $val[1]['ano'] : "____";
+           $this->NM_data_2['mes'] = (isset($val[1]['mes']) && !empty($val[1]['mes'])) ? $val[1]['mes'] : "__";
+           $this->NM_data_2['dia'] = (isset($val[1]['dia']) && !empty($val[1]['dia'])) ? $val[1]['dia'] : "__";
+           $this->NM_data_2['hor'] = (isset($val[1]['hor']) && !empty($val[1]['hor'])) ? $val[1]['hor'] : "__";
+           $this->NM_data_2['min'] = (isset($val[1]['min']) && !empty($val[1]['min'])) ? $val[1]['min'] : "__";
+           $this->NM_data_2['seg'] = (isset($val[1]['seg']) && !empty($val[1]['seg'])) ? $val[1]['seg'] : "__";
+           $this->data_maior($this->NM_data_2);
+           $val = array();
+           if ($tp == "ND")
+           {
+               $out_dt1 = $format_nd;
+               $out_dt1 = str_replace("yyyy", $this->NM_data_1['ano'], $out_dt1);
+               $out_dt1 = str_replace("mm",   $this->NM_data_1['mes'], $out_dt1);
+               $out_dt1 = str_replace("dd",   $this->NM_data_1['dia'], $out_dt1);
+               $out_dt1 = str_replace("hh",   "", $out_dt1);
+               $out_dt1 = str_replace("ii",   "", $out_dt1);
+               $out_dt1 = str_replace("ss",   "", $out_dt1);
+               $out_dt2 = $format_nd;
+               $out_dt2 = str_replace("yyyy", $this->NM_data_2['ano'], $out_dt2);
+               $out_dt2 = str_replace("mm",   $this->NM_data_2['mes'], $out_dt2);
+               $out_dt2 = str_replace("dd",   $this->NM_data_2['dia'], $out_dt2);
+               $out_dt2 = str_replace("hh",   "", $out_dt2);
+               $out_dt2 = str_replace("ii",   "", $out_dt2);
+               $out_dt2 = str_replace("ss",   "", $out_dt2);
+               $val[0] = $out_dt1;
+               $val[1] = $out_dt2;
+               return;
+           }
+           if ($tsql == "TIME")
+           {
+               $val[0] = $this->NM_data_1['hor'] . ":" . $this->NM_data_1['min'] . ":" . $this->NM_data_1['seg'];
+               $val[1] = $this->NM_data_2['hor'] . ":" . $this->NM_data_2['min'] . ":" . $this->NM_data_2['seg'];
+           }
+           elseif (substr($tsql, 0, 4) == "DATE")
+           {
+               $val[0] = $this->NM_data_1['ano'] . "-" . $this->NM_data_1['mes'] . "-" . $this->NM_data_1['dia'];
+               $val[1] = $this->NM_data_2['ano'] . "-" . $this->NM_data_2['mes'] . "-" . $this->NM_data_2['dia'];
+               if (strpos($tsql, "TIME") !== false)
+               {
+                   $val[0] .= " " . $this->NM_data_1['hor'] . ":" . $this->NM_data_1['min'] . ":" . $this->NM_data_1['seg'];
+                   $val[1] .= " " . $this->NM_data_2['hor'] . ":" . $this->NM_data_2['min'] . ":" . $this->NM_data_2['seg'];
+               }
+           }
+           return;
+       }
+       $this->NM_data_qp = array();
+       $this->NM_data_qp['ano'] = (isset($val[0]['ano']) && $val[0]['ano'] != "") ? $val[0]['ano'] : "____";
+       $this->NM_data_qp['mes'] = (isset($val[0]['mes']) && $val[0]['mes'] != "") ? $val[0]['mes'] : "__";
+       $this->NM_data_qp['dia'] = (isset($val[0]['dia']) && $val[0]['dia'] != "") ? $val[0]['dia'] : "__";
+       $this->NM_data_qp['hor'] = (isset($val[0]['hor']) && $val[0]['hor'] != "") ? $val[0]['hor'] : "__";
+       $this->NM_data_qp['min'] = (isset($val[0]['min']) && $val[0]['min'] != "") ? $val[0]['min'] : "__";
+       $this->NM_data_qp['seg'] = (isset($val[0]['seg']) && $val[0]['seg'] != "") ? $val[0]['seg'] : "__";
+       if ($tp != "ND" && ($cond == "LE" || $cond == "LT" || $cond == "GE" || $cond == "GT"))
+       {
+           $count_fill = 0;
+           foreach ($this->NM_data_qp as $x => $tx)
+           {
+               if (substr($tx, 0, 2) != "__")
+               {
+                   $count_fill++;
+               }
+           }
+           if ($count_fill > 1)
+           {
+               if ($cond == "LE" || $cond == "GT")
+               {
+                   $this->data_maior($this->NM_data_qp);
+               }
+               else
+               {
+                   $this->data_menor($this->NM_data_qp);
+               }
+               if ($tsql == "TIME")
+               {
+                   $val[0] = $this->NM_data_qp['hor'] . ":" . $this->NM_data_qp['min'] . ":" . $this->NM_data_qp['seg'];
+               }
+               elseif (substr($tsql, 0, 4) == "DATE")
+               {
+                   $val[0] = $this->NM_data_qp['ano'] . "-" . $this->NM_data_qp['mes'] . "-" . $this->NM_data_qp['dia'];
+                   if (strpos($tsql, "TIME") !== false)
+                   {
+                       $val[0] .= " " . $this->NM_data_qp['hor'] . ":" . $this->NM_data_qp['min'] . ":" . $this->NM_data_qp['seg'];
+                   }
+               }
+               return;
+           }
+       }
+       foreach ($this->NM_data_qp as $x => $tx)
+       {
+           if (substr($tx, 0, 2) == "__" && ($x == "dia" || $x == "mes" || $x == "ano"))
+           {
+               if (substr($tsql, 0, 4) == "DATE")
+               {
+                   $this->Date_part = true;
+                   break;
+               }
+           }
+           if (substr($tx, 0, 2) == "__" && ($x == "hor" || $x == "min" || $x == "seg"))
+           {
+               if (strpos($tsql, "TIME") !== false && ($tp == "DH" || ($tp == "DT" && $cond != "LE" && $cond != "LT" && $cond != "GE" && $cond != "GT")))
+               {
+                   $this->Date_part = true;
+                   break;
+               }
+           }
+       }
+       if ($this->Date_part)
+       {
+           $this->Ini_date_part = "";
+           $this->End_date_part = "";
+           $this->Ini_date_char = "";
+           $this->End_date_char = "";
+           if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sqlite))
+           {
+               $this->Ini_date_part = "'";
+               $this->End_date_part = "'";
+           }
+           if ($tp != "ND")
+           {
+               if ($cond == "EQ")
+               {
+                   $this->Operador_date_part = " = ";
+                   $this->Lang_date_part = $this->Ini->Nm_lang['lang_srch_equl'];
+               }
+               elseif ($cond == "II")
+               {
+                   $this->Operador_date_part = " like ";
+                   $this->Ini_date_part = "'";
+                   $this->End_date_part = "%'";
+                   $this->Lang_date_part = $this->Ini->Nm_lang['lang_srch_strt'];
+                   if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                   {
+                       $this->Ini_date_char = "CAST (";
+                       $this->End_date_char = " AS TEXT)";
+                   }
+               }
+               elseif ($cond == "DF")
+               {
+                   $this->Operador_date_part = " <> ";
+                   $this->Lang_date_part = $this->Ini->Nm_lang['lang_srch_diff'];
+               }
+               elseif ($cond == "GT")
+               {
+                   $this->Operador_date_part = " > ";
+                   $this->Lang_date_part = $this->Ini->Nm_lang['pesq_cond_maior'];
+               }
+               elseif ($cond == "GE")
+               {
+                   $this->Lang_date_part = $this->Ini->Nm_lang['lang_srch_grtr_equl'];
+                   $this->Operador_date_part = " >= ";
+               }
+               elseif ($cond == "LT")
+               {
+                   $this->Operador_date_part = " < ";
+                   $this->Lang_date_part = $this->Ini->Nm_lang['lang_srch_less'];
+               }
+               elseif ($cond == "LE")
+               {
+                   $this->Operador_date_part = " <= ";
+                   $this->Lang_date_part = $this->Ini->Nm_lang['lang_srch_less_equl'];
+               }
+               elseif ($cond == "NP")
+               {
+                   $this->Operador_date_part = " not like ";
+                   $this->Lang_date_part = $this->Ini->Nm_lang['lang_srch_diff'];
+                   $this->Ini_date_part = "'%";
+                   $this->End_date_part = "%'";
+                   if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                   {
+                       $this->Ini_date_char = "CAST (";
+                       $this->End_date_char = " AS TEXT)";
+                   }
+               }
+               else
+               {
+                   $this->Operador_date_part = " like ";
+                   $this->Lang_date_part = $this->Ini->Nm_lang['lang_srch_equl'];
+                   $this->Ini_date_part = "'%";
+                   $this->End_date_part = "%'";
+                   if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+                   {
+                       $this->Ini_date_char = "CAST (";
+                       $this->End_date_char = " AS TEXT)";
+                   }
+               }
+           }
+           if ($cond == "DF")
+           {
+               $cond = "NP";
+           }
+           if ($cond != "NP")
+           {
+               $cond = "QP";
+           }
+       }
+       $val = array();
+       if ($tp != "ND" && ($cond == "QP" || $cond == "NP"))
+       {
+           $val[0] = "";
+           if (substr($tsql, 0, 4) == "DATE")
+           {
+               $val[0] .= $this->NM_data_qp['ano'] . "-" . $this->NM_data_qp['mes'] . "-" . $this->NM_data_qp['dia'];
+               if (strpos($tsql, "TIME") !== false)
+               {
+                   $val[0] .= " ";
+               }
+           }
+           if (strpos($tsql, "TIME") !== false)
+           {
+               $val[0] .= $this->NM_data_qp['hor'] . ":" . $this->NM_data_qp['min'] . ":" . $this->NM_data_qp['seg'];
+           }
+           return;
+       }
+       if ($cond == "II" || $cond == "DF" || $cond == "EQ" || $cond == "LT" || $cond == "GE")
+       {
+           $this->data_menor($this->NM_data_qp);
+       }
+       else
+       {
+           $this->data_maior($this->NM_data_qp);
+       }
+       if ($tsql == "TIME")
+       {
+           $val[0] = $this->NM_data_qp['hor'] . ":" . $this->NM_data_qp['min'] . ":" . $this->NM_data_qp['seg'];
+           return;
+       }
+       $format_sql = "";
+       if (substr($tsql, 0, 4) == "DATE")
+       {
+           $format_sql .= $this->NM_data_qp['ano'] . "-" . $this->NM_data_qp['mes'] . "-" . $this->NM_data_qp['dia'];
+           if (strpos($tsql, "TIME") !== false)
+           {
+               $format_sql .= " ";
+           }
+       }
+       if (strpos($tsql, "TIME") !== false)
+       {
+           $format_sql .=  $this->NM_data_qp['hor'] . ":" . $this->NM_data_qp['min'] . ":" . $this->NM_data_qp['seg'];
+       }
+       if ($tp != "ND")
+       {
+           $val[0] = $format_sql;
+           return;
+       }
+       if ($tp == "ND")
+       {
+           $format_nd = str_replace("yyyy", $this->NM_data_qp['ano'], $format_nd);
+           $format_nd = str_replace("mm",   $this->NM_data_qp['mes'], $format_nd);
+           $format_nd = str_replace("dd",   $this->NM_data_qp['dia'], $format_nd);
+           $format_nd = str_replace("hh",   $this->NM_data_qp['hor'], $format_nd);
+           $format_nd = str_replace("ii",   $this->NM_data_qp['min'], $format_nd);
+           $format_nd = str_replace("ss",   $this->NM_data_qp['seg'], $format_nd);
+           $val[0] = $format_nd;
+           return;
+       }
+   }
+   function data_menor(&$data_arr)
+   {
+       $data_arr["ano"] = ("____" == $data_arr["ano"]) ? "0001" : $data_arr["ano"];
+       $data_arr["mes"] = ("__" == $data_arr["mes"])   ? "01" : $data_arr["mes"];
+       $data_arr["dia"] = ("__" == $data_arr["dia"])   ? "01" : $data_arr["dia"];
+       $data_arr["hor"] = ("__" == $data_arr["hor"])   ? "00" : $data_arr["hor"];
+       $data_arr["min"] = ("__" == $data_arr["min"])   ? "00" : $data_arr["min"];
+       $data_arr["seg"] = ("__" == $data_arr["seg"])   ? "00" : $data_arr["seg"];
+   }
+
+   function data_maior(&$data_arr)
+   {
+       $data_arr["ano"] = ("____" == $data_arr["ano"]) ? "9999" : $data_arr["ano"];
+       $data_arr["mes"] = ("__" == $data_arr["mes"])   ? "12" : $data_arr["mes"];
+       $data_arr["hor"] = ("__" == $data_arr["hor"])   ? "23" : $data_arr["hor"];
+       $data_arr["min"] = ("__" == $data_arr["min"])   ? "59" : $data_arr["min"];
+       $data_arr["seg"] = ("__" == $data_arr["seg"])   ? "59" : $data_arr["seg"];
+       if ("__" == $data_arr["dia"])
+       {
+           $data_arr["dia"] = "31";
+           if ($data_arr["mes"] == "04" || $data_arr["mes"] == "06" || $data_arr["mes"] == "09" || $data_arr["mes"] == "11")
+           {
+               $data_arr["dia"] = 30;
+           }
+           elseif ($data_arr["mes"] == "02")
+           { 
+                if  ($data_arr["ano"] % 4 == 0)
+                {
+                     $data_arr["dia"] = 29;
+                }
+                else 
+                {
+                     $data_arr["dia"] = 28;
+                }
+           }
+       }
+   }
+
+   /**
+    * @access  public
+    * @param  string  $nm_data_hora  
+    */
+   function limpa_dt_hor_pesq(&$nm_data_hora)
+   {
+      $nm_data_hora = str_replace("Y", "", $nm_data_hora); 
+      $nm_data_hora = str_replace("M", "", $nm_data_hora); 
+      $nm_data_hora = str_replace("D", "", $nm_data_hora); 
+      $nm_data_hora = str_replace("H", "", $nm_data_hora); 
+      $nm_data_hora = str_replace("I", "", $nm_data_hora); 
+      $nm_data_hora = str_replace("S", "", $nm_data_hora); 
+      $tmp_pos = strpos($nm_data_hora, "--");
+      if ($tmp_pos !== FALSE)
+      {
+          $nm_data_hora = str_replace("--", "-", $nm_data_hora); 
+      }
+      $tmp_pos = strpos($nm_data_hora, "::");
+      if ($tmp_pos !== FALSE)
+      {
+          $nm_data_hora = str_replace("::", ":", $nm_data_hora); 
+      }
+   }
+
+   /**
+    * @access  public
+    */
+   function retorna_pesq()
+   {
+      global $nm_apl_dependente;
+   $NM_retorno = "./";
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+<HTML>
+<HEAD>
+ <TITLE>BODEGA DEVOLUCIONES (TRASLADOS - FALTANTE - DEFECTUOSOS)</TITLE>
+ <META http-equiv="Content-Type" content="text/html; charset=<?php echo $_SESSION['scriptcase']['charset_html'] ?>" />
+<?php
+if ($_SESSION['scriptcase']['proc_mobile'])
+{
+?>
+   <meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0; user-scalable=0;" />
+<?php
+}
+?>
+ <META http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT"/>
+ <META http-equiv="Last-Modified" content="<?php echo gmdate("D, d M Y H:i:s"); ?> GMT"/>
+ <META http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+ <META http-equiv="Cache-Control" content="post-check=0, pre-check=0"/>
+ <META http-equiv="Pragma" content="no-cache"/>
+ <link rel="shortcut icon" href="../_lib/img/scriptcase__NM__ico__NM__favicon.ico">
+</HEAD>
+<BODY class="scGridPage">
+<FORM style="display:none;" name="form_ok" method="POST" action="<?php echo $NM_retorno; ?>" target="_self">
+<INPUT type="hidden" name="script_case_init" value="<?php echo NM_encode_input($this->Ini->sc_page); ?>"> 
+<INPUT type="hidden" name="script_case_session" value="<?php echo NM_encode_input(session_id()); ?>"> 
+<INPUT type="hidden" name="nmgp_opcao" value="pesq"> 
+</FORM>
+<SCRIPT type="text/javascript">
+ document.form_ok.submit();
+</SCRIPT>
+</BODY>
+</HTML>
+<?php
+}
+
+   /**
+    * @access  public
+    */
+   function monta_html_ini()
+   {
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+<HTML<?php echo $_SESSION['scriptcase']['reg_conf']['html_dir'] ?>>
+<HEAD>
+ <TITLE>BODEGA DEVOLUCIONES (TRASLADOS - FALTANTE - DEFECTUOSOS)</TITLE>
+ <META http-equiv="Content-Type" content="text/html; charset=<?php echo $_SESSION['scriptcase']['charset_html'] ?>" />
+<?php
+if ($_SESSION['scriptcase']['proc_mobile'])
+{
+?>
+   <meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0; user-scalable=0;" />
+<?php
+}
+?>
+ <META http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT"/>
+ <META http-equiv="Last-Modified" content="<?php echo gmdate("D, d M Y H:i:s"); ?> GMT"/>
+ <META http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+ <META http-equiv="Cache-Control" content="post-check=0, pre-check=0"/>
+ <META http-equiv="Pragma" content="no-cache"/>
+ <link rel="shortcut icon" href="../_lib/img/scriptcase__NM__ico__NM__favicon.ico">
+ <link rel="stylesheet" href="<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/thickbox/thickbox.css" type="text/css" media="screen" />
+ <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_filter ?>_filter.css" /> 
+ <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_filter ?>_filter<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" /> 
+ <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_filter ?>_error.css" /> 
+ <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_filter ?>_error<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" /> 
+ <link rel="stylesheet" type="text/css" href="../_lib/buttons/<?php echo $this->Str_btn_filter_css ?>" /> 
+ <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_filter ?>_form.css" /> 
+ <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_filter ?>_form<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" /> 
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>devs_en_tramite2/devs_en_tramite2_fil_<?php echo strtolower($_SESSION['scriptcase']['reg_conf']['css_dir']) ?>.css" />
+</HEAD>
+<BODY class="scFilterPage">
+<?php echo $this->Ini->Ajax_result_set ?>
+<SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_js . "/browserSniffer.js" ?>"></SCRIPT>
+ <script type="text/javascript" src="<?php echo $this->Ini->path_prod ?>/third/jquery/js/jquery.js"></script>
+ <script type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery/js/jquery-ui.js"></script>
+ <script type="text/javascript" src="<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/malsup-blockui/jquery.blockUI.js"></script>
+ <script type="text/javascript" src="../_lib/lib/js/scInput.js"></script>
+ <script type="text/javascript" src="../_lib/lib/js/jquery.scInput.js"></script>
+ <script type="text/javascript" src="../_lib/lib/js/jquery.scInput2.js"></script>
+ <link rel="stylesheet" href="<?php echo $this->Ini->path_prod ?>/third/jquery/css/smoothness/jquery-ui.css" type="text/css" media="screen" />
+        <script type="text/javascript">
+          var sc_pathToTB = '<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/thickbox/';
+          var sc_tbLangClose = "<?php echo html_entity_decode($this->Ini->Nm_lang['lang_tb_close'], ENT_COMPAT, $_SESSION['scriptcase']['charset']) ?>";
+          var sc_tbLangEsc = "<?php echo html_entity_decode($this->Ini->Nm_lang['lang_tb_esc'], ENT_COMPAT, $_SESSION['scriptcase']['charset']) ?>";
+        </script>
+ <script type="text/javascript" src="<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/thickbox/thickbox-compressed.js"></script>
+ <script type="text/javascript" src="devs_en_tramite2_ajax_search.js"></script>
+ <script type="text/javascript" src="devs_en_tramite2_ajax.js"></script>
+ <script type="text/javascript">
+   var sc_ajaxBg = '<?php echo $this->Ini->Color_bg_ajax ?>';
+   var sc_ajaxBordC = '<?php echo $this->Ini->Border_c_ajax ?>';
+   var sc_ajaxBordS = '<?php echo $this->Ini->Border_s_ajax ?>';
+   var sc_ajaxBordW = '<?php echo $this->Ini->Border_w_ajax ?>';
+ </script>
+ <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_filter ?>_calendar.css" />
+ <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_filter ?>_calendar<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" />
+<?php
+$Cod_Btn = nmButtonOutput($this->arr_buttons, "berrm_clse", "nmAjaxHideDebug()", "nmAjaxHideDebug()", "", "", "", "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<div id="id_debug_window" style="display: none; position: absolute; left: 50px; top: 50px"><table class="scFormMessageTable">
+<tr><td class="scFormMessageTitle"><?php echo $Cod_Btn ?>&nbsp;&nbsp;Output</td></tr>
+<tr><td class="scFormMessageMessage" style="padding: 0px; vertical-align: top"><div style="padding: 2px; height: 200px; width: 350px; overflow: auto" id="id_debug_text"></div></td></tr>
+</table></div>
+ <SCRIPT type="text/javascript">
+
+<?php
+if (is_file($this->Ini->root . $this->Ini->path_link . "_lib/js/tab_erro_" . $this->Ini->str_lang . ".js"))
+{
+    $Tb_err_js = file($this->Ini->root . $this->Ini->path_link . "_lib/js/tab_erro_" . $this->Ini->str_lang . ".js");
+    foreach ($Tb_err_js as $Lines)
+    {
+        if (NM_is_utf8($Lines) && $_SESSION['scriptcase']['charset'] != "UTF-8")
+        {
+            $Lines = sc_convert_encoding($Lines, $_SESSION['scriptcase']['charset'], "UTF-8");
+        }
+        echo $Lines;
+    }
+}
+ if (NM_is_utf8($Lines) && $_SESSION['scriptcase']['charset'] != "UTF-8")
+ {
+    $Msg_Inval = sc_convert_encoding("Inv�lido", $_SESSION['scriptcase']['charset'], "UTF-8");
+ }
+?>
+var SC_crit_inv = "<?php echo $Msg_Inval ?>";
+var nmdg_Form = "F1";
+
+function scJQCalendarAdd() {
+  $("#sc_fecha_jq").datepicker({
+    beforeShow: function(input, inst) {
+          var_dt_ini  = document.getElementById('SC_fecha_dia').value + '/';
+          var_dt_ini += document.getElementById('SC_fecha_mes').value + '/';
+          var_dt_ini += document.getElementById('SC_fecha_ano').value;
+          document.getElementById('sc_fecha_jq').value = var_dt_ini;
+    },
+    onClose: function(dateText, inst) {
+          aParts  = dateText.split("/");
+          document.getElementById('SC_fecha_dia').value = aParts[0];
+          document.getElementById('SC_fecha_mes').value = aParts[1];
+          document.getElementById('SC_fecha_ano').value = aParts[2];
+    },
+    showWeek: true,
+    numberOfMonths: 1,
+    changeMonth: true,
+    changeYear: true,
+    yearRange: 'c-5:c+5',
+    dayNames: ["<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_sund"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_mond"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_tued"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_wend"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_thud"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_frid"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_satd"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>"],
+    dayNamesMin: ["<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_sund"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_mond"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_tued"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_wend"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_thud"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_frid"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_satd"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>"],
+    monthNamesShort: ["<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_janu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_febr"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_marc"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_apri"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_mayy"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_june"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_july"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_augu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_sept"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_octo"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_nove"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_dece"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>"],
+    weekHeader: "<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_days_sem"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>",
+    firstDay: <?php echo $this->jqueryCalendarWeekInit("" . $_SESSION['scriptcase']['reg_conf']['date_week_ini'] . ""); ?>,
+    dateFormat: "<?php echo $this->jqueryCalendarDtFormat("ddmmyyyy", "/"); ?>",
+    showOtherMonths: true,
+    showOn: "button",
+    buttonImage: "<?php echo $this->Ini->path_botoes . "/" . $this->arr_buttons['bcalendario']['image']; ?>",
+    buttonImageOnly: true
+  });
+
+  $("#sc_fecha_jq2").datepicker({
+    beforeShow: function(input, inst) {
+          var_dt_ini  = document.getElementById('SC_fecha_input_2_dia').value + '/';
+          var_dt_ini += document.getElementById('SC_fecha_input_2_mes').value + '/';
+          var_dt_ini += document.getElementById('SC_fecha_input_2_ano').value;
+          document.getElementById('sc_fecha_jq2').value = var_dt_ini;
+    },
+    onClose: function(dateText, inst) {
+          aParts  = dateText.split("/");
+          document.getElementById('SC_fecha_input_2_dia').value = aParts[0];
+          document.getElementById('SC_fecha_input_2_mes').value = aParts[1];
+          document.getElementById('SC_fecha_input_2_ano').value = aParts[2];
+    },
+    showWeek: true,
+    numberOfMonths: 1,
+    changeMonth: true,
+    changeYear: true,
+    yearRange: 'c-5:c+5',
+    dayNames: ["<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_sund"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_mond"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_tued"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_wend"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_thud"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_frid"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_days_satd"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>"],
+    dayNamesMin: ["<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_sund"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_mond"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_tued"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_wend"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_thud"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_frid"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_substr_days_satd"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>"],
+    monthNamesShort: ["<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_janu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_febr"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_marc"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_apri"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_mayy"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_june"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_july"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_augu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_sept"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_octo"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_nove"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_mnth_dece"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>"],
+    weekHeader: "<?php echo html_entity_decode($this->Ini->Nm_lang["lang_shrt_days_sem"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>",
+    firstDay: <?php echo $this->jqueryCalendarWeekInit("" . $_SESSION['scriptcase']['reg_conf']['date_week_ini'] . ""); ?>,
+    dateFormat: "<?php echo $this->jqueryCalendarDtFormat("ddmmyyyy", "/"); ?>",
+    showOtherMonths: true,
+    showOn: "button",
+    buttonImage: "<?php echo $this->Ini->path_botoes . "/" . $this->arr_buttons['bcalendario']['image']; ?>",
+    buttonImageOnly: true
+  });
+
+} // scJQCalendarAdd
+
+
+ $(function() {
+
+   SC_carga_evt_jquery();
+   scLoadScInput('input:text.sc-js-input');
+   scJQCalendarAdd('');
+ });
+var NM_index = 0;
+var NM_hidden = new Array();
+var NM_IE = (navigator.userAgent.indexOf('MSIE') > -1) ? 1 : 0;
+function NM_hitTest(o, l)
+{
+    function getOffset(o){
+        for(var r = {l: o.offsetLeft, t: o.offsetTop, r: o.offsetWidth, b: o.offsetHeight};
+            o = o.offsetParent; r.l += o.offsetLeft, r.t += o.offsetTop);
+        return r.r += r.l, r.b += r.t, r;
+    }
+    for(var b, s, r = [], a = getOffset(o), j = isNaN(l.length), i = (j ? l = [l] : l).length; i;
+        b = getOffset(l[--i]), (a.l == b.l || (a.l > b.l ? a.l <= b.r : b.l <= a.r))
+        && (a.t == b.t || (a.t > b.t ? a.t <= b.b : b.t <= a.b)) && (r[r.length] = l[i]));
+    return j ? !!r.length : r;
+}
+var tem_obj = false;
+function NM_show_menu(nn)
+{
+    if (!NM_IE)
+    {
+         return;
+    }
+    x = document.getElementById(nn);
+    x.style.display = "block";
+    obj_sel = document.body;
+    tem_obj = true;
+    x.ieFix = NM_hitTest(x, obj_sel.getElementsByTagName("select"));
+    for (i = 0; i <  x.ieFix.length; i++)
+    {
+      if (x.ieFix[i].style.visibility != "hidden")
+      {
+          x.ieFix[i].style.visibility = "hidden";
+          NM_hidden[NM_index] = x.ieFix[i];
+          NM_index++;
+      }
+    }
+}
+function NM_hide_menu()
+{
+    if (!NM_IE)
+    {
+         return;
+    }
+    obj_del = document.body;
+    if (tem_obj && obj_del == obj_sel)
+    {
+        for(var i = NM_hidden.length; i; NM_hidden[--i].style.visibility = "visible");
+    }
+    NM_index = 0;
+    NM_hidden = new Array();
+}
+ function nm_campos_between(nm_campo, nm_cond, nm_nome_obj)
+ {
+  if (nm_cond.value == "bw")
+  {
+   nm_campo.style.display = "";
+  }
+  else
+  {
+    if (nm_campo)
+    {
+      nm_campo.style.display = "none";
+    }
+  }
+  if (document.getElementById('id_hide_' + nm_nome_obj))
+  {
+      if (nm_cond.value == "nu" || nm_cond.value == "nn" || nm_cond.value == "ep" || nm_cond.value == "ne")
+      {
+          document.getElementById('id_hide_' + nm_nome_obj).style.display = 'none';
+      }
+      else
+      {
+          document.getElementById('id_hide_' + nm_nome_obj).style.display = '';
+      }
+  }
+ }
+ function nm_save_form(pos)
+ {
+  if (pos == 'top' && document.F1.nmgp_save_name_top.value == '')
+  {
+      return;
+  }
+  if (pos == 'bot' && document.F1.nmgp_save_name_bot.value == '')
+  {
+      return;
+  }
+  if (pos == 'fields' && document.F1.nmgp_save_name_fields.value == '')
+  {
+      return;
+  }
+  var str_out = "";
+  str_out += 'SC_fecha_cond#NMF#' + search_get_sel_txt('SC_fecha_cond') + '@NMF@';
+  str_out += 'SC_fecha_dia#NMF#' + search_get_sel_txt('SC_fecha_dia') + '@NMF@';
+  str_out += 'SC_fecha_mes#NMF#' + search_get_sel_txt('SC_fecha_mes') + '@NMF@';
+  str_out += 'SC_fecha_ano#NMF#' + search_get_sel_txt('SC_fecha_ano') + '@NMF@';
+  str_out += 'SC_fecha_input_2_dia#NMF#' + search_get_sel_txt('SC_fecha_input_2_dia') + '@NMF@';
+  str_out += 'SC_fecha_input_2_mes#NMF#' + search_get_sel_txt('SC_fecha_input_2_mes') + '@NMF@';
+  str_out += 'SC_fecha_input_2_ano#NMF#' + search_get_sel_txt('SC_fecha_input_2_ano') + '@NMF@';
+  str_out += 'SC_centro_costo_cond#NMF#' + search_get_sel_txt('SC_centro_costo_cond') + '@NMF@';
+  str_out += 'SC_centro_costo#NMF#' + search_get_select('SC_centro_costo') + '@NMF@';
+  str_out += 'SC_tipo_mov_cond#NMF#' + search_get_sel_txt('SC_tipo_mov_cond') + '@NMF@';
+  str_out += 'SC_tipo_mov#NMF#' + search_get_text('SC_tipo_mov') + '@NMF@';
+  str_out += 'id_ac_tipo_mov#NMF#' + search_get_text('id_ac_tipo_mov') + '@NMF@';
+  str_out += 'SC_proveedor_cond#NMF#' + search_get_sel_txt('SC_proveedor_cond') + '@NMF@';
+  str_out += 'SC_proveedor#NMF#' + search_get_text('SC_proveedor') + '@NMF@';
+  str_out += 'id_ac_proveedor#NMF#' + search_get_text('id_ac_proveedor') + '@NMF@';
+  str_out += 'SC_NM_operador#NMF#' + search_get_text('SC_NM_operador');
+  str_out  = str_out.replace(/[+]/g, "__NM_PLUS__");
+  str_out  = str_out.replace(/[&]/g, "__NM_AMP__");
+  str_out  = str_out.replace(/[%]/g, "__NM_PRC__");
+  var save_name = search_get_text('SC_nmgp_save_name_' + pos);
+  var save_opt  = search_get_sel_txt('SC_nmgp_save_option_' + pos);
+  ajax_save_filter(save_name, save_opt, str_out, pos);
+ }
+ function nm_submit_filter(obj_sel, pos)
+ {
+  index = obj_sel.selectedIndex;
+  if (index == -1 || obj_sel.options[index].value == "") 
+  {
+      return false;
+  }
+  ajax_select_filter(obj_sel.options[index].value);
+ }
+ function nm_submit_filter_del(pos)
+ {
+  obj_sel = document.F1.elements['NM_filters_del_' + pos];
+  index   = obj_sel.selectedIndex;
+  if (index == -1 || obj_sel.options[index].value == "") 
+  {
+      return false;
+  }
+  parm = obj_sel.options[index].value;
+  ajax_delete_filter(parm);
+ }
+ function search_get_select(obj_id)
+ {
+    var index = document.getElementById(obj_id).selectedIndex;
+    if (index != -1) {
+        return document.getElementById(obj_id).options[index].value;
+    }
+    else {
+        return '';
+    }
+ }
+ function search_get_selmult(obj_id)
+ {
+    var obj = document.getElementById(obj_id);
+    var val = "_NM_array_";
+    for (iSelect = 0; iSelect < obj.length; iSelect++)
+    {
+        if (obj[iSelect].selected)
+        {
+            val += "#NMARR#" + obj[iSelect].value;
+        }
+    }
+    return val;
+ }
+ function search_get_Dselelect(obj_id)
+ {
+    var obj = document.getElementById(obj_id);
+    var val = "_NM_array_";
+    for (iSelect = 0; iSelect < obj.length; iSelect++)
+    {
+         val += "#NMARR#" + obj[iSelect].value;
+    }
+    return val;
+ }
+ function search_get_radio(obj_id)
+ {
+    var val  = "";
+    if (document.getElementById(obj_id)) {
+       var Nobj = document.getElementById(obj_id).name;
+       var obj  = document.getElementsByName(Nobj);
+       for (iRadio = 0; iRadio < obj.length; iRadio++) {
+           if (obj[iRadio].checked) {
+               val = obj[iRadio].value;
+           }
+       }
+    }
+    return val;
+ }
+ function search_get_checkbox(obj_id)
+ {
+    var val  = "_NM_array_";
+    if (document.getElementById(obj_id)) {
+       var Nobj = document.getElementById(obj_id).name;
+       var obj  = document.getElementsByName(Nobj);
+       if (!obj.length) {
+           if (obj.checked) {
+               val += "#NMARR#" + obj.value;
+           }
+       }
+       else {
+           for (iCheck = 0; iCheck < obj.length; iCheck++) {
+               if (obj[iCheck].checked) {
+                   val += "#NMARR#" + obj[iCheck].value;
+               }
+           }
+       }
+    }
+    return val;
+ }
+ function search_get_text(obj_id)
+ {
+    var obj = document.getElementById(obj_id);
+    return (obj) ? obj.value : '';
+ }
+ function search_get_sel_txt(obj_id)
+ {
+    var val = "";
+    obj_part  = document.getElementById(obj_id);
+    if (obj_part && obj_part.type.substr(0, 6) == 'select')
+    {
+        val = search_get_select(obj_id);
+    }
+    else
+    {
+        val = (obj_part) ? obj_part.value : '';
+    }
+    return val;
+ }
+ function search_get_html(obj_id)
+ {
+    var obj = document.getElementById(obj_id);
+    return obj.innerHTML;
+ }
+function nm_open_popup(parms)
+{
+    NovaJanela = window.open (parms, '', 'resizable, scrollbars');
+}
+ </SCRIPT>
+<script type="text/javascript">
+ $(function() {
+   $("#id_ac_proveedor").autocomplete({
+     minLength: 1,
+     source: function (request, response) {
+     $.ajax({
+       url: "index.php",
+       dataType: "json",
+       data: {
+          q: request.term,
+          nmgp_opcao: "ajax_autocomp",
+          nmgp_parms: "NM_ajax_opcao?#?autocomp_proveedor",
+          max_itens: "10",
+          cod_desc: "N",
+          script_case_init: <?php echo $this->Ini->sc_page ?>
+        },
+       success: function (data) {
+         response(data);
+       }
+      });
+    },
+     select: function (event, ui) {
+       $("#SC_proveedor").val(ui.item.value);
+       $(this).val(ui.item.label);
+       event.preventDefault();
+     },
+     focus: function (event, ui) {
+       $("#SC_proveedor").val(ui.item.value);
+       $(this).val(ui.item.label);
+       event.preventDefault();
+     },
+     change: function (event, ui) {
+       if (null == ui.item) {
+          $("#SC_proveedor").val( $(this).val() );
+       }
+     }
+   });
+   $("#id_ac_tipo_mov").autocomplete({
+     minLength: 1,
+     source: function (request, response) {
+     $.ajax({
+       url: "index.php",
+       dataType: "json",
+       data: {
+          q: request.term,
+          nmgp_opcao: "ajax_autocomp",
+          nmgp_parms: "NM_ajax_opcao?#?autocomp_tipo_mov",
+          max_itens: "10",
+          cod_desc: "N",
+          script_case_init: <?php echo $this->Ini->sc_page ?>
+        },
+       success: function (data) {
+         response(data);
+       }
+      });
+    },
+     select: function (event, ui) {
+       $("#SC_tipo_mov").val(ui.item.value);
+       $(this).val(ui.item.label);
+       event.preventDefault();
+     },
+     focus: function (event, ui) {
+       $("#SC_tipo_mov").val(ui.item.value);
+       $(this).val(ui.item.label);
+       event.preventDefault();
+     },
+     change: function (event, ui) {
+       if (null == ui.item) {
+          $("#SC_tipo_mov").val( $(this).val() );
+       }
+     }
+   });
+ });
+</script>
+ <FORM name="F1" action="./" method="post" target="_self"> 
+ <INPUT type="hidden" name="script_case_init" value="<?php echo NM_encode_input($this->Ini->sc_page); ?>"> 
+ <INPUT type="hidden" name="script_case_session" value="<?php echo NM_encode_input(session_id()); ?>"> 
+ <INPUT type="hidden" name="nmgp_opcao" value="busca"> 
+ <div id="idJSSpecChar" style="display:none;"></div>
+ <div id="id_div_process" style="display: none; position: absolute"><table class="scFilterTable"><tr><td class="scFilterLabelOdd"><?php echo $this->Ini->Nm_lang['lang_othr_prcs']; ?>...</td></tr></table></div>
+ <div id="id_fatal_error" class="scFilterFieldOdd" style="display:none; position: absolute"></div>
+<TABLE id="main_table" align="center" valign="top" >
+<tr>
+<td>
+<div class="scFilterBorder">
+  <div id="id_div_process_block" style="display: none; margin: 10px; whitespace: nowrap"><span class="scFormProcess"><img border="0" src="<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif" align="absmiddle" />&nbsp;<?php echo $this->Ini->Nm_lang['lang_othr_prcs'] ?>...</span></div>
+<table cellspacing=0 cellpadding=0 width='100%'>
+<?php
+   }
+
+   /**
+    * @access  public
+    * @global  string  $bprocessa  
+    */
+   /**
+    * @access  public
+    */
+   function monta_cabecalho()
+   {
+      if ($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['dashboard_info']['compact_mode'])
+      {
+          return;
+      }
+      $Str_date = strtolower($_SESSION['scriptcase']['reg_conf']['date_format']);
+      $Lim   = strlen($Str_date);
+      $Ult   = "";
+      $Arr_D = array();
+      for ($I = 0; $I < $Lim; $I++)
+      {
+          $Char = substr($Str_date, $I, 1);
+          if ($Char != $Ult)
+          {
+              $Arr_D[] = $Char;
+          }
+          $Ult = $Char;
+      }
+      $Prim = true;
+      $Str  = "";
+      foreach ($Arr_D as $Cada_d)
+      {
+          $Str .= (!$Prim) ? $_SESSION['scriptcase']['reg_conf']['date_sep'] : "";
+          $Str .= $Cada_d;
+          $Prim = false;
+      }
+      $Str = str_replace("a", "Y", $Str);
+      $Str = str_replace("y", "Y", $Str);
+      $nm_data_fixa = date($Str); 
+?>
+ <TR align="center">
+  <TD class="scFilterTableTd">
+<style>
+#lin1_col1 { padding-left:9px; padding-top:7px;  height:27px; overflow:hidden; text-align:left;}			 
+#lin1_col2 { padding-right:9px; padding-top:7px; height:27px; text-align:right; overflow:hidden;   font-size:12px; font-weight:normal;}
+</style>
+
+<div style="width: 100%">
+ <div class="scFilterHeader" style="height:11px; display: block; border-width:0px; "></div>
+ <div style="height:37px; border-width:0px 0px 1px 0px;  border-style: dashed; border-color:#ddd; display: block">
+ 	<table style="width:100%; border-collapse:collapse; padding:0;">
+    	<tr>
+        	<td id="lin1_col1" class="scFilterHeaderFont"><span>BODEGA DEVOLUCIONES (TRASLADOS - FALTANTE - DEFECTUOSOS)</span></td>
+            <td id="lin1_col2" class="scFilterHeaderFont"><span><?php echo $nm_data_fixa; ?></span></td>
+        </tr>
+    </table>		 
+ </div>
+</div>
+  </TD>
+ </TR>
+<?php
+   }
+
+   /**
+    * @access  public
+    * @global  string  $nm_url_saida  $this->Ini->Nm_lang['pesq_global_nm_url_saida']
+    * @global  integer  $nm_apl_dependente  $this->Ini->Nm_lang['pesq_global_nm_apl_dependente']
+    * @global  string  $nmgp_parms  
+    * @global  string  $bprocessa  $this->Ini->Nm_lang['pesq_global_bprocessa']
+    */
+   function monta_form()
+   {
+      global 
+             $fecha_cond, $fecha, $fecha_dia, $fecha_mes, $fecha_ano, $fecha_input_2_dia, $fecha_input_2_mes, $fecha_input_2_ano,
+             $centro_costo_cond, $centro_costo,
+             $tipo_mov_cond, $tipo_mov, $tipo_mov_autocomp,
+             $proveedor_cond, $proveedor, $proveedor_autocomp,
+             $nm_url_saida, $nm_apl_dependente, $nmgp_parms, $bprocessa, $nmgp_save_name, $NM_operador, $NM_filters, $nmgp_save_option, $NM_filters_del, $Script_BI;
+      $Script_BI = "";
+      $this->nmgp_botoes['clear'] = "on";
+      $this->nmgp_botoes['save'] = "on";
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['devs_en_tramite2']['btn_display']) && !empty($_SESSION['scriptcase']['sc_apl_conf']['devs_en_tramite2']['btn_display']))
+      {
+          foreach ($_SESSION['scriptcase']['sc_apl_conf']['devs_en_tramite2']['btn_display'] as $NM_cada_btn => $NM_cada_opc)
+          {
+              $this->nmgp_botoes[$NM_cada_btn] = $NM_cada_opc;
+          }
+      }
+      $this->aba_iframe = false;
+      if (isset($_SESSION['scriptcase']['sc_aba_iframe']))
+      {
+          foreach ($_SESSION['scriptcase']['sc_aba_iframe'] as $aba => $apls_aba)
+          {
+              if (in_array("devs_en_tramite2", $apls_aba))
+              {
+                  $this->aba_iframe = true;
+                  break;
+              }
+          }
+      }
+      if ($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['iframe_menu'] && (!isset($_SESSION['scriptcase']['menu_mobile']) || empty($_SESSION['scriptcase']['menu_mobile'])))
+      {
+          $this->aba_iframe = true;
+      }
+      $nmgp_tab_label = "";
+      $delimitador = "##@@";
+      if (!empty($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']) && $bprocessa != "recarga" && $bprocessa != "save_form" && $bprocessa != "filter_save" && $bprocessa != "filter_delete")
+      { 
+          if ($_SESSION['scriptcase']['charset'] != "UTF-8")
+          {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca'] = NM_conv_charset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca'], $_SESSION['scriptcase']['charset'], "UTF-8");
+          }
+          $fecha_dia = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_dia']; 
+          $fecha_mes = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_mes']; 
+          $fecha_ano = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_ano']; 
+          $fecha_input_2_dia = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_input_2_dia']; 
+          $fecha_input_2_mes = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_input_2_mes']; 
+          $fecha_input_2_ano = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_input_2_ano']; 
+          $fecha_cond = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_cond']; 
+          $centro_costo = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['centro_costo']; 
+          $centro_costo_cond = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['centro_costo_cond']; 
+          $tipo_mov = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['tipo_mov']; 
+          $tipo_mov_cond = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['tipo_mov_cond']; 
+          $proveedor = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['proveedor']; 
+          $proveedor_cond = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['proveedor_cond']; 
+          $this->NM_operador = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['NM_operador']; 
+      } 
+      if (!isset($fecha_cond) || empty($fecha_cond))
+      {
+         $fecha_cond = "eq";
+      }
+      if (!isset($centro_costo_cond) || empty($centro_costo_cond))
+      {
+         $centro_costo_cond = "eq";
+      }
+      if (!isset($tipo_mov_cond) || empty($tipo_mov_cond))
+      {
+         $tipo_mov_cond = "eq";
+      }
+      if (!isset($proveedor_cond) || empty($proveedor_cond))
+      {
+         $proveedor_cond = "eq";
+      }
+      $display_aberto  = "style=display:";
+      $display_fechado = "style=display:none";
+      $opc_hide_input = array("nu","nn","ep","ne");
+      $str_hide_fecha = (in_array($fecha_cond, $opc_hide_input)) ? $display_fechado : $display_aberto;
+      $str_hide_centro_costo = (in_array($centro_costo_cond, $opc_hide_input)) ? $display_fechado : $display_aberto;
+      $str_hide_tipo_mov = (in_array($tipo_mov_cond, $opc_hide_input)) ? $display_fechado : $display_aberto;
+      $str_hide_proveedor = (in_array($proveedor_cond, $opc_hide_input)) ? $display_fechado : $display_aberto;
+
+      $str_display_fecha = ('bw' == $fecha_cond) ? $display_aberto : $display_fechado;
+      $str_display_centro_costo = ('bw' == $centro_costo_cond) ? $display_aberto : $display_fechado;
+      $str_display_tipo_mov = ('bw' == $tipo_mov_cond) ? $display_aberto : $display_fechado;
+      $str_display_proveedor = ('bw' == $proveedor_cond) ? $display_aberto : $display_fechado;
+
+      if (!isset($fecha) || $fecha == "")
+      {
+          $fecha = "";
+      }
+      if (isset($fecha) && !empty($fecha))
+      {
+         $tmp_pos = strpos($fecha, "##@@");
+         if ($tmp_pos === false)
+         { }
+         else
+         {
+         $fecha = substr($fecha, 0, $tmp_pos);
+         }
+      }
+      if (!isset($centro_costo) || $centro_costo == "")
+      {
+          $centro_costo = "";
+      }
+      if (isset($centro_costo) && !empty($centro_costo))
+      {
+         $tmp_pos = strpos($centro_costo, "##@@");
+         if ($tmp_pos === false)
+         { }
+         else
+         {
+         $centro_costo = substr($centro_costo, 0, $tmp_pos);
+         }
+      }
+      if (!isset($tipo_mov) || $tipo_mov == "")
+      {
+          $tipo_mov = "";
+      }
+      if (isset($tipo_mov) && !empty($tipo_mov))
+      {
+         $tmp_pos = strpos($tipo_mov, "##@@");
+         if ($tmp_pos === false)
+         { }
+         else
+         {
+         $tipo_mov = substr($tipo_mov, 0, $tmp_pos);
+         }
+      }
+      if (!isset($proveedor) || $proveedor == "")
+      {
+          $proveedor = "";
+      }
+      if (isset($proveedor) && !empty($proveedor))
+      {
+         $tmp_pos = strpos($proveedor, "##@@");
+         if ($tmp_pos === false)
+         { }
+         else
+         {
+         $proveedor = substr($proveedor, 0, $tmp_pos);
+         }
+      }
+?>
+ <TR align="center">
+  <TD class="scFilterTableTd">
+   <TABLE style="padding: 0px; spacing: 0px; border-width: 0px;" width="100%" height="100%">
+   <TR valign="top" >
+  <TD width="100%" height="">
+   <TABLE class="scFilterTable" id="hidden_bloco_0" valign="top" width="100%" style="height: 100%;">
+   <tr>
+
+
+
+
+
+      <TD class="scFilterLabelOdd"><?php echo (isset($this->New_label['fecha'])) ? $this->New_label['fecha'] : "Fecha"; ?></TD>
+     <TD class="scFilterFieldOdd"> 
+      <SELECT class="scFilterObjectOdd" id="SC_fecha_cond" name="fecha_cond" onChange="nm_campos_between(document.getElementById('id_vis_fecha'), this, 'fecha')">
+       <OPTION value="eq" <?php if ("eq" == $fecha_cond) { echo "selected"; } ?>><?php echo $this->Ini->Nm_lang['lang_srch_exac'] ?></OPTION>
+       <OPTION value="bw" <?php if ("bw" == $fecha_cond) { echo "selected"; } ?>><?php echo $this->Ini->Nm_lang['lang_srch_betw'] ?></OPTION>
+      </SELECT>
+       </TD>
+     <TD  class="scFilterFieldOdd">
+      <TABLE  border="0" cellpadding="0" cellspacing="0">
+       <TR id="id_hide_fecha" <?php echo $str_hide_fecha?> valign="top">
+        <TD class="scFilterFieldFontOdd">
+           <?php
+ $SC_Label = (isset($this->New_label['fecha'])) ? $this->New_label['fecha'] : "Fecha";
+ $nmgp_tab_label .= "fecha?#?" . $SC_Label . "?@?";
+ $date_sep_bw = " ";
+ if ($_SESSION['scriptcase']['charset'] != "UTF-8" && NM_is_utf8($date_sep_bw))
+ {
+     $date_sep_bw = sc_convert_encoding($date_sep_bw, $_SESSION['scriptcase']['charset'], "UTF-8");
+ }
+?>
+
+<?php
+  $Form_base = "ddmmyyyy";
+  $date_format_show = "";
+  $Str_date = str_replace("a", "y", strtolower($_SESSION['scriptcase']['reg_conf']['date_format']));
+  $Lim   = strlen($Str_date);
+  $Str   = "";
+  $Ult   = "";
+  $Arr_D = array();
+  for ($I = 0; $I < $Lim; $I++)
+  {
+      $Char = substr($Str_date, $I, 1);
+      if ($Char != $Ult && "" != $Str)
+      {
+          $Arr_D[] = $Str;
+          $Str     = $Char;
+      }
+      else
+      {
+          $Str    .= $Char;
+      }
+      $Ult = $Char;
+  }
+  $Arr_D[] = $Str;
+  $Prim = true;
+  foreach ($Arr_D as $Cada_d)
+  {
+      if (strpos($Form_base, $Cada_d) !== false)
+      {
+          $date_format_show .= (!$Prim) ? $_SESSION['scriptcase']['reg_conf']['date_sep'] : "";
+          $date_format_show .= $Cada_d;
+          $Prim = false;
+      }
+  }
+  $Arr_format = $Arr_D;
+  $date_format_show = str_replace("dd",   $this->Ini->Nm_lang['lang_othr_date_days'], $date_format_show);
+  $date_format_show = str_replace("mm",   $this->Ini->Nm_lang['lang_othr_date_mnth'], $date_format_show);
+  $date_format_show = str_replace("yyyy", $this->Ini->Nm_lang['lang_othr_date_year'], $date_format_show);
+  $date_format_show = str_replace("aaaa", $this->Ini->Nm_lang['lang_othr_date_year'], $date_format_show);
+  $date_format_show = str_replace("hh",   $this->Ini->Nm_lang['lang_othr_date_hour'], $date_format_show);
+  $date_format_show = str_replace("ii",   $this->Ini->Nm_lang['lang_othr_date_mint'], $date_format_show);
+  $date_format_show = str_replace("ss",   $this->Ini->Nm_lang['lang_othr_date_scnd'], $date_format_show);
+  $date_format_show = "(" . $date_format_show .  ")";
+
+?>
+
+         <?php
+
+foreach ($Arr_format as $Part_date)
+{
+?>
+<?php
+  if (substr($Part_date, 0,1) == "d")
+  {
+?>
+<INPUT class="sc-js-input scFilterObjectOdd" type="text" id="SC_fecha_dia" name="fecha_dia" value="<?php echo NM_encode_input($fecha_dia); ?>" size="2" alt="{datatype: 'mask', maskList: '99', alignRight: true, maxLength: 2, autoTab: true, enterTab: false}">
+
+<?php
+  }
+?>
+<?php
+  if (substr($Part_date, 0,1) == "m")
+  {
+?>
+<INPUT class="sc-js-input scFilterObjectOdd" type="text" id="SC_fecha_mes" name="fecha_mes" value="<?php echo NM_encode_input($fecha_mes); ?>" size="2" alt="{datatype: 'mask', maskList: '99', alignRight: true, maxLength: 2, autoTab: true, enterTab: false}">
+
+<?php
+  }
+?>
+<?php
+  if (substr($Part_date, 0,1) == "y")
+  {
+?>
+<INPUT class="sc-js-input scFilterObjectOdd" type="text" id="SC_fecha_ano" name="fecha_ano" value="<?php echo NM_encode_input($fecha_ano); ?>" size="4" alt="{datatype: 'mask', maskList: '9999', alignRight: true, maxLength: 4, autoTab: true, enterTab: false}">
+ 
+<?php
+  }
+?>
+
+<?php
+
+}
+
+?>
+<INPUT type="hidden" id="sc_fecha_jq">
+        <SPAN id="id_css_fecha"  class="scFilterFieldFontOdd">
+ <?php echo $date_format_show ?>         </SPAN>
+                 </TD>
+       </TR>
+       <TR valign="top">
+        <TD id="id_vis_fecha"  <?php echo $str_display_fecha; ?> class="scFilterFieldFontOdd">
+         <?php echo $date_sep_bw ?>
+         <BR>
+         
+         <?php
+
+foreach ($Arr_format as $Part_date)
+{
+?>
+<?php
+  if (substr($Part_date, 0,1) == "d")
+  {
+?>
+<INPUT class="sc-js-input scFilterObjectOdd" type="text" id="SC_fecha_input_2_dia" name="fecha_input_2_dia" value="<?php echo NM_encode_input($fecha_input_2_dia); ?>" size="2" alt="{datatype: 'mask', maskList: '99', alignRight: true, maxLength: 2, autoTab: true, enterTab: false}">
+
+<?php
+  }
+?>
+<?php
+  if (substr($Part_date, 0,1) == "m")
+  {
+?>
+<INPUT class="sc-js-input scFilterObjectOdd" type="text" id="SC_fecha_input_2_mes" name="fecha_input_2_mes" value="<?php echo NM_encode_input($fecha_input_2_mes); ?>" size="2" alt="{datatype: 'mask', maskList: '99', alignRight: true, maxLength: 2, autoTab: true, enterTab: false}">
+
+<?php
+  }
+?>
+<?php
+  if (substr($Part_date, 0,1) == "y")
+  {
+?>
+<INPUT class="sc-js-input scFilterObjectOdd" type="text" id="SC_fecha_input_2_ano" name="fecha_input_2_ano" value="<?php echo NM_encode_input($fecha_input_2_ano); ?>" size="4" alt="{datatype: 'mask', maskList: '9999', alignRight: true, maxLength: 4, autoTab: true, enterTab: false}">
+ 
+<?php
+  }
+?>
+
+<?php
+
+}
+
+?>
+         <INPUT type="hidden" id="sc_fecha_jq2">
+
+        </TD>
+       </TR>
+      </TABLE>
+     </TD>
+
+   </tr><tr>
+
+
+
+
+
+      <TD class="scFilterLabelEven"><?php echo (isset($this->New_label['centro_costo'])) ? $this->New_label['centro_costo'] : "Sede"; ?></TD>
+      
+      <INPUT type="hidden" id="SC_centro_costo_cond" name="centro_costo_cond" value="eq">
+ 
+     <TD colspan=2 class="scFilterFieldEven">
+      <TABLE  border="0" cellpadding="0" cellspacing="0">
+       <TR id="id_hide_centro_costo" <?php echo $str_hide_centro_costo?> valign="top">
+        <TD class="scFilterFieldFontEven">
+           <?php
+ $SC_Label = (isset($this->New_label['centro_costo'])) ? $this->New_label['centro_costo'] : "Sede";
+ $nmgp_tab_label .= "centro_costo?#?" . $SC_Label . "?@?";
+ $date_sep_bw = "";
+?>
+
+<?php
+      $centro_costo_look = substr($this->Db->qstr($centro_costo), 1, -1); 
+      $nmgp_def_dados = "" ; 
+      $nm_comando = "SELECT codigoempresa, razonsocial  FROM centrocostos  " . $_SESSION['entrada_select'] . " ORDER BY razonsocial"; 
+      foreach ($this->Ini->nm_col_dinamica as $nm_cada_col => $nm_nova_col)
+      {
+          $nm_comando = str_replace($nm_cada_col, $nm_nova_col, $nm_comando); 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_comando; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      if ($rs = $this->Db->Execute($nm_comando)) 
+      { 
+         $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['psq_check_ret']['centro_costo'] = array();
+         while (!$rs->EOF) 
+         { 
+            $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['psq_check_ret']['centro_costo'][] = trim($rs->fields[0]);
+            $nmgp_def_dados .= trim($rs->fields[1]) . "?#?" ; 
+            $nmgp_def_dados .= trim($rs->fields[0]) . "?#?N?@?" ; 
+            $rs->MoveNext() ; 
+         } 
+         $rs->Close() ; 
+      } 
+      else  
+      {  
+         $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+         exit; 
+      } 
+?>
+   <span id="idAjaxSelect_centro_costo">
+      <SELECT class="scFilterObjectEven" id="SC_centro_costo" name="centro_costo"  size="1">
+<?php
+      $nm_opcoesx = str_replace("?#?@?#?", "?#?@ ?#?", $nmgp_def_dados);
+      $nm_opcoes  = explode("?@?", $nm_opcoesx);
+      foreach ($nm_opcoes as $nm_opcao)
+      {
+         if (!empty($nm_opcao))
+         {
+            $temp_bug_list = explode("?#?", $nm_opcao);
+            list($nm_opc_val, $nm_opc_cod, $nm_opc_sel) = $temp_bug_list;
+            if ($nm_opc_cod == "@ ") {$nm_opc_cod = trim($nm_opc_cod); }
+            if ("" != $centro_costo)
+            {
+                    $centro_costo_sel = ($nm_opc_cod === $centro_costo) ? "selected" : "";
+            }
+            else
+            {
+               $centro_costo_sel = ("S" == $nm_opc_sel) ? "selected" : "";
+            }
+            $nm_sc_valor = $nm_opc_val;
+            $nm_opc_val = $nm_sc_valor;
+?>
+       <OPTION value="<?php echo NM_encode_input($nm_opc_cod . $delimitador . $nm_opc_val); ?>" <?php echo $centro_costo_sel; ?>><?php echo $nm_opc_val; ?></OPTION>
+<?php
+         }
+      }
+?>
+      </SELECT>
+   </span>
+<?php
+?>
+        
+        </TD>
+       </TR>
+      </TABLE>
+     </TD>
+
+   </tr><tr>
+
+
+
+
+
+      <TD class="scFilterLabelOdd"><?php echo (isset($this->New_label['tipo_mov'])) ? $this->New_label['tipo_mov'] : "Tipo Mov"; ?></TD>
+      
+      <INPUT type="hidden" id="SC_tipo_mov_cond" name="tipo_mov_cond" value="eq">
+ 
+     <TD colspan=2 class="scFilterFieldOdd">
+      <TABLE  border="0" cellpadding="0" cellspacing="0">
+       <TR id="id_hide_tipo_mov" <?php echo $str_hide_tipo_mov?> valign="top">
+        <TD class="scFilterFieldFontOdd">
+           <?php
+ $SC_Label = (isset($this->New_label['tipo_mov'])) ? $this->New_label['tipo_mov'] : "Tipo Mov";
+ $nmgp_tab_label .= "tipo_mov?#?" . $SC_Label . "?@?";
+ $date_sep_bw = "";
+?>
+<?php
+      if ($tipo_mov != "")
+      {
+      $tipo_mov_look = substr($this->Db->qstr($tipo_mov), 1, -1); 
+      $nmgp_def_dados = array(); 
+   if (is_numeric($tipo_mov))
+   { 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where id_mov = $tipo_mov_look order by nombre"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where id_mov = $tipo_mov_look order by nombre"; 
+      }
+      else
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where id_mov = $tipo_mov_look order by nombre"; 
+      }
+      foreach ($this->Ini->nm_col_dinamica as $nm_cada_col => $nm_nova_col)
+      {
+          $nm_comando = str_replace($nm_cada_col, $nm_nova_col, $nm_comando); 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_comando; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      if ($rs = $this->Db->Execute($nm_comando)) 
+      { 
+         while (!$rs->EOF) 
+         { 
+            $cmp1 = trim($rs->fields[0]);
+            $cmp2 = trim($rs->fields[1]);
+            $nmgp_def_dados[] = array($cmp1 => $cmp2); 
+            $rs->MoveNext() ; 
+         } 
+         $rs->Close() ; 
+      } 
+      else  
+      {  
+         $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+         exit; 
+      } 
+   } 
+      }
+      if (isset($nmgp_def_dados[0][$tipo_mov]))
+      {
+          $sAutocompValue = $nmgp_def_dados[0][$tipo_mov];
+      }
+      else
+      {
+          $sAutocompValue = $tipo_mov;
+      }
+?>
+<INPUT  type="text" id="SC_tipo_mov" name="tipo_mov" value="<?php echo NM_encode_input($tipo_mov) ?>" size=11 alt="{datatype: 'text', maxLength: 11, allowedChars: '', lettersCase: '', autoTab: false, enterTab: false}" style="display: none">
+<input class="sc-js-input scFilterObjectOdd" type="text" id="id_ac_tipo_mov" name="tipo_mov_autocomp" size="45" value="<?php echo NM_encode_input($sAutocompValue); ?>" alt="{datatype: 'text', maxLength: 45, allowedChars: '', lettersCase: '', autoTab: false, enterTab: false}">
+
+
+        </TD>
+       </TR>
+      </TABLE>
+     </TD>
+
+   </tr><tr>
+
+
+
+
+
+      <TD class="scFilterLabelEven"><?php echo (isset($this->New_label['proveedor'])) ? $this->New_label['proveedor'] : "Proveedor"; ?></TD>
+      
+      <INPUT type="hidden" id="SC_proveedor_cond" name="proveedor_cond" value="eq">
+ 
+     <TD colspan=2 class="scFilterFieldEven">
+      <TABLE  border="0" cellpadding="0" cellspacing="0">
+       <TR id="id_hide_proveedor" <?php echo $str_hide_proveedor?> valign="top">
+        <TD class="scFilterFieldFontEven">
+           <?php
+ $SC_Label = (isset($this->New_label['proveedor'])) ? $this->New_label['proveedor'] : "Proveedor";
+ $nmgp_tab_label .= "proveedor?#?" . $SC_Label . "?@?";
+ $date_sep_bw = "";
+?>
+<?php
+      if ($proveedor != "")
+      {
+      $proveedor_look = substr($this->Db->qstr($proveedor), 1, -1); 
+      $nmgp_def_dados = array(); 
+   if (is_numeric($proveedor))
+   { 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where idproveedores = $proveedor_look order by razon_social"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where idproveedores = $proveedor_look order by razon_social"; 
+      }
+      else
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where idproveedores = $proveedor_look order by razon_social"; 
+      }
+      foreach ($this->Ini->nm_col_dinamica as $nm_cada_col => $nm_nova_col)
+      {
+          $nm_comando = str_replace($nm_cada_col, $nm_nova_col, $nm_comando); 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_comando; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      if ($rs = $this->Db->Execute($nm_comando)) 
+      { 
+         while (!$rs->EOF) 
+         { 
+            $cmp1 = trim($rs->fields[0]);
+            $cmp2 = trim($rs->fields[1]);
+            $nmgp_def_dados[] = array($cmp1 => $cmp2); 
+            $rs->MoveNext() ; 
+         } 
+         $rs->Close() ; 
+      } 
+      else  
+      {  
+         $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+         exit; 
+      } 
+   } 
+      }
+      if (isset($nmgp_def_dados[0][$proveedor]))
+      {
+          $sAutocompValue = $nmgp_def_dados[0][$proveedor];
+      }
+      else
+      {
+          $sAutocompValue = $proveedor;
+      }
+?>
+<INPUT  type="text" id="SC_proveedor" name="proveedor" value="<?php echo NM_encode_input($proveedor) ?>" size=11 alt="{datatype: 'text', maxLength: 11, allowedChars: '', lettersCase: '', autoTab: false, enterTab: false}" style="display: none">
+<input class="sc-js-input scFilterObjectEven" type="text" id="id_ac_proveedor" name="proveedor_autocomp" size="30" value="<?php echo NM_encode_input($sAutocompValue); ?>" alt="{datatype: 'text', maxLength: 30, allowedChars: '', lettersCase: '', autoTab: false, enterTab: false}">
+
+
+        </TD>
+       </TR>
+      </TABLE>
+     </TD>
+
+   </tr>
+   </TABLE>
+  </TD>
+ </TR>
+ </TABLE>
+ </TD>
+ </TR>
+ <TR>
+  <TD class="scFilterTableTd" align="center">
+<INPUT type="hidden" id="SC_NM_operador" name="NM_operador" value="and">  </TD>
+ </TR>
+   <INPUT type="hidden" name="nmgp_tab_label" value="<?php echo NM_encode_input($nmgp_tab_label); ?>"> 
+   <INPUT type="hidden" name="bprocessa" value="pesq"> 
+ <?php
+     if ($_SESSION['scriptcase']['proc_mobile'])
+     {
+     ?>
+ <TR align="center">
+  <TD class="scFilterTableTd">
+   <table width="100%" class="scFilterToolbar"><tr>
+    <td class="scFilterToolbarPadding" align="left" width="33%" nowrap>
+    </td>
+    <td class="scFilterToolbarPadding" align="center" width="33%" nowrap>
+   <?php echo nmButtonOutput($this->arr_buttons, "bpesquisa", "document.F1.bprocessa.value='pesq'; setTimeout(function() {nm_submit_form()}, 200)", "document.F1.bprocessa.value='pesq'; setTimeout(function() {nm_submit_form()}, 200)", "sc_b_pesq_bot", "", "" . $this->Ini->Nm_lang['lang_btns_srch_lone'] . "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "" . $this->Ini->Nm_lang['lang_btns_srch_lone_hint'] . "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+   if ($this->nmgp_botoes['clear'] == "on")
+   {
+?>
+          <?php echo nmButtonOutput($this->arr_buttons, "blimpar", "limpa_form()", "limpa_form()", "limpa_frm_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+   }
+?>
+<?php
+   if (!isset($this->nmgp_botoes['save']) || $this->nmgp_botoes['save'] == "on")
+   {
+       $this->NM_fil_ant = $this->gera_array_filtros();
+?>
+     <span id="idAjaxSelect_NM_filters_bot">
+       <SELECT class="scFilterToolbar_obj" id="sel_recup_filters_bot" name="NM_filters_bot" onChange="nm_submit_filter(this, 'bot')" size="1">
+           <option value=""></option>
+<?php
+          $Nome_filter = "";
+          foreach ($this->NM_fil_ant as $Cada_filter => $Tipo_filter)
+          {
+              $Select = "";
+              if ($Cada_filter == $this->NM_curr_fil)
+              {
+                  $Select = "selected";
+              }
+              if (NM_is_utf8($Cada_filter) && $_SESSION['scriptcase']['charset'] != "UTF-8")
+              {
+                  $Cada_filter    = sc_convert_encoding($Cada_filter, $_SESSION['scriptcase']['charset'], "UTF-8");
+                  $Tipo_filter[0] = sc_convert_encoding($Tipo_filter[0], $_SESSION['scriptcase']['charset'], "UTF-8");
+              }
+              elseif (!NM_is_utf8($Cada_filter) && $_SESSION['scriptcase']['charset'] == "UTF-8")
+              {
+                  $Cada_filter    = sc_convert_encoding($Cada_filter, "UTF-8", $_SESSION['scriptcase']['charset']);
+                  $Tipo_filter[0] = sc_convert_encoding($Tipo_filter[0], "UTF-8", $_SESSION['scriptcase']['charset']);
+              }
+              if ($Tipo_filter[1] != $Nome_filter)
+              {
+                  $Nome_filter = $Tipo_filter[1];
+                  echo "           <option value=\"\">" . NM_encode_input($Nome_filter) . "</option>\r\n";
+              }
+?>
+           <option value="<?php echo NM_encode_input($Tipo_filter[0]) . "\" " . $Select . ">.." . $Cada_filter ?></option>
+<?php
+          }
+?>
+       </SELECT>
+     </span>
+<?php
+   }
+?>
+<?php
+   if ($this->nmgp_botoes['save'] == "on")
+   {
+?>
+          <?php echo nmButtonOutput($this->arr_buttons, "bedit_filter", "document.getElementById('Salvar_filters_bot').style.display = ''; document.F1.nmgp_save_name_bot.focus()", "document.getElementById('Salvar_filters_bot').style.display = ''; document.F1.nmgp_save_name_bot.focus()", "Ativa_save_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+   }
+?>
+<?php
+   if (is_file("devs_en_tramite2_help.txt"))
+   {
+      $Arq_WebHelp = file("devs_en_tramite2_help.txt"); 
+      if (isset($Arq_WebHelp[0]) && !empty($Arq_WebHelp[0]))
+      {
+          $Arq_WebHelp[0] = str_replace("\r\n" , "", trim($Arq_WebHelp[0]));
+          $Tmp = explode(";", $Arq_WebHelp[0]); 
+          foreach ($Tmp as $Cada_help)
+          {
+              $Tmp1 = explode(":", $Cada_help); 
+              if (!empty($Tmp1[0]) && isset($Tmp1[1]) && !empty($Tmp1[1]) && $Tmp1[0] == "fil" && is_file($this->Ini->root . $this->Ini->path_help . $Tmp1[1]))
+              {
+?>
+          <?php echo nmButtonOutput($this->arr_buttons, "bhelp", "nm_open_popup('" . $this->Ini->path_help . $Tmp1[1] . "')", "nm_open_popup('" . $this->Ini->path_help . $Tmp1[1] . "')", "sc_b_help_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+              }
+          }
+      }
+   }
+?>
+<?php
+   if ($nm_apl_dependente == 1 || (!$_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['opc_psq'] && !$this->aba_iframe))
+   {
+       if ($nm_apl_dependente == 1) 
+       { 
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "document.form_cancel.submit()", "document.form_cancel.submit()", "sc_b_cancel_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+       } 
+       else 
+       { 
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bsair", "document.form_cancel.submit()", "document.form_cancel.submit()", "sc_b_cancel_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+       } 
+   }
+   elseif ($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['opc_psq'])
+   {
+       if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['sc_modal']) && $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['sc_modal'])
+       {
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "self.parent.tb_remove()", "self.parent.tb_remove()", "sai_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+       }
+       else
+       {
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "window.close()", "window.close()", "sai_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+       }
+   }
+?>
+    </td>
+    <td class="scFilterToolbarPadding" align="right" width="33%" nowrap>
+    </td>
+   </tr></table>
+<?php
+   if ($this->nmgp_botoes['save'] == "on")
+   {
+?>
+    </TD></TR><TR><TD>
+    <DIV id="Salvar_filters_bot" style="display:none;z-index:9999;">
+     <TABLE align="center" class="scFilterTable">
+      <TR>
+       <TD class="scFilterBlock">
+        <table style="border-width: 0px; border-collapse: collapse" width="100%">
+         <tr>
+          <td style="padding: 0px" valign="top" class="scFilterBlockFont"><?php echo $this->Ini->Nm_lang['lang_othr_srch_head'] ?></td>
+          <td style="padding: 0px" align="right" valign="top">
+           <?php echo nmButtonOutput($this->arr_buttons, "bcancelar", "document.getElementById('Salvar_filters_bot').style.display = 'none'", "document.getElementById('Salvar_filters_bot').style.display = 'none'", "Cancel_frm_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+          </td>
+         </tr>
+        </table>
+       </TD>
+      </TR>
+      <TR>
+       <TD class="scFilterFieldOdd">
+        <table style="border-width: 0px; border-collapse: collapse" width="100%">
+         <tr>
+          <td style="padding: 0px" valign="top">
+           <input class="scFilterObjectOdd" type="text" id="SC_nmgp_save_name_bot" name="nmgp_save_name_bot" value="">
+          </td>
+          <td style="padding: 0px" align="right" valign="top">
+           <?php echo nmButtonOutput($this->arr_buttons, "bsalvar", "nm_save_form('bot')", "nm_save_form('bot')", "Save_frm_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+          </td>
+         </tr>
+        </table>
+       </TD>
+      </TR>
+      <TR>
+       <TD class="scFilterFieldEven">
+       <DIV id="Apaga_filters_bot" style="display:''">
+        <table style="border-width: 0px; border-collapse: collapse" width="100%">
+         <tr>
+          <td style="padding: 0px" valign="top">
+          <div id="idAjaxSelect_NM_filters_del_bot">
+           <SELECT class="scFilterObjectOdd" id="sel_filters_del_bot" name="NM_filters_del_bot" size="1">
+            <option value=""></option>
+<?php
+          $Nome_filter = "";
+          foreach ($this->NM_fil_ant as $Cada_filter => $Tipo_filter)
+          {
+              $Select = "";
+              if ($Cada_filter == $this->NM_curr_fil)
+              {
+                  $Select = "selected";
+              }
+              if (NM_is_utf8($Cada_filter) && $_SESSION['scriptcase']['charset'] != "UTF-8")
+              {
+                  $Cada_filter    = sc_convert_encoding($Cada_filter, $_SESSION['scriptcase']['charset'], "UTF-8");
+                  $Tipo_filter[0] = sc_convert_encoding($Tipo_filter[0], $_SESSION['scriptcase']['charset'], "UTF-8");
+              }
+              elseif (!NM_is_utf8($Cada_filter) && $_SESSION['scriptcase']['charset'] == "UTF-8")
+              {
+                  $Cada_filter    = sc_convert_encoding($Cada_filter, "UTF-8", $_SESSION['scriptcase']['charset']);
+                  $Tipo_filter[0] = sc_convert_encoding($Tipo_filter[0], "UTF-8", $_SESSION['scriptcase']['charset']);
+              }
+              if ($Tipo_filter[1] != $Nome_filter)
+              {
+                  $Nome_filter = $Tipo_filter[1];
+                  echo "            <option value=\"\">" . NM_encode_input($Nome_filter) . "</option>\r\n";
+              }
+?>
+            <option value="<?php echo NM_encode_input($Tipo_filter[0]) . "\" " . $Select . ">.." . $Cada_filter ?></option>
+<?php
+          }
+?>
+           </SELECT>
+          </div>
+          </td>
+          <td style="padding: 0px" align="right" valign="top">
+           <?php echo nmButtonOutput($this->arr_buttons, "bexcluir", "nm_submit_filter_del('bot')", "nm_submit_filter_del('bot')", "Exc_filtro_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+          </td>
+         </tr>
+        </table>
+       </DIV>
+       </TD>
+      </TR>
+     </TABLE>
+    </DIV> 
+<?php
+   }
+?>
+  </TD>
+ </TR>
+     <?php
+     }
+     else
+     {
+     ?>
+ <TR align="center">
+  <TD class="scFilterTableTd">
+   <table width="100%" class="scFilterToolbar"><tr>
+    <td class="scFilterToolbarPadding" align="left" width="33%" nowrap>
+    </td>
+    <td class="scFilterToolbarPadding" align="center" width="33%" nowrap>
+   <?php echo nmButtonOutput($this->arr_buttons, "bpesquisa", "document.F1.bprocessa.value='pesq'; setTimeout(function() {nm_submit_form()}, 200)", "document.F1.bprocessa.value='pesq'; setTimeout(function() {nm_submit_form()}, 200)", "sc_b_pesq_bot", "", "" . $this->Ini->Nm_lang['lang_btns_srch_lone'] . "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "" . $this->Ini->Nm_lang['lang_btns_srch_lone_hint'] . "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+   if ($this->nmgp_botoes['clear'] == "on")
+   {
+?>
+          <?php echo nmButtonOutput($this->arr_buttons, "blimpar", "limpa_form()", "limpa_form()", "limpa_frm_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+   }
+?>
+<?php
+   if (!isset($this->nmgp_botoes['save']) || $this->nmgp_botoes['save'] == "on")
+   {
+       $this->NM_fil_ant = $this->gera_array_filtros();
+?>
+     <span id="idAjaxSelect_NM_filters_bot">
+       <SELECT class="scFilterToolbar_obj" id="sel_recup_filters_bot" name="NM_filters_bot" onChange="nm_submit_filter(this, 'bot')" size="1">
+           <option value=""></option>
+<?php
+          $Nome_filter = "";
+          foreach ($this->NM_fil_ant as $Cada_filter => $Tipo_filter)
+          {
+              $Select = "";
+              if ($Cada_filter == $this->NM_curr_fil)
+              {
+                  $Select = "selected";
+              }
+              if (NM_is_utf8($Cada_filter) && $_SESSION['scriptcase']['charset'] != "UTF-8")
+              {
+                  $Cada_filter    = sc_convert_encoding($Cada_filter, $_SESSION['scriptcase']['charset'], "UTF-8");
+                  $Tipo_filter[0] = sc_convert_encoding($Tipo_filter[0], $_SESSION['scriptcase']['charset'], "UTF-8");
+              }
+              elseif (!NM_is_utf8($Cada_filter) && $_SESSION['scriptcase']['charset'] == "UTF-8")
+              {
+                  $Cada_filter    = sc_convert_encoding($Cada_filter, "UTF-8", $_SESSION['scriptcase']['charset']);
+                  $Tipo_filter[0] = sc_convert_encoding($Tipo_filter[0], "UTF-8", $_SESSION['scriptcase']['charset']);
+              }
+              if ($Tipo_filter[1] != $Nome_filter)
+              {
+                  $Nome_filter = $Tipo_filter[1];
+                  echo "           <option value=\"\">" . NM_encode_input($Nome_filter) . "</option>\r\n";
+              }
+?>
+           <option value="<?php echo NM_encode_input($Tipo_filter[0]) . "\" " . $Select . ">.." . $Cada_filter ?></option>
+<?php
+          }
+?>
+       </SELECT>
+     </span>
+<?php
+   }
+?>
+<?php
+   if ($this->nmgp_botoes['save'] == "on")
+   {
+?>
+          <?php echo nmButtonOutput($this->arr_buttons, "bedit_filter", "document.getElementById('Salvar_filters_bot').style.display = ''; document.F1.nmgp_save_name_bot.focus()", "document.getElementById('Salvar_filters_bot').style.display = ''; document.F1.nmgp_save_name_bot.focus()", "Ativa_save_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+   }
+?>
+<?php
+   if (is_file("devs_en_tramite2_help.txt"))
+   {
+      $Arq_WebHelp = file("devs_en_tramite2_help.txt"); 
+      if (isset($Arq_WebHelp[0]) && !empty($Arq_WebHelp[0]))
+      {
+          $Arq_WebHelp[0] = str_replace("\r\n" , "", trim($Arq_WebHelp[0]));
+          $Tmp = explode(";", $Arq_WebHelp[0]); 
+          foreach ($Tmp as $Cada_help)
+          {
+              $Tmp1 = explode(":", $Cada_help); 
+              if (!empty($Tmp1[0]) && isset($Tmp1[1]) && !empty($Tmp1[1]) && $Tmp1[0] == "fil" && is_file($this->Ini->root . $this->Ini->path_help . $Tmp1[1]))
+              {
+?>
+          <?php echo nmButtonOutput($this->arr_buttons, "bhelp", "nm_open_popup('" . $this->Ini->path_help . $Tmp1[1] . "')", "nm_open_popup('" . $this->Ini->path_help . $Tmp1[1] . "')", "sc_b_help_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+              }
+          }
+      }
+   }
+?>
+<?php
+   if ($nm_apl_dependente == 1 || (!$_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['opc_psq'] && !$this->aba_iframe))
+   {
+       if ($nm_apl_dependente == 1) 
+       { 
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "document.form_cancel.submit()", "document.form_cancel.submit()", "sc_b_cancel_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+       } 
+       else 
+       { 
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bsair", "document.form_cancel.submit()", "document.form_cancel.submit()", "sc_b_cancel_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+       } 
+   }
+   elseif ($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['opc_psq'])
+   {
+       if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['sc_modal']) && $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['sc_modal'])
+       {
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "self.parent.tb_remove()", "self.parent.tb_remove()", "sai_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+       }
+       else
+       {
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "window.close()", "window.close()", "sai_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+<?php
+       }
+   }
+?>
+    </td>
+    <td class="scFilterToolbarPadding" align="right" width="33%" nowrap>
+    </td>
+   </tr></table>
+<?php
+   if ($this->nmgp_botoes['save'] == "on")
+   {
+?>
+    </TD></TR><TR><TD>
+    <DIV id="Salvar_filters_bot" style="display:none;z-index:9999;">
+     <TABLE align="center" class="scFilterTable">
+      <TR>
+       <TD class="scFilterBlock">
+        <table style="border-width: 0px; border-collapse: collapse" width="100%">
+         <tr>
+          <td style="padding: 0px" valign="top" class="scFilterBlockFont"><?php echo $this->Ini->Nm_lang['lang_othr_srch_head'] ?></td>
+          <td style="padding: 0px" align="right" valign="top">
+           <?php echo nmButtonOutput($this->arr_buttons, "bcancelar", "document.getElementById('Salvar_filters_bot').style.display = 'none'", "document.getElementById('Salvar_filters_bot').style.display = 'none'", "Cancel_frm_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+          </td>
+         </tr>
+        </table>
+       </TD>
+      </TR>
+      <TR>
+       <TD class="scFilterFieldOdd">
+        <table style="border-width: 0px; border-collapse: collapse" width="100%">
+         <tr>
+          <td style="padding: 0px" valign="top">
+           <input class="scFilterObjectOdd" type="text" id="SC_nmgp_save_name_bot" name="nmgp_save_name_bot" value="">
+          </td>
+          <td style="padding: 0px" align="right" valign="top">
+           <?php echo nmButtonOutput($this->arr_buttons, "bsalvar", "nm_save_form('bot')", "nm_save_form('bot')", "Save_frm_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+          </td>
+         </tr>
+        </table>
+       </TD>
+      </TR>
+      <TR>
+       <TD class="scFilterFieldEven">
+       <DIV id="Apaga_filters_bot" style="display:''">
+        <table style="border-width: 0px; border-collapse: collapse" width="100%">
+         <tr>
+          <td style="padding: 0px" valign="top">
+          <div id="idAjaxSelect_NM_filters_del_bot">
+           <SELECT class="scFilterObjectOdd" id="sel_filters_del_bot" name="NM_filters_del_bot" size="1">
+            <option value=""></option>
+<?php
+          $Nome_filter = "";
+          foreach ($this->NM_fil_ant as $Cada_filter => $Tipo_filter)
+          {
+              $Select = "";
+              if ($Cada_filter == $this->NM_curr_fil)
+              {
+                  $Select = "selected";
+              }
+              if (NM_is_utf8($Cada_filter) && $_SESSION['scriptcase']['charset'] != "UTF-8")
+              {
+                  $Cada_filter    = sc_convert_encoding($Cada_filter, $_SESSION['scriptcase']['charset'], "UTF-8");
+                  $Tipo_filter[0] = sc_convert_encoding($Tipo_filter[0], $_SESSION['scriptcase']['charset'], "UTF-8");
+              }
+              elseif (!NM_is_utf8($Cada_filter) && $_SESSION['scriptcase']['charset'] == "UTF-8")
+              {
+                  $Cada_filter    = sc_convert_encoding($Cada_filter, "UTF-8", $_SESSION['scriptcase']['charset']);
+                  $Tipo_filter[0] = sc_convert_encoding($Tipo_filter[0], "UTF-8", $_SESSION['scriptcase']['charset']);
+              }
+              if ($Tipo_filter[1] != $Nome_filter)
+              {
+                  $Nome_filter = $Tipo_filter[1];
+                  echo "            <option value=\"\">" . NM_encode_input($Nome_filter) . "</option>\r\n";
+              }
+?>
+            <option value="<?php echo NM_encode_input($Tipo_filter[0]) . "\" " . $Select . ">.." . $Cada_filter ?></option>
+<?php
+          }
+?>
+           </SELECT>
+          </div>
+          </td>
+          <td style="padding: 0px" align="right" valign="top">
+           <?php echo nmButtonOutput($this->arr_buttons, "bexcluir", "nm_submit_filter_del('bot')", "nm_submit_filter_del('bot')", "Exc_filtro_bot", "", "", "", "absmiddle", "", "0px", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "");
+?>
+          </td>
+         </tr>
+        </table>
+       </DIV>
+       </TD>
+      </TR>
+     </TABLE>
+    </DIV> 
+<?php
+   }
+?>
+  </TD>
+ </TR>
+     <?php
+     }
+ ?>
+<?php
+   }
+
+   function monta_html_fim()
+   {
+       global $bprocessa, $nm_url_saida, $Script_BI;
+?>
+
+</TABLE>
+   <INPUT type="hidden" name="form_condicao" value="3">
+</FORM> 
+   <FORM style="display:none;" name="form_cancel"  method="POST" action="<?php echo $nm_url_saida; ?>" target="_self"> 
+   <INPUT type="hidden" name="script_case_init" value="<?php echo NM_encode_input($this->Ini->sc_page); ?>"> 
+   <INPUT type="hidden" name="script_case_session" value="<?php echo NM_encode_input(session_id()); ?>"> 
+<?php
+   if ($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['orig_pesq'] == "grid")
+   {
+       $Ret_cancel_pesq = "volta_grid";
+   }
+   else
+   {
+       $Ret_cancel_pesq = "resumo";
+   }
+?>
+   <INPUT type="hidden" name="nmgp_opcao" value="<?php echo $Ret_cancel_pesq; ?>"> 
+   </FORM> 
+<SCRIPT type="text/javascript">
+<?php
+   if (empty($this->NM_fil_ant))
+   {
+?>
+      document.getElementById('Apaga_filters_bot').style.display = 'none';
+      document.getElementById('sel_recup_filters_bot').style.display = 'none';
+<?php
+   }
+?>
+ function nm_submit_form()
+ {
+    document.F1.submit();
+ }
+ function limpa_form()
+ {
+   document.F1.reset();
+   if (document.F1.NM_filters)
+   {
+       document.F1.NM_filters.selectedIndex = -1;
+   }
+   document.getElementById('Salvar_filters_bot').style.display = 'none';
+   nm_campos_between(document.getElementById('id_vis_fecha'), document.F1.fecha_cond, 'fecha');
+   document.F1.fecha_dia.value = "";
+   document.F1.fecha_mes.value = "";
+   document.F1.fecha_ano.value = "";
+   document.F1.fecha_input_2_dia.value = "";
+   document.F1.fecha_input_2_mes.value = "";
+   document.F1.fecha_input_2_ano.value = "";
+   nm_campos_between(document.getElementById('id_vis_centro_costo'), document.F1.centro_costo_cond, 'centro_costo');
+   document.F1.centro_costo.value = "";
+   nm_campos_between(document.getElementById('id_vis_tipo_mov'), document.F1.tipo_mov_cond, 'tipo_mov');
+   document.F1.tipo_mov.value = "";
+   document.F1.tipo_mov_autocomp.value = "";
+   nm_campos_between(document.getElementById('id_vis_proveedor'), document.F1.proveedor_cond, 'proveedor');
+   document.F1.proveedor.value = "";
+   document.F1.proveedor_autocomp.value = "";
+ }
+ function SC_carga_evt_jquery()
+ {
+    $('#SC_fecha_dia').bind('change', function() {sc_devs_en_tramite2_valida_dia(this)});
+    $('#SC_fecha_input_2_dia').bind('change', function() {sc_devs_en_tramite2_valida_dia(this)});
+    $('#SC_fecha_input_2_mes').bind('change', function() {sc_devs_en_tramite2_valida_mes(this)});
+    $('#SC_fecha_mes').bind('change', function() {sc_devs_en_tramite2_valida_mes(this)});
+ }
+ function sc_devs_en_tramite2_valida_dia(obj)
+ {
+     if (obj.value != "" && (obj.value < 1 || obj.value > 31))
+     {
+         if (confirm (Nm_erro['lang_jscr_ivdt'] +  " " + Nm_erro['lang_jscr_iday'] +  " " + Nm_erro['lang_jscr_wfix']))
+         {
+            Xfocus = setTimeout(function() { obj.focus(); }, 10);
+         }
+     }
+ }
+ function sc_devs_en_tramite2_valida_mes(obj)
+ {
+     if (obj.value != "" && (obj.value < 1 || obj.value > 12))
+     {
+         if (confirm (Nm_erro['lang_jscr_ivdt'] +  " " + Nm_erro['lang_jscr_mnth'] +  " " + Nm_erro['lang_jscr_wfix']))
+         {
+            Xfocus = setTimeout(function() { obj.focus(); }, 10);
+         }
+     }
+ }
+</SCRIPT>
+</BODY>
+</HTML>
+<?php
+   }
+
+   function gera_array_filtros()
+   {
+       $this->NM_fil_ant = array();
+       $NM_patch   = "gestion_erp/devs_en_tramite2";
+       if (is_dir($this->NM_path_filter . $NM_patch))
+       {
+           $NM_dir = @opendir($this->NM_path_filter . $NM_patch);
+           while (FALSE !== ($NM_arq = @readdir($NM_dir)))
+           {
+             if (@is_file($this->NM_path_filter . $NM_patch . "/" . $NM_arq))
+             {
+                 $Sc_v6 = false;
+                 $NMcmp_filter = file($this->NM_path_filter . $NM_patch . "/" . $NM_arq);
+                 $NMcmp_filter = explode("@NMF@", $NMcmp_filter[0]);
+                 if (substr($NMcmp_filter[0], 0, 6) == "SC_V6_" || substr($NMcmp_filter[0], 0, 6) == "SC_V8_")
+                 {
+                     $Name_filter = substr($NMcmp_filter[0], 6);
+                     if (!empty($Name_filter))
+                     {
+                         $nmgp_save_name = str_replace('/', ' ', $Name_filter);
+                         $nmgp_save_name = str_replace('\\', ' ', $nmgp_save_name);
+                         $nmgp_save_name = str_replace('.', ' ', $nmgp_save_name);
+                         $this->NM_fil_ant[$Name_filter][0] = $NM_patch . "/" . $nmgp_save_name;
+                         $this->NM_fil_ant[$Name_filter][1] = "" . $this->Ini->Nm_lang['lang_srch_public'] . "";
+                         $Sc_v6 = true;
+                     }
+                 }
+                 if (!$Sc_v6)
+                 {
+                     $this->NM_fil_ant[$NM_arq][0] = $NM_patch . "/" . $NM_arq;
+                     $this->NM_fil_ant[$NM_arq][1] = "" . $this->Ini->Nm_lang['lang_srch_public'] . "";
+                 }
+             }
+           }
+       }
+       return $this->NM_fil_ant;
+   }
+   /**
+    * @access  public
+    * @param  string  $NM_operador  $this->Ini->Nm_lang['pesq_global_NM_operador']
+    * @param  array  $nmgp_tab_label  
+    */
+   function inicializa_vars()
+   {
+      global $NM_operador, $nmgp_tab_label;
+
+      $dir_raiz          = strrpos($_SERVER['PHP_SELF'],"/");  
+      $dir_raiz          = substr($_SERVER['PHP_SELF'], 0, $dir_raiz + 1);  
+      $this->nm_location = $this->Ini->sc_protocolo . $this->Ini->server . $dir_raiz;
+      $this->Campos_Mens_erro = ""; 
+      $this->nm_data = new nm_data("es");
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] = "";
+      if (!empty($nmgp_tab_label))
+      {
+         $nm_tab_campos = explode("?@?", $nmgp_tab_label);
+         $nmgp_tab_label = array();
+         foreach ($nm_tab_campos as $cada_campo)
+         {
+             $parte_campo = explode("?#?", $cada_campo);
+             $nmgp_tab_label[$parte_campo[0]] = $parte_campo[1];
+         }
+      }
+      if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_orig']))
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_orig'] = "";
+      }
+      $this->comando        = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_orig'];
+      $this->comando_sum    = "";
+      $this->comando_filtro = "";
+      $this->comando_ini    = "ini";
+      $this->comando_fim    = "";
+      $this->NM_operador    = (isset($NM_operador) && ("and" == strtolower($NM_operador) || "or" == strtolower($NM_operador))) ? $NM_operador : "and";
+   }
+
+   function salva_filtro($nmgp_save_origem)
+   {
+      global $NM_filters_save, $nmgp_save_name, $nmgp_save_option, $script_case_init;
+          $NM_filters_save = str_replace("__NM_PLUS__", "+", $NM_filters_save);
+          $NM_str_filter  = "SC_V8_" . $nmgp_save_name . "@NMF@";
+          $nmgp_save_name = str_replace('/', ' ', $nmgp_save_name);
+          $nmgp_save_name = str_replace('\\', ' ', $nmgp_save_name);
+          $nmgp_save_name = str_replace('.', ' ', $nmgp_save_name);
+          if (!NM_is_utf8($nmgp_save_name))
+          {
+              $nmgp_save_name = sc_convert_encoding($nmgp_save_name, "UTF-8", $_SESSION['scriptcase']['charset']);
+          }
+          $NM_str_filter  .= $NM_filters_save;
+          $NM_patch = $this->NM_path_filter;
+          if (!is_dir($NM_patch))
+          {
+              $NMdir = mkdir($NM_patch, 0755);
+          }
+          $NM_patch .= "gestion_erp/";
+          if (!is_dir($NM_patch))
+          {
+              $NMdir = mkdir($NM_patch, 0755);
+          }
+          $NM_patch .= "devs_en_tramite2/";
+          if (!is_dir($NM_patch))
+          {
+              $NMdir = mkdir($NM_patch, 0755);
+          }
+          $Parms_usr  = "";
+          $NM_filter = fopen ($NM_patch . $nmgp_save_name, 'w');
+          if (!NM_is_utf8($NM_str_filter))
+          {
+              $NM_str_filter = sc_convert_encoding($NM_str_filter, "UTF-8", $_SESSION['scriptcase']['charset']);
+          }
+          fwrite($NM_filter, $NM_str_filter);
+          fclose($NM_filter);
+   }
+   function recupera_filtro($NM_filters)
+   {
+      global $NM_operador, $script_case_init;
+      $NM_patch = $this->NM_path_filter . "/" . $NM_filters;
+      if (!is_file($NM_patch))
+      {
+          $NM_filters = sc_convert_encoding($NM_filters, "UTF-8", $_SESSION['scriptcase']['charset']);
+          $NM_patch = $this->NM_path_filter . "/" . $NM_filters;
+      }
+      $return_fields = array();
+      $tp_fields     = array();
+      $tb_fields_esp = array();
+      $old_bi_opcs   = array("TP","HJ","OT","U7","SP","US","MM","UM","AM","PS","SS","P3","PM","P7","CY","LY","YY","M6","M3","M18","M24");
+      $tp_fields['SC_fecha_cond'] = 'cond';
+      $tp_fields['SC_fecha_dia'] = 'text';
+      $tp_fields['SC_fecha_mes'] = 'text';
+      $tp_fields['SC_fecha_ano'] = 'text';
+      $tp_fields['SC_fecha_input_2_dia'] = 'text';
+      $tp_fields['SC_fecha_input_2_mes'] = 'text';
+      $tp_fields['SC_fecha_input_2_ano'] = 'text';
+      $tp_fields['SC_centro_costo_cond'] = 'cond';
+      $tp_fields['SC_centro_costo'] = 'select';
+      $tp_fields['SC_tipo_mov_cond'] = 'cond';
+      $tp_fields['SC_tipo_mov'] = 'text_aut';
+      $tp_fields['id_ac_tipo_mov'] = 'text_aut';
+      $tp_fields['SC_proveedor_cond'] = 'cond';
+      $tp_fields['SC_proveedor'] = 'text_aut';
+      $tp_fields['id_ac_proveedor'] = 'text_aut';
+      $tp_fields['SC_NM_operador'] = 'text';
+      if (is_file($NM_patch))
+      {
+          $SC_V8    = false;
+          $NMfilter = file($NM_patch);
+          $NMcmp_filter = explode("@NMF@", $NMfilter[0]);
+          if (substr($NMcmp_filter[0], 0, 5) == "SC_V8")
+          {
+              $SC_V8 = true;
+          }
+          if (substr($NMcmp_filter[0], 0, 5) == "SC_V6" || substr($NMcmp_filter[0], 0, 5) == "SC_V8")
+          {
+              unset($NMcmp_filter[0]);
+          }
+          foreach ($NMcmp_filter as $Cada_cmp)
+          {
+              $Cada_cmp = explode("#NMF#", $Cada_cmp);
+              if (isset($tb_fields_esp[$Cada_cmp[0]]))
+              {
+                  $Cada_cmp[0] = $tb_fields_esp[$Cada_cmp[0]];
+              }
+              if (!$SC_V8 && substr($Cada_cmp[0], 0, 11) != "div_ac_lab_" && substr($Cada_cmp[0], 0, 6) != "id_ac_")
+              {
+                  $Cada_cmp[0] = "SC_" . $Cada_cmp[0];
+              }
+              if (!isset($tp_fields[$Cada_cmp[0]]))
+              {
+                  continue;
+              }
+              $list   = array();
+              $list_a = array();
+              if (substr($Cada_cmp[1], 0, 10) == "_NM_array_")
+              {
+                  if (substr($Cada_cmp[1], 0, 17) == "_NM_array_#NMARR#")
+                  {
+                      $Sc_temp = explode("#NMARR#", substr($Cada_cmp[1], 17));
+                      foreach ($Sc_temp as $Cada_val)
+                      {
+                          $list[]   = $Cada_val;
+                          $tmp_pos  = strpos($Cada_val, "##@@");
+                          $val_a    = ($tmp_pos !== false) ?  substr($Cada_val, $tmp_pos + 4) : $Cada_val;
+                          $list_a[] = array('opt' => $Cada_val, 'value' => $val_a);
+                      }
+                  }
+              }
+              else
+              {
+                  $list[0] = $Cada_cmp[1];
+              }
+              if ($tp_fields[$Cada_cmp[0]] == 'dselect')
+              {
+                  $return_fields['set_dselect'][] = array('field' => $Cada_cmp[0], 'value' => $list_a);
+              }
+              elseif ($tp_fields[$Cada_cmp[0]] == 'fil_order')
+              {
+                  $return_fields['set_fil_order'][] = array('field' => $Cada_cmp[0], 'value' => $list);
+              }
+              elseif ($tp_fields[$Cada_cmp[0]] == 'selmult')
+              {
+                  if (count($list) == 1 && $list[0] == "")
+                  {
+                      continue;
+                  }
+                  $return_fields['set_selmult'][] = array('field' => $Cada_cmp[0], 'value' => $list);
+              }
+              elseif ($tp_fields[$Cada_cmp[0]] == 'checkbox')
+              {
+                  $return_fields['set_checkbox'][] = array('field' => $Cada_cmp[0], 'value' => $list);
+              }
+              else
+              {
+                  if (!isset($list[0]))
+                  {
+                      $list[0] = "";
+                  }
+                  if ($tp_fields[$Cada_cmp[0]] == 'html')
+                  {
+                      $return_fields['set_html'][] = array('field' => $Cada_cmp[0], 'value' => $list[0]);
+                  }
+                  elseif ($tp_fields[$Cada_cmp[0]] == 'radio')
+                  {
+                      $return_fields['set_radio'][] = array('field' => $Cada_cmp[0], 'value' => $list[0]);
+                  }
+                  elseif ($tp_fields[$Cada_cmp[0]] == 'cond' && in_array($list[0], $old_bi_opcs))
+                  {
+                      $Cada_cmp[1] = "bi_" . $list[0];
+                      $return_fields['set_val'][] = array('field' => $Cada_cmp[0], 'value' => $Cada_cmp[1]);
+                  }
+                  else
+                  {
+                      $return_fields['set_val'][] = array('field' => $Cada_cmp[0], 'value' => $list[0]);
+                  }
+              }
+          }
+          $this->NM_curr_fil = $NM_filters;
+      }
+      return $return_fields;
+   }
+   function apaga_filtro()
+   {
+      global $NM_filters_del;
+      if (isset($NM_filters_del) && !empty($NM_filters_del))
+      { 
+          $NM_patch = $this->NM_path_filter . "/" . $NM_filters_del;
+          if (!is_file($NM_patch))
+          {
+              $NM_filters_del = sc_convert_encoding($NM_filters_del, "UTF-8", $_SESSION['scriptcase']['charset']);
+              $NM_patch = $this->NM_path_filter . "/" . $NM_filters_del;
+          }
+          if (is_file($NM_patch))
+          {
+              @unlink($NM_patch);
+          }
+          if ($NM_filters_del == $this->NM_curr_fil)
+          {
+              $this->NM_curr_fil = "";
+          }
+      }
+   }
+   /**
+    * @access  public
+    */
+   function trata_campos()
+   {
+      global $fecha_cond, $fecha, $fecha_dia, $fecha_mes, $fecha_ano, $fecha_input_2_dia, $fecha_input_2_mes, $fecha_input_2_ano,
+             $centro_costo_cond, $centro_costo,
+             $tipo_mov_cond, $tipo_mov, $tipo_mov_autocomp,
+             $proveedor_cond, $proveedor, $proveedor_autocomp, $nmgp_tab_label;
+
+      $C_formatado = true;
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_gp_limpa.php", "F", "nm_limpa_valor") ; 
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_conv_dados.php", "F", "nm_conv_limpa_dado") ; 
+      $this->Ini->sc_Include($this->Ini->path_lib_php . "/nm_edit.php", "F", "nmgp_Form_Num_Val") ; 
+      if (!empty($tipo_mov_autocomp) && empty($tipo_mov))
+      {
+          $tipo_mov = $tipo_mov_autocomp;
+      }
+      if (!empty($proveedor_autocomp) && empty($proveedor))
+      {
+          $proveedor = $proveedor_autocomp;
+      }
+      $fecha_cond_salva = $fecha_cond; 
+      if (!isset($fecha_input_2_dia) || $fecha_input_2_dia == "")
+      {
+          $fecha_input_2_dia = $fecha_dia;
+      }
+      if (!isset($fecha_input_2_mes) || $fecha_input_2_mes == "")
+      {
+          $fecha_input_2_mes = $fecha_mes;
+      }
+      if (!isset($fecha_input_2_ano) || $fecha_input_2_ano == "")
+      {
+          $fecha_input_2_ano = $fecha_ano;
+      }
+      $centro_costo_cond_salva = $centro_costo_cond; 
+      if (!isset($centro_costo_input_2) || $centro_costo_input_2 == "")
+      {
+          $centro_costo_input_2 = $centro_costo;
+      }
+      $tipo_mov_cond_salva = $tipo_mov_cond; 
+      if (!isset($tipo_mov_input_2) || $tipo_mov_input_2 == "")
+      {
+          $tipo_mov_input_2 = $tipo_mov;
+      }
+      $proveedor_cond_salva = $proveedor_cond; 
+      if (!isset($proveedor_input_2) || $proveedor_input_2 == "")
+      {
+          $proveedor_input_2 = $proveedor;
+      }
+      $tmp_pos = strpos($centro_costo, "##@@");
+      if ($tmp_pos === false) {
+          $L_lookup = $centro_costo;
+      }
+      else {
+          $L_lookup = substr($centro_costo, 0, $tmp_pos);
+      }
+      if ($this->NM_ajax_opcao != "ajax_grid_search_change_fil" && !empty($L_lookup) && !in_array($L_lookup, $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['psq_check_ret']['centro_costo'])) {
+          if (!empty($this->Campos_Mens_erro)) {$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "Sede : " . $this->Ini->Nm_lang['lang_errm_ajax_data'];
+      }
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']  = array(); 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_dia'] = $fecha_dia; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_mes'] = $fecha_mes; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_ano'] = $fecha_ano; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_input_2_dia'] = $fecha_input_2_dia; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_input_2_mes'] = $fecha_input_2_mes; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_input_2_ano'] = $fecha_input_2_ano; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_cond'] = $fecha_cond_salva; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['dyn_search']  = array(); 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['centro_costo'] = $centro_costo; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['centro_costo_cond'] = $centro_costo_cond_salva; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['dyn_search']  = array(); 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['tipo_mov'] = $tipo_mov; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['tipo_mov_cond'] = $tipo_mov_cond_salva; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['dyn_search']  = array(); 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['proveedor'] = $proveedor; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['proveedor_cond'] = $proveedor_cond_salva; 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['dyn_search']  = array(); 
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['NM_operador'] = $this->NM_operador; 
+      if ($this->NM_ajax_flag && $this->NM_ajax_opcao == "ajax_grid_search")
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca'] = $Temp_Busca;
+      }
+      if ($tipo_mov_cond != "in" && $tipo_mov_cond != "bw" && !empty($tipo_mov) && !is_numeric($tipo_mov))
+      {
+          if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= $this->Ini->Nm_lang['lang_errm_ajax_data'] . " : Tipo Mov";
+      }
+      if ($tipo_mov_cond == "bw" && ((!empty($tipo_mov) && !is_numeric($tipo_mov)) || (!empty($tipo_mov_input_2) && !is_numeric($tipo_mov_input_2)) ))
+      {
+          if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= $this->Ini->Nm_lang['lang_errm_ajax_data'] . " : Tipo Mov";
+      }
+      if ($proveedor_cond != "in" && $proveedor_cond != "bw" && !empty($proveedor) && !is_numeric($proveedor))
+      {
+          if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= $this->Ini->Nm_lang['lang_errm_ajax_data'] . " : Proveedor";
+      }
+      if ($proveedor_cond == "bw" && ((!empty($proveedor) && !is_numeric($proveedor)) || (!empty($proveedor_input_2) && !is_numeric($proveedor_input_2)) ))
+      {
+          if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= $this->Ini->Nm_lang['lang_errm_ajax_data'] . " : Proveedor";
+      }
+      if (!empty($this->Campos_Mens_erro)) 
+      {
+          return;
+      }
+      $Conteudo = $centro_costo;
+      if (strpos($Conteudo, "##@@") !== false)
+      {
+          $Conteudo = substr($Conteudo, strpos($Conteudo, "##@@") + 4);
+      }
+      $this->cmp_formatado['centro_costo'] = $Conteudo;
+      $tipo_mov_look = substr($this->Db->qstr($tipo_mov), 1, -1); 
+      $nmgp_def_dados = array(); 
+   if (is_numeric($tipo_mov))
+   { 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where id_mov = $tipo_mov_look order by nombre"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where id_mov = $tipo_mov_look order by nombre"; 
+      }
+      else
+      {
+          $nm_comando = "select id_mov, nombre from movimientos_inventario where id_mov = $tipo_mov_look order by nombre"; 
+      }
+      foreach ($this->Ini->nm_col_dinamica as $nm_cada_col => $nm_nova_col)
+      {
+          $nm_comando = str_replace($nm_cada_col, $nm_nova_col, $nm_comando); 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_comando; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      if ($rs = $this->Db->Execute($nm_comando)) 
+      { 
+         while (!$rs->EOF) 
+         { 
+            $cmp1 = NM_charset_to_utf8(trim($rs->fields[0]));
+            $cmp2 = NM_charset_to_utf8(trim($rs->fields[1]));
+            $nmgp_def_dados[] = array($cmp1 => $cmp2); 
+            $rs->MoveNext() ; 
+         } 
+         $rs->Close() ; 
+      } 
+      else  
+      {  
+         $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+         exit; 
+      } 
+   } 
+
+      if (!empty($nmgp_def_dados) && isset($cmp2) && !empty($cmp2))
+      {
+          if ($_SESSION['scriptcase']['charset'] != "UTF-8")
+          {
+             $cmp2 = NM_conv_charset($cmp2, $_SESSION['scriptcase']['charset'], "UTF-8");
+          }
+          $this->cmp_formatado['tipo_mov'] = $cmp2;
+      }
+      elseif (!empty($nmgp_def_dados) && isset($cmp1) && !empty($cmp1))
+      {
+          if ($_SESSION['scriptcase']['charset'] != "UTF-8")
+          {
+             $cmp1 = NM_conv_charset($cmp1, $_SESSION['scriptcase']['charset'], "UTF-8");
+          }
+          $this->cmp_formatado['tipo_mov'] = $cmp1;
+      }
+      else
+      {
+          $this->cmp_formatado['tipo_mov'] = $tipo_mov;
+      }
+      $proveedor_look = substr($this->Db->qstr($proveedor), 1, -1); 
+      $nmgp_def_dados = array(); 
+   if (is_numeric($proveedor))
+   { 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_postgres))
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where idproveedores = $proveedor_look order by razon_social"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where idproveedores = $proveedor_look order by razon_social"; 
+      }
+      else
+      {
+          $nm_comando = "select idproveedores, razon_social from proveedores where idproveedores = $proveedor_look order by razon_social"; 
+      }
+      foreach ($this->Ini->nm_col_dinamica as $nm_cada_col => $nm_nova_col)
+      {
+          $nm_comando = str_replace($nm_cada_col, $nm_nova_col, $nm_comando); 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_comando; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      if ($rs = $this->Db->Execute($nm_comando)) 
+      { 
+         while (!$rs->EOF) 
+         { 
+            $cmp1 = NM_charset_to_utf8(trim($rs->fields[0]));
+            $cmp2 = NM_charset_to_utf8(trim($rs->fields[1]));
+            $nmgp_def_dados[] = array($cmp1 => $cmp2); 
+            $rs->MoveNext() ; 
+         } 
+         $rs->Close() ; 
+      } 
+      else  
+      {  
+         $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg()); 
+         exit; 
+      } 
+   } 
+
+      if (!empty($nmgp_def_dados) && isset($cmp2) && !empty($cmp2))
+      {
+          if ($_SESSION['scriptcase']['charset'] != "UTF-8")
+          {
+             $cmp2 = NM_conv_charset($cmp2, $_SESSION['scriptcase']['charset'], "UTF-8");
+          }
+          $this->cmp_formatado['proveedor'] = $cmp2;
+      }
+      elseif (!empty($nmgp_def_dados) && isset($cmp1) && !empty($cmp1))
+      {
+          if ($_SESSION['scriptcase']['charset'] != "UTF-8")
+          {
+             $cmp1 = NM_conv_charset($cmp1, $_SESSION['scriptcase']['charset'], "UTF-8");
+          }
+          $this->cmp_formatado['proveedor'] = $cmp1;
+      }
+      else
+      {
+          $this->cmp_formatado['proveedor'] = $proveedor;
+      }
+
+      //----- $fecha
+      $this->Date_part = false;
+      if ($fecha_cond != "bi_TP")
+      {
+          $fecha_cond = strtoupper($fecha_cond);
+          $Dtxt = "";
+          $val  = array();
+          $Dtxt .= $fecha_ano;
+          $Dtxt .= $fecha_mes;
+          $Dtxt .= $fecha_dia;
+          $val[0]['ano'] = $fecha_ano;
+          $val[0]['mes'] = $fecha_mes;
+          $val[0]['dia'] = $fecha_dia;
+          if ($fecha_cond == "BW")
+          {
+              $val[1]['ano'] = $fecha_input_2_ano;
+              $val[1]['mes'] = $fecha_input_2_mes;
+              $val[1]['dia'] = $fecha_input_2_dia;
+          }
+          $this->Operador_date_part = "";
+          $this->Lang_date_part     = "";
+          $this->nm_prep_date($val, "DT", "DATETIME", $fecha_cond, "", "data");
+          $fecha = $val[0];
+          $this->cmp_formatado['fecha'] = $val[0];
+          $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha'] = $val[0];
+          $this->nm_data->SetaData($this->cmp_formatado['fecha'], "YYYY-MM-DD HH:II:SS");
+          $this->cmp_formatado['fecha'] = $this->nm_data->FormataSaida($this->nm_data->FormatRegion("DH", "dmY"));
+          if ($fecha_cond == "BW")
+          {
+              $fecha_input_2     = $val[1];
+              $this->cmp_formatado['fecha_input_2'] = $val[1];
+              $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']['fecha_input_2'] = $val[1];
+              $this->nm_data->SetaData($this->cmp_formatado['fecha_input_2'], "YYYY-MM-DD HH:II:SS");
+              $this->cmp_formatado['fecha_input_2'] = $this->nm_data->FormataSaida($this->nm_data->FormatRegion("DH", "dmY"));
+          }
+          if (!empty($Dtxt) || $fecha_cond == "NU" || $fecha_cond == "NN"|| $fecha_cond == "EP"|| $fecha_cond == "NE")
+          {
+              $this->monta_condicao("fecha", $fecha_cond, $fecha, $fecha_input_2, 'fecha', 'DATETIME');
+          }
+      }
+
+      //----- $centro_costo
+      $this->Date_part = false;
+      if (isset($centro_costo))
+      {
+         $this->monta_condicao("centro_costo", $centro_costo_cond, $centro_costo, "", "centro_costo");
+      }
+
+      //----- $tipo_mov
+      $this->Date_part = false;
+      if (isset($tipo_mov) || $tipo_mov_cond == "nu" || $tipo_mov_cond == "nn" || $tipo_mov_cond == "ep" || $tipo_mov_cond == "ne")
+      {
+         $this->monta_condicao("tipo_mov", $tipo_mov_cond, $tipo_mov, "", "tipo_mov");
+      }
+
+      //----- $proveedor
+      $this->Date_part = false;
+      if (isset($proveedor) || $proveedor_cond == "nu" || $proveedor_cond == "nn" || $proveedor_cond == "ep" || $proveedor_cond == "ne")
+      {
+         $this->monta_condicao("proveedor", $proveedor_cond, $proveedor, "", "proveedor");
+      }
+   }
+
+   /**
+    * @access  public
+    */
+   function finaliza_resultado()
+   {
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_pesq_fast'] = "";
+      if ("" == $this->comando_filtro)
+      {
+          $this->comando = $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_orig'];
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca']) && $_SESSION['scriptcase']['charset'] != "UTF-8")
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca'] = NM_conv_charset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['campos_busca'], "UTF-8", $_SESSION['scriptcase']['charset']);
+      }
+
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_pesq_lookup']  = $this->comando_sum . $this->comando_fim;
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_pesq']         = $this->comando . $this->comando_fim;
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['opcao']              = "pesq";
+      if ("" == $this->comando_filtro)
+      {
+         $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_pesq_filtro'] = "";
+      }
+      else
+      {
+         $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_pesq_filtro'] = " (" . $this->comando_filtro . ")";
+      }
+      if ($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_pesq'] != $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_pesq_ant'])
+      {
+         $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['cond_pesq'] .= $this->NM_operador;
+         $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['contr_array_resumo'] = "NAO";
+         $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['contr_total_geral']  = "NAO";
+         unset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['tot_geral']);
+      }
+      $_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['where_pesq_ant'] = $this->comando . $this->comando_fim;
+      unset($_SESSION['sc_session'][$this->Ini->sc_page]['devs_en_tramite2']['fast_search']);
+
+      $this->retorna_pesq();
+   }
+   function jqueryCalendarDtFormat($sFormat, $sSep)
+   {
+       $sFormat = chunk_split(str_replace('yyyy', 'yy', $sFormat), 2, $sSep);
+
+       if ($sSep == substr($sFormat, -1))
+       {
+           $sFormat = substr($sFormat, 0, -1);
+       }
+
+       return $sFormat;
+   } // jqueryCalendarDtFormat
+
+   function jqueryCalendarWeekInit($sDay)
+   {
+       switch ($sDay) {
+           case 'MO': return 1; break;
+           case 'TU': return 2; break;
+           case 'WE': return 3; break;
+           case 'TH': return 4; break;
+           case 'FR': return 5; break;
+           case 'SA': return 6; break;
+           default  : return 7; break;
+       }
+   } // jqueryCalendarWeekInit
+
+   
+   function css_obj_select_ajax($Obj)
+   {
+      switch ($Obj)
+      {
+         case "centro_costo" : return ('class="scFilterObjectEven"'); break;
+         default       : return ("");
+      }
+   }
+   function nm_gera_mask(&$nm_campo, $nm_mask)
+   { 
+      $trab_campo = $nm_campo;
+      $trab_mask  = $nm_mask;
+      $tam_campo  = strlen($nm_campo);
+      $trab_saida = "";
+      $mask_num = false;
+      for ($x=0; $x < strlen($trab_mask); $x++)
+      {
+          if (substr($trab_mask, $x, 1) == "#")
+          {
+              $mask_num = true;
+              break;
+          }
+      }
+      if ($mask_num )
+      {
+          $ver_duas = explode(";", $trab_mask);
+          if (isset($ver_duas[1]) && !empty($ver_duas[1]))
+          {
+              $cont1 = count(explode("#", $ver_duas[0])) - 1;
+              $cont2 = count(explode("#", $ver_duas[1])) - 1;
+              if ($cont2 >= $tam_campo)
+              {
+                  $trab_mask = $ver_duas[1];
+              }
+              else
+              {
+                  $trab_mask = $ver_duas[0];
+              }
+          }
+          $tam_mask = strlen($trab_mask);
+          $xdados = 0;
+          for ($x=0; $x < $tam_mask; $x++)
+          {
+              if (substr($trab_mask, $x, 1) == "#" && $xdados < $tam_campo)
+              {
+                  $trab_saida .= substr($trab_campo, $xdados, 1);
+                  $xdados++;
+              }
+              elseif ($xdados < $tam_campo)
+              {
+                  $trab_saida .= substr($trab_mask, $x, 1);
+              }
+          }
+          if ($xdados < $tam_campo)
+          {
+              $trab_saida .= substr($trab_campo, $xdados);
+          }
+          $nm_campo = $trab_saida;
+          return;
+      }
+      for ($ix = strlen($trab_mask); $ix > 0; $ix--)
+      {
+           $char_mask = substr($trab_mask, $ix - 1, 1);
+           if ($char_mask != "x" && $char_mask != "z")
+           {
+               $trab_saida = $char_mask . $trab_saida;
+           }
+           else
+           {
+               if ($tam_campo != 0)
+               {
+                   $trab_saida = substr($trab_campo, $tam_campo - 1, 1) . $trab_saida;
+                   $tam_campo--;
+               }
+               else
+               {
+                   $trab_saida = "0" . $trab_saida;
+               }
+           }
+      }
+      if ($tam_campo != 0)
+      {
+          $trab_saida = substr($trab_campo, 0, $tam_campo) . $trab_saida;
+          $trab_mask  = str_repeat("z", $tam_campo) . $trab_mask;
+      }
+   
+      $iz = 0; 
+      for ($ix = 0; $ix < strlen($trab_mask); $ix++)
+      {
+           $char_mask = substr($trab_mask, $ix, 1);
+           if ($char_mask != "x" && $char_mask != "z")
+           {
+               if ($char_mask == "." || $char_mask == ",")
+               {
+                   $trab_saida = substr($trab_saida, 0, $iz) . substr($trab_saida, $iz + 1);
+               }
+               else
+               {
+                   $iz++;
+               }
+           }
+           elseif ($char_mask == "x" || substr($trab_saida, $iz, 1) != "0")
+           {
+               $ix = strlen($trab_mask) + 1;
+           }
+           else
+           {
+               $trab_saida = substr($trab_saida, 0, $iz) . substr($trab_saida, $iz + 1);
+           }
+      }
+      $nm_campo = $trab_saida;
+   } 
+   function nm_conv_data_db($dt_in, $form_in, $form_out)
+   {
+       $dt_out = $dt_in;
+       if (strtoupper($form_in) == "DB_FORMAT")
+       {
+           if ($dt_out == "null" || $dt_out == "")
+           {
+               $dt_out = "";
+               return $dt_out;
+           }
+           $form_in = "AAAA-MM-DD";
+       }
+       if (strtoupper($form_out) == "DB_FORMAT")
+       {
+           if (empty($dt_out))
+           {
+               $dt_out = "null";
+               return $dt_out;
+           }
+           $form_out = "AAAA-MM-DD";
+       }
+       nm_conv_form_data($dt_out, $form_in, $form_out);
+       return $dt_out;
+   }
+function retefuente_asientos_compra($tipo_ret, $observ_rete, $sede_rete, $prov_rete, $id_mov_rete, $fuente_ret, $movimiento_ret, 										$tipo_asi, $subrete, $fecrete,$indiceret){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+
+	 
+      $nm_select = "select grupo_art from _tmp_detalle_orden_compra where idcausacion=$indiceret group by grupo_art"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_grup = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_grup[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_grup = false;
+          $ds_grup_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty ($ds_grup )){
+		$contar=count($ds_grup );
+		for($g=0;$g<$contar;$g++)
+		{
+			$grup_cau=$ds_grup[$g][0];
+			 
+      $nm_select = "select (select porcentaje from tipo_retenciones where id=retegrupo),(select base from 
+		tipo_retenciones where id=retegrupo),retefuente_compras,retegrupo from grupo  where idgrupo=$grup_cau"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_cuentas = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_cuentas[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_cuentas = false;
+          $ds_cuentas_erro = $this->Db->ErrorMsg();
+      } 
+;
+			if(!empty ($ds_grup ))
+			{
+				$ret=$ds_cuentas[0][0]/100;
+				$baseret=$ds_cuentas[0][1];
+
+				 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra 
+										where idcausacion=$indiceret and grupo_art=$grup_cau"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsrete = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsrete[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsrete = false;
+          $dsrete_erro = $this->Db->ErrorMsg();
+      } 
+;
+				$base_gru=$dsrete[0][0];
+
+
+
+				if($base_gru >= $baseret )
+				{
+					$total_rete=round($base_gru*$ret);
+					$cta_ret=$this->traer_cuenta_puc($ds_cuentas[0][2]);
+					$observ_final=$observ_rete.' '."Retefuente del ".$ds_cuentas[0][0].'%';
+					$result_natu=$this->debito_credito($tipo_ret,$total_rete);
+					if(($result_natu[0]<>0) or ($result_natu[1]<>0))				
+					$this->insertar_asiento_contable($fecrete,$cta_ret,$observ_final,$result_natu[0],$result_natu[1],
+												  $sede_rete,$prov_rete,$id_mov_rete,$fuente_ret,$movimiento_ret,1,$subrete,$tipo_asi
+												  ,$indiceret,NULL,$ds_cuentas[0][3],NULL,NULL,NULL,NULL,$base_gru);
+
+				}
+
+			}
+		}
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function servicio_compra ($grupoart, $tipo_serv, $observ_ser, $sede_ser, $prov_ser, $movimiento_ser, $id_mov_ser, $fuente_ser, 									$variable_ser, $por_ser, $iva_ser, $tipo_asi_serv, $subc, $fecs,$indice_serv,$comprasiva){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	 
+      $nm_select = "select articulo,total from _tmp_detalle_orden_compra where grupo_art=$grupoart and idcausacion=$indice_serv 		group by articulo"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_art = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_art[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_art = false;
+          $ds_art_erro = $this->Db->ErrorMsg();
+      } 
+;
+	$contar_art=count($ds_art );
+
+	if(!empty($ds_art )){
+		for($v=0;$v<$contar_art;$v++){
+			$art_id=$ds_art[$v][0];
+			$tot_serv=$ds_art[$v][1];
+
+			 
+      $nm_select = "select cuenta_contable from detalle_servicos_tmovimiento where id_master =(select id 
+			from relacion_tcuenta_tmovimiento where tipo_cuenta=(select cuenta from _tmp_orden_compra where id=$indice_serv) 
+			and movimiento=1)  and servicio_art=$art_id and (cuenta_contable <> 0 or cuenta_nif_deb <>0 or cuenta_nif_cre <>0 
+			or cuenta_trib_deb <>0 or cuenta_trib_cre <>0 ) order by servicio_art ASC"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_serv = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_serv[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_serv = false;
+          $ds_serv_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+			$serv_cuenta=$ds_serv[0][0];
+
+
+			if($variable_ser==6 and $por_ser > 0)
+			{
+
+				if($iva_ser==2){
+
+					 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra where 											idcausacion=$indice_serv and iva>0 and articulo=$art_id "; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsconiva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsconiva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsconiva = false;
+          $dsconiva_erro = $this->Db->ErrorMsg();
+      } 
+;
+					$valor_iva=round($dsconiva[0][0]);
+				}
+				else{
+
+					 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra 													where idcausacion=$indice_serv and articulo=$art_id"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsconiva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsconiva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsconiva = false;
+          $dsconiva_erro = $this->Db->ErrorMsg();
+      } 
+;
+					$valor_iva=round($dsconiva[0][0]);
+				}
+
+
+			}
+
+			if($variable_ser==25 and $por_ser == 0)
+			{
+
+				if($iva_ser==2){
+					 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra where 										idcausacion=$indice_serv and iva=0 and articulo=$art_id"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dssiniva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dssiniva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dssiniva = false;
+          $dssiniva_erro = $this->Db->ErrorMsg();
+      } 
+;
+					$valor_iva=round($dssiniva[0][0]);
+				}else{
+					 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra where 										idcausacion=$indice_serv and articulo=$art_id"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dssiniva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dssiniva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dssiniva = false;
+          $dssiniva_erro = $this->Db->ErrorMsg();
+      } 
+;
+					$valor_iva=round($dssiniva[0][0]);
+
+				}
+			}
+
+
+			if($por_ser > 0){
+				$valor_base=0;
+			}
+			else{
+				$valor_base=$valor_iva;
+			}				
+
+			if($serv_cuenta > 0){
+
+				$cta_con=$this->traer_cuenta_puc($serv_cuenta);
+				$result_natu=$this->debito_credito($tipo_serv,$valor_iva);
+				if(($result_natu[0]<>0) or ($result_natu[1]<>0))				
+				$this->insertar_asiento_contable($fecs,$cta_con,$observ_ser,$result_natu[0],$result_natu[1],
+											  $sede_ser,$prov_ser,$id_mov_ser,$fuente_ser,$movimiento_ser,1,$subc,$tipo_asi_serv,$indice_serv,
+											  $comprasiva,NULL,NULL,NULL,NULL,NULL,$valor_base);
+
+			}
+
+
+		}
+
+
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function cta_grupocon_iva_compra($tipo_con, $observ_con, $sede_con, $prov_con, $id_mov_con, $fuente_con, $movimiento_con, 											$cta_dafault, $variable_case, $tipo_asi, $subc , $fecha_grupo, $indice){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	 
+      $nm_select = "SELECT exento_iva FROM proveedores where idproveedores=(select proveedorid from _tmp_orden_compra 
+	where id=$indice)"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsiva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsiva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsiva = false;
+          $dsiva_erro = $this->Db->ErrorMsg();
+      } 
+;
+	$resuliva=$dsiva[0][0]; 
+
+	 
+      $nm_select = "select d.grupo_art from _tmp_detalle_orden_compra as d where d.idcausacion=$indice group by d.grupo_art"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_grup = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_grup[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_grup = false;
+          $ds_grup_erro = $this->Db->ErrorMsg();
+      } 
+;
+	$contar=count($ds_grup );
+
+
+	for($g=0;$g<$contar;$g++)
+	{
+
+		$basegra=0;
+		$por_base=0;
+		$tipo_grupo=0;
+		$valor_iva=0;
+		$grup=$ds_grup[$g][0];
+
+		 
+      $nm_select = "select base_grav_sinflecomp,(select porcentaje from tabla_iva 
+			where id=iva_compra),grupo_tipo,iva_compra from grupo where idgrupo=$grup"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_cuentas = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_cuentas[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_cuentas = false;
+          $ds_cuentas_erro = $this->Db->ErrorMsg();
+      } 
+;
+		$basegra=$ds_cuentas[0][0];
+		$por_base=$ds_cuentas[0][1];
+		$tipo_grupo=$ds_cuentas[0][2];
+		$ivacompras=$ds_cuentas[0][3];
+
+
+
+
+
+		if($variable_case==6 and $por_base > 0)
+		{
+
+			if($resuliva==2){
+
+				 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra where 											idcausacion=$indice and iva>0 and grupo_art=$grup"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsconiva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsconiva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsconiva = false;
+          $dsconiva_erro = $this->Db->ErrorMsg();
+      } 
+;
+				$valor_iva=round($dsconiva[0][0]);
+			}
+			else{
+
+				 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra 													where idcausacion=$indice and grupo_art=$grup"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsconiva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsconiva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsconiva = false;
+          $dsconiva_erro = $this->Db->ErrorMsg();
+      } 
+;
+				$valor_iva=round($dsconiva[0][0]);
+			}
+
+
+		}
+
+		if($variable_case==25 and $por_base == 0)
+		{
+
+			if($resuliva==2){
+				 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra where 										idcausacion=$indice and iva=0 and grupo_art=$grup"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dssiniva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dssiniva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dssiniva = false;
+          $dssiniva_erro = $this->Db->ErrorMsg();
+      } 
+;
+				$valor_iva=round($dssiniva[0][0]);
+			}else{
+				 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra where 										idcausacion=$indice and grupo_art=$grup"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dssiniva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dssiniva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dssiniva = false;
+          $dssiniva_erro = $this->Db->ErrorMsg();
+      } 
+;
+				$valor_iva=round($dssiniva[0][0]);
+
+			}
+		}
+
+		if($por_base > 0){
+			$valor_base=0;
+		}
+		else{
+			$valor_base=$valor_iva;
+		}
+
+		if($basegra > 0)
+		{
+
+
+			$cta_con=$this->traer_cuenta_puc($basegra);
+			$result_natu=$this->debito_credito($tipo_con,$valor_iva);
+			if(($result_natu[0]<>0) or ($result_natu[1]<>0))				
+			$this->insertar_asiento_contable($fecha_grupo,$cta_con,$observ_con,$result_natu[0],$result_natu[1],
+										  $sede_con,$prov_con,$id_mov_con,$fuente_con,$movimiento_con,1,$subc,$tipo_asi,$indice,
+										  $ivacompras,NULL,NULL,NULL,NULL,NULL,$valor_base);
+
+		}
+		else
+		{
+
+			if($tipo_grupo==3)
+			{
+			$this->servicio_compra($grup,$tipo_con,$observ_con,$sede_con,$prov_con,$movimiento_con,
+								$id_mov_con,$fuente_con,$variable_case,$por_base,$resuliva,$tipo_asi,$subc,
+								$fecha_grupo,$indice,$ivacompras);
+
+			}
+			else
+			{
+				$cta_con=$this->traer_cuenta_puc($cta_dafault);
+				$result_natu=$this->debito_credito($tipo_con,$valor_iva);
+				if(($result_natu[0]<>0) or ($result_natu[1]<>0))				
+				$this->insertar_asiento_contable($fecha_grupo,$cta_con,$observ_con,$result_natu[0],$result_natu[1],
+											  $sede_con,$prov_con,$id_mov_con,$fuente_con,$movimiento_con,1,$subc,$tipo_asi,$indice,
+											  $ivacompras,NULL,NULL,NULL,NULL,NULL,$valor_base);
+			}
+		}
+
+	}
+
+	$variable_case=0;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function asientos_iva_compra($tipo_ivag, $observ_ivag, $sede_ivag, $prov_ivag, $id_mov_ivag, $fuente_ivag, $movimiento_ivag, 									  $cta_dafault, $tipo_asi, $sub_ivag, $fec_ivag,$indicec){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	 
+      $nm_select = "select grupo_art from _tmp_detalle_orden_compra where idcausacion=$indicec group by grupo_art"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_grup = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_grup[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_grup = false;
+          $ds_grup_erro = $this->Db->ErrorMsg();
+      } 
+;
+	$contar=count($ds_grup );
+
+
+	for($g=0;$g<$contar;$g++)
+	{
+		$grup=$ds_grup[$g][0];
+		 
+      $nm_select = "select aux_iva_compras,(select porcentaje from tabla_iva where id=iva_grupo),iva_compra  
+			from grupo where idgrupo=$grup"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_cuentas = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_cuentas[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_cuentas = false;
+          $ds_cuentas_erro = $this->Db->ErrorMsg();
+      } 
+;
+		$iva_comp=$ds_cuentas[0][0];
+
+
+		 
+      $nm_select = "select  ROUND(COALESCE(SUM(iva),0)),COALESCE(SUM((recibida*valor)-dscto),0) 
+			from _tmp_detalle_orden_compra 	where idcausacion=$indicec and  grupo_art=$grup"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_ivagru = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_ivagru[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_ivagru = false;
+          $ds_ivagru_erro = $this->Db->ErrorMsg();
+      } 
+;
+		$tot_iva=$ds_ivagru[0][0];
+		$base_iva=$ds_ivagru[0][1];
+
+
+
+
+		if($iva_comp > 0)
+		{
+
+
+			$cta_ivag=$this->traer_cuenta_puc($iva_comp);
+			$observ_finalivag=$observ_ivag.' '."IVA del ".$ds_cuentas[0][1].'%';
+			$result_natu=$this->debito_credito($tipo_ivag,$tot_iva);
+			if(($result_natu[0]<>0) or ($result_natu[1]<>0))				
+			$this->insertar_asiento_contable($fec_ivag,$cta_ivag,$observ_finalivag,$result_natu[0],$result_natu[1],
+										  $sede_ivag,$prov_ivag,$id_mov_ivag,$fuente_ivag,$movimiento_ivag,1,$sub_ivag,$tipo_asi,$indicec,
+										  $ds_cuentas[0][2],NULL,NULL,NULL,NULL,NULL,$base_iva);
+
+
+
+		}
+		else
+		{
+
+
+			$result_natu=$this->debito_credito($tipo_ivag,$tot_iva);
+			if(($result_natu[0]<>0) or ($result_natu[1]<>0))				
+			$this->insertar_asiento_contable($fec_ivag,$cta_dafault,$observ_ivag,$result_natu[0],$result_natu[1],
+										  $sede_ivag,$prov_ivag,$id_mov_ivag,$fuente_ivag,$movimiento_ivag,1,$sub_ivag,$tipo_asi,$indicec,
+										  $ds_cuentas[0][2],NULL,NULL,NULL,NULL,NULL,$base_iva);
+
+		}
+
+
+
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function calculo_iva_fletesegacrr($iva_campo,$campo_ent){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+
+	$arreglo_iva=$this->buscar_tabla_iva($iva_campo);
+	$porc_ivacampo=$arreglo_iva[0];
+	$result_impuesto= round(($campo_ent*$porc_ivacampo)/100);
+
+
+	return $result_impuesto;
+
+
+
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function calculo_rete_fletes($rete_campo,$campo_ent){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	$result_retencion=0;
+
+	$arreglo_ret=$this->buscar_tabla_retenciones($rete_campo);
+	$porc_retecampo=$arreglo_ret[0];
+	$base_campo=$arreglo_ret[2];
+
+	if($base_campo > 0){
+		if($campo_ent >= $base_campo)
+			$result_retencion= round(($campo_ent*$porc_retecampo)/100);
+	}
+
+	return $result_retencion;
+
+
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function buscar_tabla_retenciones($id_conceptorete){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	 
+      $nm_select = "select porcentaje,cta_contable,base from tipo_retenciones where id=$id_conceptorete"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_retetabla = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[2] = str_replace(',', '.', $rx->fields[2]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 $rx->fields[2] = (strpos(strtolower($rx->fields[2]), "e")) ? (float)$rx->fields[2] : $rx->fields[2];
+                 $rx->fields[2] = (string)$rx->fields[2];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_retetabla[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_retetabla = false;
+          $ds_retetabla_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	$porcentaje_rete=$ds_retetabla[0][0];
+	$cta_reteid=$ds_retetabla[0][1];
+	$base_reteid=$ds_retetabla[0][2];
+
+	return array($porcentaje_rete,$cta_reteid,$base_reteid);
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function buscar_tabla_iva($id_concept){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	 
+      $nm_select = "select porcentaje,cta_contable from tabla_iva where id=$id_concept"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_ivatabla = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_ivatabla[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_ivatabla = false;
+          $ds_ivatabla_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	$porcentaje_iva=$ds_ivatabla[0][0];
+	$cta_ivaid=$ds_ivatabla[0][1];
+
+	return array($porcentaje_iva,$cta_ivaid);
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function act_saldo_cuenta_bancaria($cuenta_banc,$valor_act){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	
+     $nm_select = "UPDATE cuentas_bancarias SET saldo=saldo+$valor_act WHERE id_cuenta=$cuenta_banc"; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function retefuente_conceptos($causa=NULL){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	$total_rete=0;
+
+	 
+      $nm_select = "select grupo_art from _tmp_detalle_orden_compra where idcausacion=$causa group by grupo_art"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_grup = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_grup[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_grup = false;
+          $ds_grup_erro = $this->Db->ErrorMsg();
+      } 
+;
+	$contar=count($ds_grup );
+
+
+	if(!empty ($ds_grup ))
+	{
+		for($g=0;$g<$contar;$g++)
+		{
+			$grup_cau=$ds_grup[$g][0];
+			 
+      $nm_select = "select (select porcentaje from tipo_retenciones where id=retegrupo),
+			(select base from tipo_retenciones where id=retegrupo) from grupo where idgrupo=$grup_cau"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_cuentas = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_cuentas[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_cuentas = false;
+          $ds_cuentas_erro = $this->Db->ErrorMsg();
+      } 
+;
+			$ret=$ds_cuentas[0][0]/100;
+			$baseret=$ds_cuentas[0][1];
+
+			 
+      $nm_select = "select  COALESCE(SUM((recibida*valor)-dscto),0) from _tmp_detalle_orden_compra where 											idcausacion=$causa and grupo_art=$grup_cau"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsrete = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsrete[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsrete = false;
+          $dsrete_erro = $this->Db->ErrorMsg();
+      } 
+;
+			$base_gru=$dsrete[0][0];
+
+
+			if($baseret > 0){
+				if($base_gru >= $baseret )
+					$total_rete=$total_rete+($base_gru*$ret);
+			}
+
+		}
+	}
+	else
+	{
+
+		$total_rete=0;
+	}
+
+
+	return $total_rete;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function codigo_art_proveedor($articu,$cod_prov){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+if (!isset($_SESSION['codigo'])) {$_SESSION['codigo'] = "";}
+if (!isset($this->sc_temp_codigo)) {$this->sc_temp_codigo = (isset($_SESSION['codigo'])) ? $_SESSION['codigo'] : "";}
+if (!isset($_SESSION['razon_prov'])) {$_SESSION['razon_prov'] = "";}
+if (!isset($this->sc_temp_razon_prov)) {$this->sc_temp_razon_prov = (isset($_SESSION['razon_prov'])) ? $_SESSION['razon_prov'] : "";}
+if (!isset($_SESSION['valor_minimo'])) {$_SESSION['valor_minimo'] = "";}
+if (!isset($this->sc_temp_valor_minimo)) {$this->sc_temp_valor_minimo = (isset($_SESSION['valor_minimo'])) ? $_SESSION['valor_minimo'] : "";}
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	 
+      $nm_select = "select dscto,cod_provee,codigoarti from articulo_proveedor where codarticulo_interno=$articu and cod_provee=$cod_prov"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds = false;
+          $ds_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	$contador=count($ds );
+
+	if(!empty ($ds ))
+	{
+		for($p=0;$p<$contador;$p++){
+
+			$descuento=$ds[$p][0];		
+			$cod_proveedor=$ds[$p][1];		
+			$cod_artiprov=$ds[$p][2];		
+
+
+			 
+      $nm_select = "select valor,proveedor,cod from lista_precios where proveedor=$cod_prov and cod ='$cod_artiprov' and valor >0"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsprov = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsprov[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsprov = false;
+          $dsprov_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+			if(!empty ($dsprov )){
+
+				$val=$dsprov[0][0];	
+
+				$resultado=round(($val*$descuento)/100);
+
+
+				$this->sc_temp_valor_minimo[$p]=$val-$resultado;
+
+				$this->sc_temp_razon_prov[$p]=$dsprov[0][1];
+
+				$this->sc_temp_codigo[$p]=$dsprov[0][2];	
+			}
+
+
+		}
+	}
+
+
+	$c= min($this->sc_temp_valor_minimo);
+
+	$clave = array_search($c, $this->sc_temp_valor_minimo); 
+
+	$idp=$this->sc_temp_razon_prov[$clave];	
+
+	$cod_art=$this->sc_temp_codigo[$clave];	
+
+	if($cod_art <> NULL)
+	{
+		$cod_art=$cod_art;
+	}
+	else
+	{
+		 
+      $nm_select = "select codigoarti from articulo_proveedor where codarticulo_interno=$articu and cod_provee=$cod_prov 
+			order by id_artp ASC limit 1 "; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_prim = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_prim[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_prim = false;
+          $ds_prim_erro = $this->Db->ErrorMsg();
+      } 
+;
+		$cod_art=$ds_prim[0][0];
+	}
+
+	$this->sc_temp_valor_minimo = "";
+	$this->sc_temp_razon_prov =  "";
+
+	$c='';
+	$idp='';
+
+
+	return $cod_art;
+if (isset($this->sc_temp_valor_minimo)) {$_SESSION['valor_minimo'] = $this->sc_temp_valor_minimo;}
+if (isset($this->sc_temp_razon_prov)) {$_SESSION['razon_prov'] = $this->sc_temp_razon_prov;}
+if (isset($this->sc_temp_codigo)) {$_SESSION['codigo'] = $this->sc_temp_codigo;}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function verificar_promociones($prm_articulo){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+if (!isset($_SESSION['usr_centrocostos'])) {$_SESSION['usr_centrocostos'] = "";}
+if (!isset($this->sc_temp_usr_centrocostos)) {$this->sc_temp_usr_centrocostos = (isset($_SESSION['usr_centrocostos'])) ? $_SESSION['usr_centrocostos'] : "";}
+                                                                                                     
+	$res = [];
+	$error = false;
+	$log_errores = "";
+	$idarti = (!empty($prm_articulo)) ? $prm_articulo : 0 ;
+	if($idarti != 0){
+		$fecha_actual = date('Y-m-d');
+		$hora_actual = date('H:i');
+		$dia = date('N');
+		 
+      $nm_select = "SELECT id_pro, valor FROM promociones_detalle WHERE (articulo=$idarti and (SELECT estado FROM promociones WHERE id = id_pro) = 1)"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $promos_arti = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $promos_arti[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $promos_arti = false;
+          $promos_arti_erro = $this->Db->ErrorMsg();
+      } 
+;
+		if(!empty($promos_arti )){
+			$array_promos = [];
+			$array_valores = [];
+			foreach($promos_arti  as $promo){
+				array_push($array_promos,$promo[0]);
+				array_push($array_valores,$promo[1]);
+			}
+			$ids = implode(",",$array_promos);
+			
+			 
+      $nm_select = "SELECT *, IF(INSTR(dias,'$dia')>0,1,0) as valido_hoy, TIME_TO_SEC(TIMEDIFF(hora_final,'$hora_actual')) as tiempo_restante FROM promociones WHERE ( id IN($ids) and INSTR(dias,'$dia') > 0 and ('$fecha_actual' >= fecha_inicio and '$fecha_actual' <= fecha_final) and FIND_IN_SET('$this->sc_temp_usr_centrocostos', sede) > 0 and estado = 1) HAVING tiempo_restante > 0 and valido_hoy = 1 ORDER BY fecha_final, hora_final ASC, tiempo_restante ASC"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $promo_infoo = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $promo_infoo[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $promo_infoo = false;
+          $promo_infoo_erro = $this->Db->ErrorMsg();
+      } 
+;
+			if(!empty($promo_infoo )){
+				$array_promociones = [];
+				foreach($promo_infoo  as $promo_obj){
+					$val_porcen = 0;
+					 
+      $nm_select = "SELECT valor FROM promociones_detalle WHERE id_pro=".$promo_obj[0]." and articulo=$idarti"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_porce_promo = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_porce_promo[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_porce_promo = false;
+          $ds_porce_promo_erro = $this->Db->ErrorMsg();
+      } 
+;
+					$val_porcen = (!empty($ds_porce_promo )) ? $ds_porce_promo[0][0] : 0;
+					$obj_prom = [
+						"id" => $promo_obj[0],
+						"nombre" => $promo_obj[1],
+						"tipo" => $promo_obj[4],
+						"valor_tope" => $promo_obj[7],
+						"val_porcentaje" => $val_porcen,
+						"dias" => $promo_obj[11],
+						"fecha_final" => $promo_obj[3],
+						"hora_final" => $promo_obj[10]
+					];
+					array_push($array_promociones,$obj_prom);
+				}
+				$res["hay_errores"] = false;
+				$res["message"] = "El articulo tiene vigente las siguintes promociones";
+				$res["promociones_vigentes"] = $array_promociones;
+			}else{
+				$res["hay_errores"] = false;
+				$res["message"] = "No se encontraron promociones vigentes para este articulo";
+			}
+		}else{
+			$res["hay_errores"] = false;
+			$res["message"] = "No existen promociones activas para este articulo.";
+		}
+	}else{
+		$res["hay_errores"] = true;
+		$res["error_message"] = $log_errores;
+	}
+	return $res;
+if (isset($this->sc_temp_usr_centrocostos)) {$_SESSION['usr_centrocostos'] = $this->sc_temp_usr_centrocostos;}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function asiento_detalle_formulario($maestro_det,$formulario_det,$cuenta_det,$debito_det,$credito_det){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	$insert_table_det  = 'asientos_detalles_formularios';      
+	$insert_fields_det = array(   
+		'maestro_asi' => "'$maestro_det'",
+		'idformulario_asi' => "'$formulario_det'",	
+		'cuenta_asi' => "'$cuenta_det'",
+		'debito_asi' => "'$debito_det'",
+		'credito_asi' => "'$credito_det'",
+
+	);
+
+
+	$insert_sql_det = 'INSERT INTO ' . $insert_table_det
+		. ' ('   . implode(', ', array_keys($insert_fields_det))   . ')'
+		. ' VALUES ('    . implode(', ', array_values($insert_fields_det)) . ')';
+
+	
+     $nm_select = $insert_sql_det; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function calcular_costopromedio_lib_interna_dev($cauarticulo_libinternadev, $sede_libinternadev, $fec_libinternadev, $cantidad_1_libinternadev, $valorinv_inicial_libinternadev, $identifica_libinternadev, $tipocontabilidad_libinternadev){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';		   
+	 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$cauarticulo_libinternadev and ccosto=$sede_libinternadev and 	fecha = '$fec_libinternadev' and tipo_contabilidad=$tipocontabilidad_libinternadev"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$cauarticulo_libinternadev and ccosto=$sede_libinternadev and 	fecha = '$fec_libinternadev' and tipo_contabilidad=$tipocontabilidad_libinternadev"; 
+      }
+      else
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$cauarticulo_libinternadev and ccosto=$sede_libinternadev and 	fecha = '$fec_libinternadev' and tipo_contabilidad=$tipocontabilidad_libinternadev"; 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsinvdev = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[2] = str_replace(',', '.', $rx->fields[2]);
+                 $rx->fields[3] = str_replace(',', '.', $rx->fields[3]);
+                 $rx->fields[4] = str_replace(',', '.', $rx->fields[4]);
+                 $rx->fields[5] = str_replace(',', '.', $rx->fields[5]);
+                 $rx->fields[6] = str_replace(',', '.', $rx->fields[6]);
+                 $rx->fields[7] = str_replace(',', '.', $rx->fields[7]);
+                 $rx->fields[8] = str_replace(',', '.', $rx->fields[8]);
+                 $rx->fields[9] = str_replace(',', '.', $rx->fields[9]);
+                 $rx->fields[10] = str_replace(',', '.', $rx->fields[10]);
+                 $rx->fields[11] = str_replace(',', '.', $rx->fields[11]);
+                 $rx->fields[12] = str_replace(',', '.', $rx->fields[12]);
+                 $rx->fields[13] = str_replace(',', '.', $rx->fields[13]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[2] = (strpos(strtolower($rx->fields[2]), "e")) ? (float)$rx->fields[2] : $rx->fields[2];
+                 $rx->fields[2] = (string)$rx->fields[2];
+                 $rx->fields[3] = (strpos(strtolower($rx->fields[3]), "e")) ? (float)$rx->fields[3] : $rx->fields[3];
+                 $rx->fields[3] = (string)$rx->fields[3];
+                 $rx->fields[4] = (strpos(strtolower($rx->fields[4]), "e")) ? (float)$rx->fields[4] : $rx->fields[4];
+                 $rx->fields[4] = (string)$rx->fields[4];
+                 $rx->fields[5] = (strpos(strtolower($rx->fields[5]), "e")) ? (float)$rx->fields[5] : $rx->fields[5];
+                 $rx->fields[5] = (string)$rx->fields[5];
+                 $rx->fields[6] = (strpos(strtolower($rx->fields[6]), "e")) ? (float)$rx->fields[6] : $rx->fields[6];
+                 $rx->fields[6] = (string)$rx->fields[6];
+                 $rx->fields[7] = (strpos(strtolower($rx->fields[7]), "e")) ? (float)$rx->fields[7] : $rx->fields[7];
+                 $rx->fields[7] = (string)$rx->fields[7];
+                 $rx->fields[8] = (strpos(strtolower($rx->fields[8]), "e")) ? (float)$rx->fields[8] : $rx->fields[8];
+                 $rx->fields[8] = (string)$rx->fields[8];
+                 $rx->fields[9] = (strpos(strtolower($rx->fields[9]), "e")) ? (float)$rx->fields[9] : $rx->fields[9];
+                 $rx->fields[9] = (string)$rx->fields[9];
+                 $rx->fields[10] = (strpos(strtolower($rx->fields[10]), "e")) ? (float)$rx->fields[10] : $rx->fields[10];
+                 $rx->fields[10] = (string)$rx->fields[10];
+                 $rx->fields[11] = (strpos(strtolower($rx->fields[11]), "e")) ? (float)$rx->fields[11] : $rx->fields[11];
+                 $rx->fields[11] = (string)$rx->fields[11];
+                 $rx->fields[12] = (strpos(strtolower($rx->fields[12]), "e")) ? (float)$rx->fields[12] : $rx->fields[12];
+                 $rx->fields[12] = (string)$rx->fields[12];
+                 $rx->fields[13] = (strpos(strtolower($rx->fields[13]), "e")) ? (float)$rx->fields[13] : $rx->fields[13];
+                 $rx->fields[13] = (string)$rx->fields[13];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsinvdev[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsinvdev = false;
+          $dsinvdev_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty($dsinvdev ))
+	{
+
+		$inv_id_libinternadev=$dsinvdev[0][0];
+		$cant_antigua_libinternadev=$dsinvdev[0][10];
+		$valor_antiguo_libinternadev=$dsinvdev[0][11];
+		$total_antiguo_libinternadev=$cant_antigua_libinternadev*$valor_antiguo_libinternadev;
+		$total_nuevo_libinternadev=$cantidad_1_libinternadev*$valorinv_inicial_libinternadev;
+		$cantidades_inv_libinternadev=$cant_antigua_libinternadev+$cantidad_1_libinternadev;
+
+		$costo_promedio_nuevo_libinternadev=(($total_antiguo_libinternadev+$total_nuevo_libinternadev) / 											$cantidades_inv_libinternadev);
+
+		
+     $nm_select = "UPDATE inv_costopromedio SET cantidad_saldo=$cant_antigua_libinternadev, 																c_saldo=$valor_antiguo_libinternadev,total_saldop=$total_antiguo_libinternadev, 													cantidad_nueva=$cantidad_1_libinternadev, c_nuevo=$valorinv_inicial_libinternadev, 													total_nuevop=$total_nuevo_libinternadev, total_unidades=$cantidades_inv_libinternadev, 												costo_promedioinv=$costo_promedio_nuevo_libinternadev  WHERE id_inv = $inv_id_libinternadev"; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+
+	}
+	else
+	{
+
+		 
+      $nm_select = "select * from inv_costopromedio where art=$cauarticulo_libinternadev and 										ccosto=$sede_libinternadev and tipo_contabilidad=$tipocontabilidad_libinternadev order by fecha DESC 								LIMIT 1"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsinv1dev = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsinv1dev[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsinv1dev = false;
+          $dsinv1dev_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+
+		if(empty ($dsinv1dev ))
+		{
+			$cant_antigua_libinternadev=0;
+			$valor_antiguo_libinternadev=0;
+			$total_antiguo_libinternadev=$cant_antigua_libinternadev*$valor_antiguo_libinternadev;
+			$total_nuevo_libinternadev=$cantidad_1_libinternadev*$valorinv_inicial_libinternadev;
+			$cantidades_inv_libinternadev=$cant_antigua_libinternadev+$cantidad_1_libinternadev;
+
+			$costo_promedio_nuevo_libinternadev=(($total_antiguo_libinternadev+$total_nuevo_libinternadev)/$cantidades_inv_libinternadev);
+
+		$this->insertar_costo_promedio_interno($fec_libinternadev,$cauarticulo_libinternadev,$sede_libinternadev,$cant_antigua_libinternadev,$valor_antiguo_libinternadev,$total_antiguo_libinternadev,$cantidad_1_libinternadev,$valorinv_inicial_libinternadev,$total_nuevo_libinternadev,$cantidades_inv_libinternadev,$costo_promedio_nuevo_libinternadev,$identifica_libinternadev,$tipocontabilidad_libinternadev); 
+
+		}
+		else
+		{
+
+
+			$fultimo_libinternadev=$dsinv1dev[0][1];
+
+			if($fultimo_libinternadev<$fec_libinternadev)	
+			{		    
+
+				$inv_id_libinternadev=$dsinv1dev[0][0];
+				$cant_antigua_libinternadev=$dsinv1dev[0][10];
+				$valor_antiguo_libinternadev=$dsinv1dev[0][11];
+				$total_antiguo_libinternadev=$cant_antigua_libinternadev*$valor_antiguo_libinternadev;
+				$total_nuevo_libinternadev=$cantidad_1_libinternadev*$valorinv_inicial_libinternadev;
+				$cantidades_inv_libinternadev=$cant_antigua_libinternadev+$cantidad_1_libinternadev;
+
+				$costo_promedio_nuevo_libinternadev=(($total_antiguo_libinternadev+$total_nuevo_libinternadev)/$cantidades_inv_libinternadev);
+
+			$this->insertar_costo_promedio_interno($fec_libinternadev,$cauarticulo_libinternadev,$sede_libinternadev,$cant_antigua_libinternadev,$valor_antiguo_libinternadev,$total_antiguo_libinternadev,$cantidad_1_libinternadev,$valorinv_inicial_libinternadev,$total_nuevo_libinternadev,$cantidades_inv_libinternadev,$costo_promedio_nuevo_libinternadev,$identifica_libinternadev,$tipocontabilidad_libinternadev); 
+
+			}
+			else
+			{
+
+				$cant_antigua_libinternadev=0;
+				$valor_antiguo_libinternadev=0;
+				$total_antiguo_libinternadev=$cant_antigua_libinternadev*$valor_antiguo_libinternadev;
+				$total_nuevo_libinternadev=$cantidad_1_libinternadev*$valorinv_inicial_libinternadev;
+				$cantidades_inv_libinternadev=$cant_antigua_libinternadev+$cantidad_1_libinternadev;
+
+				$costo_promedio_nuevo_libinternadev=(($total_antiguo_libinternadev+$total_nuevo_libinternadev)/$cantidades_inv_libinternadev);
+
+
+			$this->insertar_costo_promedio_interno($fec_libinternadev,$cauarticulo_libinternadev,$sede_libinternadev,$cant_antigua_libinternadev,$valor_antiguo_libinternadev,$total_antiguo_libinternadev,$cantidad_1_libinternadev,$valorinv_inicial_libinternadev,$total_nuevo_libinternadev,$cantidades_inv_libinternadev,$costo_promedio_nuevo_libinternadev,$identifica_libinternadev,$tipocontabilidad_libinternadev); 
+
+
+
+
+
+
+
+			}
+
+
+		}
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function traer_cuenta_puc($indice_puc){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	if($indice_puc >0){
+		 
+      $nm_select = "select concat(cuenta_cmp,cuenta) from puc where id_puc=$indice_puc"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dstraer_ctapuc = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dstraer_ctapuc[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dstraer_ctapuc = false;
+          $dstraer_ctapuc_erro = $this->Db->ErrorMsg();
+      } 
+;
+		$cta_puc_sel=trim($dstraer_ctapuc[0][0]);
+
+		return (int)$cta_puc_sel;
+	}
+	else{
+		return 0;
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function detalles_formulario($id_form){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	
+
+	$res_df = [];
+	 
+      $nm_select = "SELECT FM.id_formulario, (SELECT F.formulario FROM tipo_formularios as F WHERE F.id=FM.id_formulario), FM.id_fuente, FM.id_mov,(SELECT count(FP.id_pref) FROM tipo_formulario_prefijo as FP WHERE FP.id_formulario=FM.id_formulario),(SELECT count(I.movimiento) FROM relacion_tcuenta_tmovimiento as I WHERE I.movimiento = FM.id_formulario) FROM tipo_formulario_maestro as FM WHERE FM.id_formulario=$id_form"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $lib_ds_form = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $lib_ds_form[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $lib_ds_form = false;
+          $lib_ds_form_erro = $this->Db->ErrorMsg();
+      } 
+;
+	if(empty($lib_ds_form )){
+		$res_df["existe"] = false;
+		$res_df["nombre"] = "" ;
+		$res_df["fuente"] = 0 ;
+		$res_df["movimiento"] = 0 ;
+		$res_df["num_prefijos"] = 0 ;
+		$res_df["num_interfaz"] = 0 ;
+	}else{
+		$res_df["existe"] = true;
+		$res_df["nombre"] = (!empty($lib_ds_form[0][0])) ? $lib_ds_form[0][1] : "" ;
+		$res_df["fuente"] = (!empty($lib_ds_form[0][2])) ? $lib_ds_form[0][2] : 0 ;
+		$res_df["movimiento"] = (!empty($lib_ds_form[0][3])) ? $lib_ds_form[0][3] : 0 ;
+		$res_df["num_prefijos"] = (!empty($lib_ds_form[0][4])) ? $lib_ds_form[0][4] : 0 ;
+		$res_df["num_interfaz"] = (!empty($lib_ds_form[0][5])) ? $lib_ds_form[0][5] : 0 ;
+	}
+	return $res_df;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function verificar_formulario($id_formulario){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$detalles_form =$this->detalles_formulario($id_formulario);
+	$template_alert = "<script>
+				$.alert({
+				   title: 'Advertencia',
+				   content: '#mensaje#',
+				   useBootstrap: false,
+				   boxWidth: '30%',
+				   autoClose: 'confirm|2500'
+				});</script>";
+	$mensaje_pref = "";
+	$mensaje_int = "";
+
+	if($detalles_form["existe"] == true){
+
+		 
+      $nm_select = "SELECT nombre FROM movimientos_inventario WHERE id_mov=".$detalles_form["movimiento"]; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $lib_ds_nommov = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $lib_ds_nommov[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $lib_ds_nommov = false;
+          $lib_ds_nommov_erro = $this->Db->ErrorMsg();
+      } 
+;
+		$nom_mov = (!empty($lib_ds_nommov[0][0])) ? $lib_ds_nommov[0][0] : 0 ;
+
+		if($detalles_form["num_prefijos"] == 0){	
+			$mensaje_pref = '<li>NO SE ENCONTRARON TIPOS DE MOVIMIENTOS <strong>(PREFIJOS)</strong> REGISTRADOS, HASTA AHORA SOLO CUENTA CON EL TIPO DE MOVIMIENTO POR DEFECTO <strong>('.$nom_mov.')</strong> CONFIGURADO PARA ESTE FORMULARIO.<li>';
+		}
+
+		if($detalles_form["num_interfaz"] == 0){
+			$mensaje_int = '<li>NO SE ENCONTRARON INTERFACES CONTABLES CONFIGURADOS PARA ESTE FORMULARIO.</li>';
+		}
+
+		if(!empty($mensaje_int) || !empty($mensaje_pref) ){
+			echo str_replace("#mensaje#","<ul>".$mensaje_pref."".$mensaje_int."</ul>",$template_alert);
+		}
+
+	}else{
+		echo str_replace("#mensaje#","<ul><li>ESTE FORMULARIO NO TIENE NINGUNA FUENTE CONTABLE ASIGNADA</li></ul>",$template_alert);
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function alertar($msj="OK"){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$template_alert2 = "<script>
+				$.alert({
+				   title: 'Advertencia',
+				   content: '#mensaje#',
+				   useBootstrap: false,
+				   boxWidth: '30%',
+				   autoClose: 'confirm|2500'
+				});</script>";
+	echo str_replace("#mensaje#",$msj,$template_alert2);
+
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function insertar_costo_promedio_interno($fecha_inv_cpinterno, $articuloinv_cpinterno, $sedesinv_cpinterno, $c_antiguo_cpinterno, $v_antiguo_cpinterno, $t_antiguo_cpinterno, $cantidadinv_cpinterno, $costoinv_cpinterno, $t_nuevo_cpinterno, $c_inv_cpinterno, $cp_cpinterno, $invini_cpinterno, $tipo_cont_cpinterno){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$insert_table_inv_cpinterno  = 'inv_costopromedio';      
+	$insert_fields_inv_cpinterno = array(   
+		'fecha' => "'$fecha_inv_cpinterno'",
+		'art' => "'$articuloinv_cpinterno'",
+		'ccosto' => "'$sedesinv_cpinterno'",
+		'cantidad_saldo' => "'$c_antiguo_cpinterno'",
+		'c_saldo' => "'$v_antiguo_cpinterno'",	
+		'total_saldop' => "'$t_antiguo_cpinterno'",
+		'cantidad_nueva' => "'$cantidadinv_cpinterno'",
+		'c_nuevo' => "'$costoinv_cpinterno'",
+		'total_nuevop' => "'$t_nuevo_cpinterno'",
+		'total_unidades' => "'$c_inv_cpinterno'",
+		'costo_promedioinv' => "'$cp_cpinterno'",	
+		'idinventarioini' => "'$invini_cpinterno'",
+		'tipo_contabilidad' => "'$tipo_cont_cpinterno'",	
+	);
+
+
+	$insert_sql_inv_cpinterno = 'INSERT INTO ' . $insert_table_inv_cpinterno
+		. ' ('   . implode(', ', array_keys($insert_fields_inv_cpinterno))   . ')'
+		. ' VALUES ('    . implode(', ', array_values($insert_fields_inv_cpinterno)) . ')';
+
+	
+     $nm_select = $insert_sql_inv_cpinterno; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function proceso_inventario_interno($articulo_proc, $fecha_var_proc, $sitio_proc, $tipo_cont_pro_proc){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$articulo_proc and ccosto=$sitio_proc and 								fecha>='$fecha_var_proc' and tipo_contabilidad=$tipo_cont_pro_proc order by fecha"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$articulo_proc and ccosto=$sitio_proc and 								fecha>='$fecha_var_proc' and tipo_contabilidad=$tipo_cont_pro_proc order by fecha"; 
+      }
+      else
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$articulo_proc and ccosto=$sitio_proc and 								fecha>='$fecha_var_proc' and tipo_contabilidad=$tipo_cont_pro_proc order by fecha"; 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsinv_proc = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[2] = str_replace(',', '.', $rx->fields[2]);
+                 $rx->fields[3] = str_replace(',', '.', $rx->fields[3]);
+                 $rx->fields[4] = str_replace(',', '.', $rx->fields[4]);
+                 $rx->fields[5] = str_replace(',', '.', $rx->fields[5]);
+                 $rx->fields[6] = str_replace(',', '.', $rx->fields[6]);
+                 $rx->fields[7] = str_replace(',', '.', $rx->fields[7]);
+                 $rx->fields[8] = str_replace(',', '.', $rx->fields[8]);
+                 $rx->fields[9] = str_replace(',', '.', $rx->fields[9]);
+                 $rx->fields[10] = str_replace(',', '.', $rx->fields[10]);
+                 $rx->fields[11] = str_replace(',', '.', $rx->fields[11]);
+                 $rx->fields[12] = str_replace(',', '.', $rx->fields[12]);
+                 $rx->fields[13] = str_replace(',', '.', $rx->fields[13]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[2] = (strpos(strtolower($rx->fields[2]), "e")) ? (float)$rx->fields[2] : $rx->fields[2];
+                 $rx->fields[2] = (string)$rx->fields[2];
+                 $rx->fields[3] = (strpos(strtolower($rx->fields[3]), "e")) ? (float)$rx->fields[3] : $rx->fields[3];
+                 $rx->fields[3] = (string)$rx->fields[3];
+                 $rx->fields[4] = (strpos(strtolower($rx->fields[4]), "e")) ? (float)$rx->fields[4] : $rx->fields[4];
+                 $rx->fields[4] = (string)$rx->fields[4];
+                 $rx->fields[5] = (strpos(strtolower($rx->fields[5]), "e")) ? (float)$rx->fields[5] : $rx->fields[5];
+                 $rx->fields[5] = (string)$rx->fields[5];
+                 $rx->fields[6] = (strpos(strtolower($rx->fields[6]), "e")) ? (float)$rx->fields[6] : $rx->fields[6];
+                 $rx->fields[6] = (string)$rx->fields[6];
+                 $rx->fields[7] = (strpos(strtolower($rx->fields[7]), "e")) ? (float)$rx->fields[7] : $rx->fields[7];
+                 $rx->fields[7] = (string)$rx->fields[7];
+                 $rx->fields[8] = (strpos(strtolower($rx->fields[8]), "e")) ? (float)$rx->fields[8] : $rx->fields[8];
+                 $rx->fields[8] = (string)$rx->fields[8];
+                 $rx->fields[9] = (strpos(strtolower($rx->fields[9]), "e")) ? (float)$rx->fields[9] : $rx->fields[9];
+                 $rx->fields[9] = (string)$rx->fields[9];
+                 $rx->fields[10] = (strpos(strtolower($rx->fields[10]), "e")) ? (float)$rx->fields[10] : $rx->fields[10];
+                 $rx->fields[10] = (string)$rx->fields[10];
+                 $rx->fields[11] = (strpos(strtolower($rx->fields[11]), "e")) ? (float)$rx->fields[11] : $rx->fields[11];
+                 $rx->fields[11] = (string)$rx->fields[11];
+                 $rx->fields[12] = (strpos(strtolower($rx->fields[12]), "e")) ? (float)$rx->fields[12] : $rx->fields[12];
+                 $rx->fields[12] = (string)$rx->fields[12];
+                 $rx->fields[13] = (strpos(strtolower($rx->fields[13]), "e")) ? (float)$rx->fields[13] : $rx->fields[13];
+                 $rx->fields[13] = (string)$rx->fields[13];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsinv_proc[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsinv_proc = false;
+          $dsinv_proc_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	$contar_proc = count($dsinv_proc );
+
+
+
+	for($inv_proc=0;$inv_proc<$contar_proc;$inv_proc++)
+	{
+
+		$inv_id_proc=$dsinv_proc[$inv_proc][0];
+		$fec_proc=$dsinv_proc[$inv_proc][1];
+
+		 
+      $nm_select = "select * from inv_costopromedio where art=$articulo_proc and ccosto=$sitio_proc and 							fecha<'$fec_proc' and tipo_contabilidad=$tipo_cont_pro_proc order by fecha DESC LIMIT 1"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsfecha_proc = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsfecha_proc[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsfecha_proc = false;
+          $dsfecha_proc_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+		if(empty($dsfecha_proc ))
+		{
+			$cant_antigua_proc=$dsinv_proc[$inv_proc][4];
+			$valor_antiguo_proc=$dsinv_proc[$inv_proc][5];
+			$total_antiguo_proc=$cant_antigua_proc*$valor_antiguo_proc;
+			$rec_proc=$dsinv_proc[$inv_proc][7];
+			$costoinser_proc=$dsinv_proc[$inv_proc][8];
+			$total_nuevo_proc=$rec_proc*$costoinser_proc;
+			$cantidades_inv_proc=$cant_antigua_proc+$rec_proc;
+
+
+
+		}
+		else
+		{	
+			$cant_antigua_proc=$dsfecha_proc[0][10];
+			$valor_antiguo_proc=$dsfecha_proc[0][11];
+			$total_antiguo_proc=$cant_antigua_proc*$valor_antiguo_proc;
+			$rec_proc=$dsinv_proc[$inv_proc][7];
+			$costoinser_proc=$dsinv_proc[$inv_proc][8];
+			$total_nuevo_proc=$rec_proc*$costoinser_proc;
+			$cantidades_inv_proc=$cant_antigua_proc+$rec_proc;
+
+
+		}
+		if($cantidades_inv_proc==0)
+			$costo_promedio_nuevo_proc=0;
+		else
+			$costo_promedio_nuevo_proc=(($total_antiguo_proc+$total_nuevo_proc)/$cantidades_inv_proc);
+
+		
+     $nm_select = "UPDATE inv_costopromedio SET cantidad_saldo=$cant_antigua_proc, c_saldo=$valor_antiguo_proc, 									total_saldop=$total_antiguo_proc, cantidad_nueva=$rec_proc, c_nuevo=$costoinser_proc, 												total_nuevop=$total_nuevo_proc,total_unidades=$cantidades_inv_proc, 																costo_promedioinv=$costo_promedio_nuevo_proc  WHERE id_inv = $inv_id_proc"; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function calcular_costopromedio_lib_interna($cauarticulo_libinterna, $sede_libinterna, $fec_libinterna, $cantidad_1_libinterna, 												$valorinv_inicial_libinterna, $identifica_libinterna, $tipocontabilidad_libinterna){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';		   
+	 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$cauarticulo_libinterna and ccosto=$sede_libinterna and fecha = 		'$fec_libinterna' and tipo_contabilidad=$tipocontabilidad_libinterna"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$cauarticulo_libinterna and ccosto=$sede_libinterna and fecha = 		'$fec_libinterna' and tipo_contabilidad=$tipocontabilidad_libinterna"; 
+      }
+      else
+      { 
+          $nm_select = "select * from inv_costopromedio where art=$cauarticulo_libinterna and ccosto=$sede_libinterna and fecha = 		'$fec_libinterna' and tipo_contabilidad=$tipocontabilidad_libinterna"; 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsinv = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[2] = str_replace(',', '.', $rx->fields[2]);
+                 $rx->fields[3] = str_replace(',', '.', $rx->fields[3]);
+                 $rx->fields[4] = str_replace(',', '.', $rx->fields[4]);
+                 $rx->fields[5] = str_replace(',', '.', $rx->fields[5]);
+                 $rx->fields[6] = str_replace(',', '.', $rx->fields[6]);
+                 $rx->fields[7] = str_replace(',', '.', $rx->fields[7]);
+                 $rx->fields[8] = str_replace(',', '.', $rx->fields[8]);
+                 $rx->fields[9] = str_replace(',', '.', $rx->fields[9]);
+                 $rx->fields[10] = str_replace(',', '.', $rx->fields[10]);
+                 $rx->fields[11] = str_replace(',', '.', $rx->fields[11]);
+                 $rx->fields[12] = str_replace(',', '.', $rx->fields[12]);
+                 $rx->fields[13] = str_replace(',', '.', $rx->fields[13]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[2] = (strpos(strtolower($rx->fields[2]), "e")) ? (float)$rx->fields[2] : $rx->fields[2];
+                 $rx->fields[2] = (string)$rx->fields[2];
+                 $rx->fields[3] = (strpos(strtolower($rx->fields[3]), "e")) ? (float)$rx->fields[3] : $rx->fields[3];
+                 $rx->fields[3] = (string)$rx->fields[3];
+                 $rx->fields[4] = (strpos(strtolower($rx->fields[4]), "e")) ? (float)$rx->fields[4] : $rx->fields[4];
+                 $rx->fields[4] = (string)$rx->fields[4];
+                 $rx->fields[5] = (strpos(strtolower($rx->fields[5]), "e")) ? (float)$rx->fields[5] : $rx->fields[5];
+                 $rx->fields[5] = (string)$rx->fields[5];
+                 $rx->fields[6] = (strpos(strtolower($rx->fields[6]), "e")) ? (float)$rx->fields[6] : $rx->fields[6];
+                 $rx->fields[6] = (string)$rx->fields[6];
+                 $rx->fields[7] = (strpos(strtolower($rx->fields[7]), "e")) ? (float)$rx->fields[7] : $rx->fields[7];
+                 $rx->fields[7] = (string)$rx->fields[7];
+                 $rx->fields[8] = (strpos(strtolower($rx->fields[8]), "e")) ? (float)$rx->fields[8] : $rx->fields[8];
+                 $rx->fields[8] = (string)$rx->fields[8];
+                 $rx->fields[9] = (strpos(strtolower($rx->fields[9]), "e")) ? (float)$rx->fields[9] : $rx->fields[9];
+                 $rx->fields[9] = (string)$rx->fields[9];
+                 $rx->fields[10] = (strpos(strtolower($rx->fields[10]), "e")) ? (float)$rx->fields[10] : $rx->fields[10];
+                 $rx->fields[10] = (string)$rx->fields[10];
+                 $rx->fields[11] = (strpos(strtolower($rx->fields[11]), "e")) ? (float)$rx->fields[11] : $rx->fields[11];
+                 $rx->fields[11] = (string)$rx->fields[11];
+                 $rx->fields[12] = (strpos(strtolower($rx->fields[12]), "e")) ? (float)$rx->fields[12] : $rx->fields[12];
+                 $rx->fields[12] = (string)$rx->fields[12];
+                 $rx->fields[13] = (strpos(strtolower($rx->fields[13]), "e")) ? (float)$rx->fields[13] : $rx->fields[13];
+                 $rx->fields[13] = (string)$rx->fields[13];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsinv[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsinv = false;
+          $dsinv_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty($dsinv ))
+	{
+
+		$inv_id_libinterna=$dsinv[0][0];
+		$cant_antigua_libinterna=$dsinv[0][10];
+		$valor_antiguo_libinterna=$dsinv[0][11];
+		$total_antiguo_libinterna=$cant_antigua_libinterna*$valor_antiguo_libinterna;
+		$total_nuevo_libinterna=$cantidad_1_libinterna*$valorinv_inicial_libinterna;
+		$cantidades_inv_libinterna=$cant_antigua_libinterna+$cantidad_1_libinterna;
+
+		$costo_promedio_nuevo_libinterna=(($total_antiguo_libinterna+$total_nuevo_libinterna) / 											$cantidades_inv_libinterna);
+
+		
+     $nm_select = "UPDATE inv_costopromedio SET cantidad_saldo=$cant_antigua_libinterna, 																c_saldo=$valor_antiguo_libinterna,total_saldop=$total_antiguo_libinterna, 															cantidad_nueva=$cantidad_1_libinterna, c_nuevo=$valorinv_inicial_libinterna, 														total_nuevop=$total_nuevo_libinterna, total_unidades=$cantidades_inv_libinterna, 													costo_promedioinv=$costo_promedio_nuevo_libinterna  WHERE id_inv = $inv_id_libinterna"; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+
+
+
+
+
+	}
+	else
+	{
+
+		 
+      $nm_select = "select * from inv_costopromedio where art=$cauarticulo_libinterna and 														ccosto=$sede_libinterna and tipo_contabilidad=$tipocontabilidad_libinterna order by fecha DESC LIMIT 1"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsinv1 = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsinv1[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsinv1 = false;
+          $dsinv1_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+
+		if(empty ($dsinv1 ))
+		{
+			$cant_antigua_libinterna=0;
+			$valor_antiguo_libinterna=0;
+			$total_antiguo_libinterna=$cant_antigua_libinterna*$valor_antiguo_libinterna;
+			$total_nuevo_libinterna=$cantidad_1_libinterna*$valorinv_inicial_libinterna;
+			$cantidades_inv_libinterna=$cant_antigua_libinterna+$cantidad_1_libinterna;
+
+			$costo_promedio_nuevo_libinterna=(($total_antiguo_libinterna+$total_nuevo_libinterna)/$cantidades_inv_libinterna);
+
+		$this->insertar_costo_promedio_interno($fec_libinterna,$cauarticulo_libinterna,$sede_libinterna,$cant_antigua_libinterna,$valor_antiguo_libinterna,$total_antiguo_libinterna,$cantidad_1_libinterna,$valorinv_inicial_libinterna,$total_nuevo_libinterna,$cantidades_inv_libinterna,$costo_promedio_nuevo_libinterna,$identifica_libinterna,$tipocontabilidad_libinterna); 
+
+
+
+		}
+		else
+		{
+
+
+			$fultimo_libinterna=$dsinv1[0][1];
+
+			if($fultimo_libinterna<$fec_libinterna)	
+			{		    
+
+				$inv_id_libinterna=$dsinv1[0][0];
+				$cant_antigua_libinterna=$dsinv1[0][10];
+				$valor_antiguo_libinterna=$dsinv1[0][11];
+				$total_antiguo_libinterna=$cant_antigua_libinterna*$valor_antiguo_libinterna;
+				$total_nuevo_libinterna=$cantidad_1_libinterna*$valorinv_inicial_libinterna;
+				$cantidades_inv_libinterna=$cant_antigua_libinterna+$cantidad_1_libinterna;
+
+				$costo_promedio_nuevo_libinterna=(($total_antiguo_libinterna+$total_nuevo_libinterna)/$cantidades_inv_libinterna);
+
+			$this->insertar_costo_promedio_interno($fec_libinterna,$cauarticulo_libinterna,$sede_libinterna,$cant_antigua_libinterna,$valor_antiguo_libinterna,$total_antiguo_libinterna,$cantidad_1_libinterna,$valorinv_inicial_libinterna,$total_nuevo_libinterna,$cantidades_inv_libinterna,$costo_promedio_nuevo_libinterna,$identifica_libinterna,$tipocontabilidad_libinterna); 
+
+
+			}
+			else
+			{
+
+				$cant_antigua_libinterna=0;
+				$valor_antiguo_libinterna=0;
+				$total_antiguo_libinterna=$cant_antigua_libinterna*$valor_antiguo_libinterna;
+				$total_nuevo_libinterna=$cantidad_1_libinterna*$valorinv_inicial_libinterna;
+				$cantidades_inv_libinterna=$cant_antigua_libinterna+$cantidad_1_libinterna;
+
+				$costo_promedio_nuevo_libinterna=(($total_antiguo_libinterna+$total_nuevo_libinterna)/$cantidades_inv_libinterna);
+
+
+			$this->insertar_costo_promedio_interno($fec_libinterna,$cauarticulo_libinterna,$sede_libinterna,$cant_antigua_libinterna,$valor_antiguo_libinterna,$total_antiguo_libinterna,$cantidad_1_libinterna,$valorinv_inicial_libinterna,$total_nuevo_libinterna,$cantidades_inv_libinterna,$costo_promedio_nuevo_libinterna,$identifica_libinterna,$tipocontabilidad_libinterna); 
+
+
+
+
+
+
+			}
+
+
+		}
+	}
+
+
+
+$this->proceso_inventario_interno($cauarticulo_libinterna,$fec_libinterna,$sede_libinterna,$tipocontabilidad_libinterna);  
+
+	if($tipocontabilidad_libinterna==1)	
+	{
+	$this->actualizar_precio_venta($cauarticulo_libinterna,$sede_libinterna);
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function actualizar_cant_articulo($cant_art_pro){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	 
+      $nm_select = "SELECT COALESCE(sum(cantidad),0) FROM 
+			existencia_x_cc where articulos =$cant_art_pro and  tipo_contabilidad=1"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_cant_verifica = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_cant_verifica[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_cant_verifica = false;
+          $ds_cant_verifica_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	$cant_total_art=$ds_cant_verifica[0][0];
+
+	 
+      $nm_select = "select COALESCE(valor_un,0) FROM existencia_x_cc WHERE articulos = $cant_art_pro 
+		and tipo_contabilidad=1 order by id_existe DESC LIMIT 1"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsult_costo = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsult_costo[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsult_costo = false;
+          $dsult_costo_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty ($dsult_costo )){
+		$ultimov=$dsult_costo[0][0];
+	}
+	else{
+		$ultimov=0;
+	}
+
+	
+     $nm_select = "UPDATE articulo SET cantidad=$cant_total_art,ultimo_costo=$ultimov  WHERE idarticulo =$cant_art_pro"; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function insertar_kardex($tipo_mov_kardex,$centro_kardex,$art_kardex,$docid_kardex,$cant_kardex,$valor_kardex,$usr_kardex,$emp_kardex,$tipo_cont_kardex,$factura_kardex,$subcentro_kardex,$observacion_kardex='')
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$momento_actual_kardex=date('Y-m-d h:i:s');
+
+	 
+      $nm_select = "select grupo,subgrupo,marca from articulo where idarticulo=$art_kardex"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dscaract = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[2] = str_replace(',', '.', $rx->fields[2]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 $rx->fields[2] = (strpos(strtolower($rx->fields[2]), "e")) ? (float)$rx->fields[2] : $rx->fields[2];
+                 $rx->fields[2] = (string)$rx->fields[2];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dscaract[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dscaract = false;
+          $dscaract_erro = $this->Db->ErrorMsg();
+      } 
+;
+	$gr=$dscaract[0][0];
+	$sgr=$dscaract[0][1];
+	$mar=$dscaract[0][2];
+
+	$total_kardex=abs($cant_kardex*$valor_kardex);
+
+	$insert_table_kardex  = 'existencia_x_cc';      
+	$insert_fields__kardex = array(   
+		'fecha' => "'$momento_actual_kardex'",
+		'tipo_mov' => "'$tipo_mov_kardex'",
+		'centro_costo' => "'$centro_kardex'",
+		'articulos' => "'$art_kardex'",	
+		'documento' => "'$docid_kardex'",
+		'cantidad' => "'$cant_kardex'",	
+		'valor_un' => "'$valor_kardex'",
+		'total' => "'$total_kardex'",	
+		'factura' => "'$factura_kardex'",
+		'fechaopera' => "'$momento_actual_kardex'",	
+		'usuario' => "'$usr_kardex'",	
+		'matriz' => "'$emp_kardex'",
+		'tipo_contabilidad' => "'$tipo_cont_kardex'",	
+		'subcentro' => "'$subcentro_kardex'",	
+		'observacion' => "'$observacion_kardex'",
+		'grupo' => "'$gr'",
+		'subgrupo' => "'$sgr'",
+		'marca' => "'$mar'",
+	);
+
+
+	$insert_sql__kardex = 'INSERT INTO ' . $insert_table_kardex
+		. ' ('   . implode(', ', array_keys($insert_fields__kardex))   . ')'
+		. ' VALUES ('    . implode(', ', array_values($insert_fields__kardex)) . ')';
+
+	
+     $nm_select = $insert_sql__kardex; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function actualizar_cant_costo_promedio($cauarticulo,$sede,$libro_cont){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	 
+      $nm_select = "select id_inv,total_unidades from inv_costopromedio where art=$cauarticulo and ccosto=$sede and 					tipo_contabilidad = $libro_cont order by id_inv DESC LIMIT 1"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsinv = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsinv[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsinv = false;
+          $dsinv_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty ($dsinv ))
+	{
+		$inv_id=$dsinv[0][0];
+
+		 
+      $nm_select = "SELECT COALESCE(sum(cantidad),0) FROM 
+				existencia_x_cc where articulos =$cauarticulo and  tipo_contabilidad=$libro_cont and centro_costo=$sede"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_cant_cp = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_cant_cp[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_cant_cp = false;
+          $ds_cant_cp_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+		$cant_total_art=$ds_cant_cp[0][0];
+
+		
+     $nm_select = "UPDATE inv_costopromedio SET total_unidades=$cant_total_art WHERE id_inv = $inv_id"; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function get_consecutivo($formulario, $mov_inve, $subcen, $pref = null){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	
+
+	$obj_consecutivo = [];
+	$log_errores = "";
+	if($pref == null){
+		$obj_consecutivo["con_prefijo"] = false;
+		 
+      $nm_select = "SELECT id, descripcion, coalesce(fuente,0) FROM movimientos_form where(formulario=$formulario and mov_inventario=$mov_inve and subcentrocosto='')"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_conse = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_conse[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_conse = false;
+          $ds_conse_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	}else{
+		$obj_consecutivo["con_prefijo"] = true;
+		 
+      $nm_select = "SELECT id, descripcion, coalesce(fuente,0) FROM movimientos_form where(formulario=$formulario and mov_inventario=$mov_inve and subcentrocosto=$subcen and pref='$pref')"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_conse = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_conse[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_conse = false;
+          $ds_conse_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	}
+
+	if(!empty($ds_conse )){
+
+		$obj_consecutivo["mov_dinamico"] = $ds_conse[0][0];
+		$obj_consecutivo["descripcion"] = $ds_conse[0][1];
+		$obj_consecutivo["fuente_contable"] = $ds_conse[0][2];
+		$obj_consecutivo["formulario"] = $formulario;
+		$obj_consecutivo["mov_inventario"] = $mov_inve;
+		$obj_consecutivo["subcentro"] = $subcen;
+
+		if($pref == null){
+			if(!empty($ds_conse[0][2])){
+				 
+      $nm_select = "SELECT consecutivo FROM fuentes_contables WHERE id=".$ds_conse[0][2] ; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_consecutivo = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_consecutivo[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_consecutivo = false;
+          $ds_consecutivo_erro = $this->Db->ErrorMsg();
+      } 
+;
+				$obj_consecutivo["conse_actual"] = (int)$ds_consecutivo[0][0];
+				$obj_consecutivo["estado"] = "ok";
+			}else{
+				$log_errores .= "El movimiento no tiene fuente contable.";
+				$obj_consecutivo["estado"] = "error";
+			}
+		}else{
+			$obj_consecutivo["prefijo"] = $pref;
+			 
+      $nm_select = "SELECT id_pref,consecutivo FROM tipo_formulario_prefijo WHERE(id_formulario=$formulario and subcentro=$subcen and mov_inventario=$mov_inve and prefijo='$pref')"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_consecutivo = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_consecutivo[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_consecutivo = false;
+          $ds_consecutivo_erro = $this->Db->ErrorMsg();
+      } 
+;
+			if(!empty($ds_consecutivo )){
+				$obj_consecutivo["id_pref"] = $ds_consecutivo[0][0];
+				$obj_consecutivo["conse_actual"] = $ds_consecutivo[0][1];
+				$obj_consecutivo["estado"] = "ok";
+			}else{
+				$log_errores .= "No se encontró consecutivo para el prefijo $pref";
+				$obj_consecutivo["estado"] = "error" ;
+			}
+		}
+
+	}else{
+		$log_errores .= "No se encontró movimiento dinámico. para formulario=$formulario, movinve=$mov_inve, subcen=$subcen";
+		$obj_consecutivo["estado"] = "error";
+	}
+
+	if($log_errores != ""){
+		$obj_consecutivo["errores"] = $log_errores;
+	}
+
+	return $obj_consecutivo;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function update_consecutivo($objconse = null){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	
+
+	$realizado = false;
+	if($objconse != null){
+		if($objconse["con_prefijo"] == false){
+			$new_conse = $objconse["conse_actual"] + 1;
+			
+     $nm_select = "UPDATE fuentes_contables SET consecutivo=$new_conse WHERE id=".$objconse["fuente_contable"]; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+		}else{
+			$new_conse = ($objconse["conse_actual"] + 1);
+			
+     $nm_select = "UPDATE tipo_formulario_prefijo SET consecutivo=$new_conse WHERE id_pref=".$objconse["id_pref"]; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+		}
+		$realizado = true;
+	}
+	return $realizado;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function obtener_consecutivo_pref($formulario, $prefijo, $subcen){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	 
+      $nm_select = "SELECT prefijo, consecutivo, (SELECT id_fuente FROM tipo_formulario_maestro WHERE id_formulario=$formulario),mov_inventario,fuente_con FROM tipo_formulario_prefijo WHERE (id_formulario=$formulario and subcentro=$subcen and prefijo='$prefijo')"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $consecutivo_pref = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $consecutivo_pref[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $consecutivo_pref = false;
+          $consecutivo_pref_erro = $this->Db->ErrorMsg();
+      } 
+;
+	if(!empty($consecutivo_pref )){
+		$res_conse["tipo"] = "prefijo";
+		$res_conse["prefijo"] = $consecutivo_pref[0][0];
+		$res_conse["consecutivo"] = $consecutivo_pref[0][1];
+		$res_conse["fuente"] = (!empty($consecutivo_pref[0][4])) ? $consecutivo_pref[0][4] : $consecutivo_pref[0][2];
+		$res_conse["movimiento"] = $consecutivo_pref[0][3];
+	}else{
+		$res_conse = null;
+	}
+	return $res_conse;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function obtener_consecutivo($formulario_lib, $movimiento_lib=0){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$res_conse = [];
+	if($movimiento_lib != 0){
+		 
+      $nm_select = "SELECT prefijo, consecutivo, (SELECT id_fuente FROM tipo_formulario_maestro WHERE id_formulario=$formulario_lib),mov_inventario FROM tipo_formulario_prefijo WHERE (id_formulario=$formulario_lib and mov_inventario=$movimiento_lib)"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $consecutivo_pref = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $consecutivo_pref[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $consecutivo_pref = false;
+          $consecutivo_pref_erro = $this->Db->ErrorMsg();
+      } 
+;
+		if(!empty($consecutivo_pref[0][0])){
+			$res_conse["tipo"] = "prefijo";
+			$res_conse["prefijo"] = $consecutivo_pref[0][0];
+			$res_conse["consecutivo"] = $consecutivo_pref[0][1];
+			$res_conse["fuente"] = $consecutivo_pref[0][2];
+			$res_conse["movimiento"] = $consecutivo_pref[0][3];
+		}
+	}else{
+		 
+      $nm_select = "SELECT (SELECT consecutivo FROM fuentes_contables WHERE id=id_fuente), id_fuente, id_mov FROM tipo_formulario_maestro WHERE id_formulario=$formulario_lib"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $consecutivo = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $consecutivo[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $consecutivo = false;
+          $consecutivo_erro = $this->Db->ErrorMsg();
+      } 
+;
+		if(!empty($consecutivo )){
+			$res_conse["tipo"] = "general";
+			$res_conse["consecutivo"] = $consecutivo[0][0];
+			$res_conse["fuente"] = $consecutivo[0][1];
+			$res_conse["movimiento"] = $consecutivo[0][2];
+		}else{
+			$res_conse = null;
+		}
+	}
+	return $res_conse;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function actualizar_consecutivo($formulario, $tipo, $nuevo_id, $fuente_pref=null){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	if($tipo == "general"){
+		$sql_update = "UPDATE fuentes_contables SET consecutivo = $nuevo_id WHERE id=(SELECT id_fuente FROM tipo_formulario_maestro WHERE id_formulario=$formulario)";
+	}else{
+		$sql_update = "UPDATE tipo_formulario_prefijo SET consecutivo = $nuevo_id WHERE (id_formulario=$formulario and prefijo='$fuente_pref')";
+	}
+	
+     $nm_select = $sql_update; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function imp_consumo_articulo($productoart)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	 
+      $nm_select = "select porcentaje from tabla_otros_impuestos where id = 
+		(select otros_imp_ventas from grupo where idgrupo= 
+		(select grupo from articulo where idarticulo=$productoart))"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_ivart = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_ivart[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_ivart = false;
+          $ds_ivart_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty ($ds_ivart ))	
+	{
+		$outiva=$ds_ivart[0][0];
+	}
+	else
+	{
+		$outiva=0;
+	}
+
+
+	return $outiva;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function get_centro_costo($es_admin, $campo, $value){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	if(empty($es_admin)){
+		return "$campo != 0";
+	}else{
+		return "$campo = $value";
+	}
+
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function insert_traza_serial($cod,$art,$momento,$nomart,$user,$tmov,$centroc,$empres,$numdoc,$texto)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+
+	$insert_table  = 'trazabilidad_seriales';      
+	$insert_fields = array(   
+		'serial' => "'$cod'",
+		'articulo' => "'$art'",
+		'fecha_mov' => "'$momento'",
+		'usuario' => "'$user'",
+		'tipo_mov' => "'$tmov'",
+		'nombre_articulo' => "'$nomart'",
+		'centro_costo' => "'$centroc'",
+		'matriz' => "'$empres'",
+		'documento' => "'$numdoc'",
+		'observacion' => "'$texto'",
+	);
+
+	$insert_sql = 'INSERT INTO ' . $insert_table
+		. ' ('   . implode(', ', array_keys($insert_fields))   . ')'
+		. ' VALUES ('    . implode(', ', array_values($insert_fields)) . ')';
+
+	
+     $nm_select = $insert_sql; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function get_resolucion_x_id($id){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$sql_resol = "SELECT * FROM factura_parametros WHERE id_factp=$id";
+	$result_res = [];
+	 
+      $nm_select = $sql_resol; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_resolid = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_resolid[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_resolid = false;
+          $ds_resolid_erro = $this->Db->ErrorMsg();
+      } 
+;
+	if(!empty($ds_resolid )){
+
+		$conse_actual = $ds_resolid[0][5];
+		$conse_fin = $ds_resolid[0][7];
+		$fecha_act = date("Y-m-d");
+		$fecha_vence = $ds_resolid[0][8];
+
+		$result_res["vencida_fecha"] = ($fecha_act <= $fecha_vence) ? false : true ;
+		$result_res["vencida_conse"] = ($conse_actual >= $conse_fin ) ? true : false ;
+
+		if($result_res["vencida_fecha"] == false && $result_res["vencida_conse"] == false){
+			$result_res["vigente"] = true;
+		}else{
+			$result_res["vigente"] = false;
+		}
+
+		$result_res["conse_actual"] = $conse_actual;
+		$result_res["conse_inicial"] = $ds_resolid[0][6];
+		$result_res["conse_final"] = $ds_resolid[0][7];
+		$result_res["prefijo"] = $ds_resolid[0][2];
+		$result_res["centro_costo"] = $ds_resolid[0][1];
+		$result_res["observacion"] = $ds_resolid[0][9];
+		$result_res["resolucion"] = $ds_resolid[0][3]." de ".$ds_resolid[0][2]." ".$ds_resolid[0][6]." a ".$ds_resolid[0][2]." ".$ds_resolid[0][7];
+
+	}else{
+		$result_res = null;
+	}
+
+	return $result_res;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function actualizar_resolucion($id_resol,$newconse){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	
+     $nm_select = "UPDATE factura_parametros SET consecutivo=$newconse WHERE id_factp=$id_resol"; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function get_resolucion_x_movcc($mov,$centroc){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$sql_resol = "select * from factura_parametros where idcentrocosto=$centroc and movimiento in($mov,99)";
+	$result_res = [];
+	 
+      $nm_select = $sql_resol; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_resolid = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_resolid[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_resolid = false;
+          $ds_resolid_erro = $this->Db->ErrorMsg();
+      } 
+;
+	if(!empty($ds_resolid )){
+
+		$conse_actual = $ds_resolid[0][5];
+		$conse_fin = $ds_resolid[0][7];
+		$fecha_act = date("Y-m-d");
+		$fecha_vence = $ds_resolid[0][8];
+
+		$result_res["vencida_fecha"] = ($fecha_act <= $fecha_vence) ? false : true ;
+		$result_res["vencida_conse"] = ($conse_actual > $conse_fin ) ? true : false ;
+
+		if($result_res["vencida_fecha"] == false && $result_res["vencida_conse"] == false){
+			$result_res["vigente"] = true;
+		}else{
+			$result_res["vigente"] = false;
+		}
+
+		$result_res["conse_actual"] = $conse_actual = $ds_resolid[0][5];
+		$result_res["prefijo"] = $ds_resolid[0][2];
+		$result_res["centro_costo"] = $ds_resolid[0][1];
+		$result_res["observacion"] = $ds_resolid[0][9];
+
+	}else{
+		$result_res = null;
+	}
+
+	return $result_res;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function validar_resolucion($mov,$centrocosto,$idresol=null){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	if($idresol == null){
+		$sql_resol = "select * from factura_parametros where idcentrocosto=$centrocosto and CURDATE()<=fecha_vence and movimiento in #list_in#";
+	}else{
+		$sql_resol = "select * from factura_parametros where idcentrocosto=$centrocosto and CURDATE()<=fecha_vence and movimiento in #list_in# and id_factp <> $idresol";
+	}
+
+	if($mov == 99){
+		$sql_resol = str_replace("#list_in#","(5,6)",$sql_resol);
+	}else{
+		$sql_resol = str_replace("#list_in#","($mov,99)",$sql_resol);
+	}
+
+	 
+      $nm_select = $sql_resol; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_resol = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_resol[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_resol = false;
+          $ds_resol_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty($ds_resol )){
+
+		$pre=$ds_resol[0][2];
+		$consecutivo=$ds_resol[0][5]+1;
+		$final=$ds_resol[0][7];
+		$identifica=$ds_resol[0][0];
+
+		if($consecutivo>$final){
+
+			$response = false;
+
+		}else{
+			$response = true;
+		}
+
+	}else{
+		$response = false;
+	}
+
+	return $response;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function verificar_consecutivo_factura($mov,$centro_c)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      { 
+          $nm_select = "select * from factura_parametros where idcentrocosto=$centro_c and CURDATE()<=fecha_vence and 						movimiento in ($mov,99)"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+      { 
+          $nm_select = "select * from factura_parametros where idcentrocosto=$centro_c and CURDATE()<=fecha_vence and 						movimiento in ($mov,99)"; 
+      }
+      else
+      { 
+          $nm_select = "select * from factura_parametros where idcentrocosto=$centro_c and CURDATE()<=fecha_vence and 						movimiento in ($mov,99)"; 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds = false;
+          $ds_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty($ds ))
+	{
+		$pre=$ds[0][2];
+		$consecutivo=$ds[0][5]+1;
+		$final=$ds[0][7];
+		$identifica=$ds[0][0];
+
+		if($consecutivo>$final)
+		{
+			
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "No exite facturación vigente por consecutivo excedido";
+;
+			if (isset($this->Campos_Mens_erro) && !empty($this->Campos_Mens_erro))
+{
+    $this->Erro->mensagem(__FILE__, __LINE__, "critica", $this->Campos_Mens_erro);
+    exit;
+}
+$pre="";
+			$consecutivo="";
+		}
+
+
+
+	}
+	else
+	{
+		
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "No exite facturación vigente";
+;
+		if (isset($this->Campos_Mens_erro) && !empty($this->Campos_Mens_erro))
+{
+    $this->Erro->mensagem(__FILE__, __LINE__, "critica", $this->Campos_Mens_erro);
+    exit;
+}
+}
+
+	return array ($pre,$consecutivo,$identifica);
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function mov_es_parametro($mov = null,$cc=null){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$response = false;
+	if($mov != null){
+		 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      { 
+          $nm_select = "SELECT * FROM factura_parametros WHERE (movimiento in($mov,99) and idcentrocosto=$cc)"; 
+      }
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+      { 
+          $nm_select = "SELECT * FROM factura_parametros WHERE (movimiento in($mov,99) and idcentrocosto=$cc)"; 
+      }
+      else
+      { 
+          $nm_select = "SELECT * FROM factura_parametros WHERE (movimiento in($mov,99) and idcentrocosto=$cc)"; 
+      }
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_valido = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_valido[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_valido = false;
+          $ds_valido_erro = $this->Db->ErrorMsg();
+      } 
+;
+		if(!empty($ds_valido )){
+			$response = true;
+		}
+	}
+	return $response;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function verificar_existencia_articulo($art_pro,$centro_verifica)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	 
+      $nm_select = "SELECT COALESCE(sum(cantidad),0),(select nombre from articulo where idarticulo=$art_pro) FROM 
+			existencia_x_cc where articulos =$art_pro and centro_costo=	$centro_verifica and tipo_contabilidad=1"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsverifica = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsverifica[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsverifica = false;
+          $dsverifica_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	$total_verifica = $dsverifica[0][0];
+	$nom_verifica= $dsverifica[0][1];
+	$resultado_ex = array($total_verifica,$nom_verifica);
+
+	return $resultado_ex;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function actualizar_precio_venta($idproducto,$centro)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	$costo_p=$this->buscar_costo_promedio($idproducto,$centro,1); 
+
+	 
+      $nm_select = "select utilidad,id,automatico from lista_precios_venta where id_articulo=$idproducto and centro_costo=$centro"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsutil = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[2] = str_replace(',', '.', $rx->fields[2]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 $rx->fields[2] = (strpos(strtolower($rx->fields[2]), "e")) ? (float)$rx->fields[2] : $rx->fields[2];
+                 $rx->fields[2] = (string)$rx->fields[2];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsutil[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsutil = false;
+          $dsutil_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	$auto=$dsutil[0][2];
+
+	if($auto==1)
+	{
+
+		if(!empty ($dsutil ))
+		{
+			$util=$dsutil[0][0];
+			$identifica=$dsutil[0][1];
+
+			$porcentaje_iva=$this->iva_articulo($idproducto,'iva_grupo');
+
+			$valor_utilidad=round(($costo_p*$util)/100); 
+
+			$valor_iva=round((($valor_utilidad+$costo_p)*$porcentaje_iva)/100);
+
+			$valor_venta=round($costo_p+$valor_utilidad+$valor_iva); 
+
+			
+     $nm_select = "UPDATE lista_precios_venta SET valor_venta= $valor_venta  WHERE id = $identifica"; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+
+		}
+
+		else
+		{
+			$util=0;
+
+			$porcentaje_iva=$this->iva_articulo($idproducto,'iva_grupo');
+
+			$valor_utilidad=0;
+
+			$valor_iva=round((($valor_utilidad+$costo_p)*$porcentaje_iva)/100);
+
+			$costo_mas_iva=$costo_p+$valor_iva;
+
+			$valor_venta=round($costo_p+$valor_utilidad+$valor_iva); 
+
+
+			$insert_table  = 'lista_precios_venta';      
+			$insert_fields = array(   
+				'id_articulo' => "'$idproducto'", 	
+				'centro_costo' => "'$centro '",
+				'utilidad' => "'$util'",
+				'valor_venta' => "'$valor_venta'",
+			);
+
+			$insert_sql = 'INSERT INTO ' . $insert_table
+				. ' ('   . implode(', ', array_keys($insert_fields))   . ')'
+				. ' VALUES ('    . implode(', ', array_values($insert_fields)) . ')';
+
+			
+     $nm_select = $insert_sql; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+
+		}
+
+	}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function calc_impuestos($rx_imp,$valor_base,$tipo,$base_iva,$base_reteica)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	 
+      $nm_select = "select * from tipo_cuenta where id_t=$tipo"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dstipocuenta = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[2] = str_replace(',', '.', $rx->fields[2]);
+                 $rx->fields[3] = str_replace(',', '.', $rx->fields[3]);
+                 $rx->fields[4] = str_replace(',', '.', $rx->fields[4]);
+                 $rx->fields[5] = str_replace(',', '.', $rx->fields[5]);
+                 $rx->fields[6] = str_replace(',', '.', $rx->fields[6]);
+                 $rx->fields[7] = str_replace(',', '.', $rx->fields[7]);
+                 $rx->fields[8] = str_replace(',', '.', $rx->fields[8]);
+                 $rx->fields[9] = str_replace(',', '.', $rx->fields[9]);
+                 $rx->fields[10] = str_replace(',', '.', $rx->fields[10]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[2] = (strpos(strtolower($rx->fields[2]), "e")) ? (float)$rx->fields[2] : $rx->fields[2];
+                 $rx->fields[2] = (string)$rx->fields[2];
+                 $rx->fields[3] = (strpos(strtolower($rx->fields[3]), "e")) ? (float)$rx->fields[3] : $rx->fields[3];
+                 $rx->fields[3] = (string)$rx->fields[3];
+                 $rx->fields[4] = (strpos(strtolower($rx->fields[4]), "e")) ? (float)$rx->fields[4] : $rx->fields[4];
+                 $rx->fields[4] = (string)$rx->fields[4];
+                 $rx->fields[5] = (strpos(strtolower($rx->fields[5]), "e")) ? (float)$rx->fields[5] : $rx->fields[5];
+                 $rx->fields[5] = (string)$rx->fields[5];
+                 $rx->fields[6] = (strpos(strtolower($rx->fields[6]), "e")) ? (float)$rx->fields[6] : $rx->fields[6];
+                 $rx->fields[6] = (string)$rx->fields[6];
+                 $rx->fields[7] = (strpos(strtolower($rx->fields[7]), "e")) ? (float)$rx->fields[7] : $rx->fields[7];
+                 $rx->fields[7] = (string)$rx->fields[7];
+                 $rx->fields[8] = (strpos(strtolower($rx->fields[8]), "e")) ? (float)$rx->fields[8] : $rx->fields[8];
+                 $rx->fields[8] = (string)$rx->fields[8];
+                 $rx->fields[9] = (strpos(strtolower($rx->fields[9]), "e")) ? (float)$rx->fields[9] : $rx->fields[9];
+                 $rx->fields[9] = (string)$rx->fields[9];
+                 $rx->fields[10] = (strpos(strtolower($rx->fields[10]), "e")) ? (float)$rx->fields[10] : $rx->fields[10];
+                 $rx->fields[10] = (string)$rx->fields[10];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dstipocuenta[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dstipocuenta = false;
+          $dstipocuenta_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	$id_reteiva=$dstipocuenta[0][3];
+	if($id_reteiva > 0){
+		 
+      $nm_select = "select porcentaje,base from tipo_retenciones where id =$id_reteiva"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_retiva = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_retiva[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_retiva = false;
+          $ds_retiva_erro = $this->Db->ErrorMsg();
+      } 
+;
+		$ret_ivapor=$ds_retiva[0][0];
+		$ret_baseiva=$ds_retiva[0][1];
+	}
+	else
+	{
+		$ret_ivapor=0;
+	}
+
+	$id_rete=$dstipocuenta[0][4];
+	 
+      $nm_select = "select porcentaje,base from tipo_retenciones where id =$id_rete"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_ret = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_ret[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_ret = false;
+          $ds_ret_erro = $this->Db->ErrorMsg();
+      } 
+;
+	$ret_por=$ds_ret[0][0];
+	$ret_base=$ds_ret[0][1];
+
+	$id_reteica=$dstipocuenta[0][5];
+	if( $id_reteica > 0){
+		 
+      $nm_select = "select porcentaje,base from tipo_retenciones where id =$id_reteica"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_retica = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[1] = str_replace(',', '.', $rx->fields[1]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 $rx->fields[1] = (strpos(strtolower($rx->fields[1]), "e")) ? (float)$rx->fields[1] : $rx->fields[1];
+                 $rx->fields[1] = (string)$rx->fields[1];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_retica[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_retica = false;
+          $ds_retica_erro = $this->Db->ErrorMsg();
+      } 
+;
+		$ret_icapor=$ds_retica[0][0];
+		$ret_baseica=$ds_retica[0][1];
+	}
+	else{
+		$ret_icapor=0;
+	}
+
+	$tot_concep=$dstipocuenta[0][9];
+
+
+	if($rx_imp==3)
+	{
+
+		if($valor_base>=$ret_baseiva)
+		{							
+			$riva=($base_iva*$ret_ivapor)/100;
+
+
+		}
+
+	}
+
+
+	if($rx_imp==4)
+	{
+		if($valor_base>=$ret_base)
+		{							
+			$rfuente=($valor_base*$ret_por)/100;
+
+		}
+	}
+
+
+	if($rx_imp==5)
+	{
+		if($base_reteica>=$ret_baseica)
+		{							
+			$rica=($base_reteica*$ret_icapor)/100;
+
+		}
+
+	}
+
+
+
+	return array($riva,$rica,$rfuente,$tot_concep);
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function debito_credito($tipodc,$valor_func)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	$valor_deb=0;
+	$valor_cre=0;
+	if($tipodc==1)
+	{
+		$valor_deb=$valor_func;
+		$valor_cre=0;
+	}
+	else
+	{
+		$valor_deb=0;
+		$valor_cre=$valor_func;
+	}
+	return array($valor_deb,$valor_cre);		
+
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function buscar_costo_promedio($articulo1,$centro,$librocp)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	 
+      $nm_select = "SELECT IF(($librocp = 1),costoprom,costoprom_niif) FROM exist_cc_consolidado WHERE articulo=$articulo1 and 
+	centro_costo=$centro LIMIT 1"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds = false;
+          $ds_erro = $this->Db->ErrorMsg();
+      } 
+;
+	
+
+	$costo_p= (!empty($ds ) && !empty($ds[0][0])) ? $ds[0][0] : 0 ;
+
+	return $costo_p;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function insertar_agenda($titulo,$descripcion,$f_inicio,$f_final,$autor,$usu,$recurrencia,$periodo,$tipo)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     	
+
+
+	$insert_table1  = 'calendar';      
+	$insert_fields1 = array(   
+		'title' => "'$titulo'",
+		'description' => "'$descripcion'",
+		'start_date' => "'$f_inicio'",
+		'end_date' => "'$f_final'",
+		'autor' => "'$autor'",
+		'usuario' => "'$usu'",	
+		'recurrence' => "'$recurrencia'",
+		'period' => "'$periodo'",
+		'tipo' => "'$tipo'",
+	);
+
+	$insert_sql1 = 'INSERT INTO ' . $insert_table1
+		. ' ('   . implode(', ', array_keys($insert_fields1))   . ')'
+		. ' VALUES ('    . implode(', ', array_values($insert_fields1)) . ')';
+
+	
+     $nm_select = $insert_sql1; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function iva_articulo($productoart,$iva_tipo)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	
+	 
+      $nm_select = "select porcentaje from tabla_iva where id = 
+		(select $iva_tipo from grupo where idgrupo= 
+		(select grupo from articulo where idarticulo=$productoart))"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $ds_ivart = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $ds_ivart[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $ds_ivart = false;
+          $ds_ivart_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty ($ds_ivart ))	
+	{
+		$outiva=$ds_ivart[0][0];
+	}
+	else
+	{
+		$outiva=0;
+	}
+
+
+	return $outiva;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function insertar_asiento_contable($fecha_as,$cuenta_cont_as,$detalle_as,$valor_debito_as,$valor_credito_as,$centro_as,$tercero_as,$id_movimiento_as,$f_contable_as,$tipomov_as,$tipopuc_as,$subcentro_as,$tipo_as=NULL,$identificacion_as=NULL,$ivapor_as=NULL,$retepor=NULL,
+								   $por_ret_ica=NULL,$por_ret_iva=NULL,$por_ret_cree=NULL,$por_ica_ing=NULL,$bases_as=NULL)
+
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+if (!isset($_SESSION['usr_login'])) {$_SESSION['usr_login'] = "";}
+if (!isset($this->sc_temp_usr_login)) {$this->sc_temp_usr_login = (isset($_SESSION['usr_login'])) ? $_SESSION['usr_login'] : "";}
+                                                                                                     
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+
+	if($tipo_as==NULL){	
+
+		 
+      $nm_select = "SELECT `id_puc` FROM `puc` WHERE concat(TRIM(`cuenta_cmp`),`cuenta`) =$cuenta_cont_as"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsctaas = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsctaas[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsctaas = false;
+          $dsctaas_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+		if(!empty ($dsctaas )){
+			$id_puccta=$dsctaas[0][0];
+		}else{
+			$id_puccta=0;}
+
+		$insert_table_as  = 'asientos';      
+		$insert_fields_as = array(   
+			'fecha_asiento' => "'$fecha_as'",
+			'cuenta' => "'$cuenta_cont_as'",
+			'observacion' => "'$detalle_as'",
+			'debito' => "'$valor_debito_as'",
+			'credito' => "'$valor_credito_as'",
+			'centro_costo' => "'$centro_as'",
+			'tercero' => "'$tercero_as'",
+			'consecutivo_tipo_mov' => "'$id_movimiento_as'",
+			'tipo_movimiento' => "'$tipomov_as'",
+			'fuente_contable' => "'$f_contable_as'",
+			'tipo_puc' => "'$tipopuc_as'",
+			'subcentro' => "'$subcentro_as'",
+			'usuario' => "'$this->sc_temp_usr_login'",
+			'valor_iva' => "'$ivapor_as'",
+			'valor_rete' => "'$retepor'",
+			'por_reteica' => "'$por_ret_ica'",
+			'por_reteiva' => "'$por_ret_iva'",
+			'por_cree' => "'$por_ret_cree'",
+			'por_ica' => "'$por_ica_ing'",
+			'bases' => "'$bases_as'",
+			'idpuccta' => "'$id_puccta'", 
+
+		);
+
+
+		$insert_sql_as = 'INSERT INTO ' . $insert_table_as
+			. ' ('   . implode(', ', array_keys($insert_fields_as))   . ')'
+			. ' VALUES ('    . implode(', ', array_values($insert_fields_as)) . ')';
+
+		
+     $nm_select = $insert_sql_as; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+	}
+	else{
+		$insert_table_det  = 'asientos_detalles_formularios';      
+		$insert_fields_det = array(   
+			'maestro_asi' => "'$identificacion_as'",
+			'idformulario_asi' => "'$tipomov_as'",	
+			'cuenta_asi' => "'$cuenta_cont_as'",
+			'debito_asi' => "'$valor_debito_as'",
+			'credito_asi' => "'$valor_credito_as'",
+
+		);
+
+
+		$insert_sql_det = 'INSERT INTO ' . $insert_table_det
+			. ' ('   . implode(', ', array_keys($insert_fields_det))   . ')'
+			. ' VALUES ('    . implode(', ', array_values($insert_fields_det)) . ')';
+
+		
+     $nm_select = $insert_sql_det; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+
+	}
+if (isset($this->sc_temp_usr_login)) {$_SESSION['usr_login'] = $this->sc_temp_usr_login;}
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function digito_verificacion($nit)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+	$long = strlen($nit)-1;
+	$digitos = str_split($nit);
+	$numerador =0;
+	$divisor = 11;
+	$primo[0]=3;
+	$primo[1]=7;
+	$primo[2]=13;
+	$primo[3]=17;
+	$primo[4]=19;
+	$primo[5]=23;
+	$primo[6]=29;
+	$primo[7]=37;
+	$primo[8]=41;
+	$primo[9]=43;
+	$primo[10]=47;
+	$primo[11]=53;
+	$primo[12]=59;
+	$primo[13]=67;
+	$primo[14]=71;
+
+
+	for ($t=$long;$t>=0;$t--)
+	{
+		$indi = $long-$t;
+		$numerador = $numerador + ($digitos[$t]*$primo[$indi]);
+	}
+
+	$residuo = $numerador % $divisor;
+
+	if ($residuo == 0)
+	{
+		$digitover = 0;
+	}
+	else
+	{
+		if ($residuo == 1)
+		{
+			$digitover = 1;
+		}
+		else
+		{
+			$digitover = ($divisor - $residuo);
+		}
+	}
+
+
+
+	return $digitover;
+
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function enviar_lista_correo($asunto,$mensaje,$lista,$correo_usu,$archivo=null){
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                     
+
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	 
+      $nm_select = "select * from smtpcorreo"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsmtp = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 $rx->fields[0] = str_replace(',', '.', $rx->fields[0]);
+                 $rx->fields[0] = (strpos(strtolower($rx->fields[0]), "e")) ? (float)$rx->fields[0] : $rx->fields[0];
+                 $rx->fields[0] = (string)$rx->fields[0];
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsmtp[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsmtp = false;
+          $dsmtp_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+	if(!empty($dsmtp )){
+
+		 
+      $nm_select = "select email from sec_users where login ='$correo_usu'"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $dsmail = array();
+      if ($rx = $this->Db->Execute($nm_select)) 
+      { 
+          $y = 0; 
+          $nm_count = $rx->FieldCount();
+          while (!$rx->EOF)
+          { 
+                 for ($x = 0; $x < $nm_count; $x++)
+                 { 
+                        $dsmail[$y] [$x] = $rx->fields[$x];
+                 }
+                 $y++; 
+                 $rx->MoveNext();
+          } 
+          $rx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $dsmail = false;
+          $dsmail_erro = $this->Db->ErrorMsg();
+      } 
+;
+
+
+		$mail_smtp_server    =  $dsmtp[0][1];
+		$mail_smtp_user      =  $dsmtp[0][2];
+		$mail_smtp_pass      =  $dsmtp[0][3];
+		$mail_from           =  $dsmtp[0][4];
+		$mail_to             =  $dsmail[0][0];
+		$mail_subject		= $asunto;
+		$mail_message        = $mensaje; 
+		$mail_format         = 'H';                       
+		$mail_copies         = $lista[0];                        
+		$mail_tp_copies      = 'BCC';                        
+		$mail_port           = $dsmtp[0][6];
+		$mail_tp_connection  = 'S';                       
+
+		if($archivo !== null){
+			$mail_attachments 		= array($archivo );                  
+			    include_once($this->Ini->path_third . "/swift/swift_required.php");
+    $sc_mail_port     = "$mail_port";
+    $sc_mail_tp_port  = "$mail_tp_connection";
+    $sc_mail_tp_mens  = "$mail_format";
+    $sc_mail_tp_copy  = "$mail_tp_copies";
+    $sc_mail_count = 0;
+    $sc_mail_erro  = "";
+    $sc_mail_ok    = true;
+    if ($sc_mail_tp_port == "S" || $sc_mail_tp_port == "Y")
+    {
+        $sc_mail_port = !empty($sc_mail_port) ? $sc_mail_port : 465;
+        $Con_Mail = Swift_SmtpTransport::newInstance($mail_smtp_server, $sc_mail_port, 'ssl');
+    }
+    elseif ($sc_mail_tp_port == "T")
+    {
+        $sc_mail_port = !empty($sc_mail_port) ? $sc_mail_port : 587;
+        $Con_Mail = Swift_SmtpTransport::newInstance($mail_smtp_server, $sc_mail_port, 'tls');
+    }
+    else
+    {
+        $sc_mail_port = !empty($sc_mail_port) ? $sc_mail_port : 25;
+        $Con_Mail = Swift_SmtpTransport::newInstance($mail_smtp_server, $sc_mail_port);
+    }
+    $Con_Mail->setUsername($mail_smtp_user);
+    $Con_Mail->setpassword($mail_smtp_pass);
+    $Send_Mail = Swift_Mailer::newInstance($Con_Mail);
+    if ($sc_mail_tp_mens == "H")
+    {
+        $Mens_Mail = Swift_Message::newInstance($mail_subject)->setBody($mail_message)->setContentType("text/html");
+    }
+    else
+    {
+        $Mens_Mail = Swift_Message::newInstance($mail_subject)->setBody($mail_message);
+    }
+    if (!empty($_SESSION['scriptcase']['charset']))
+    {
+        $Mens_Mail->setCharset($_SESSION['scriptcase']['charset']);
+    }
+    $Temp_mail = $mail_attachments;
+    if (!is_array($Temp_mail))
+    {
+        $Temp_mail = explode(";", $mail_attachments);
+    }
+    foreach ($Temp_mail as $NM_dest)
+    {
+        if (!empty($NM_dest))
+        {
+            $Mens_Mail->attach(Swift_Attachment::fromPath($NM_dest));
+        }
+    }
+    $Temp_mail = $mail_to;
+    if (!is_array($Temp_mail))
+    {
+        $Temp_mail = explode(";", $mail_to);
+    }
+    foreach ($Temp_mail as $NM_dest)
+    {
+        if (!empty($NM_dest))
+        {
+            $Arr_addr = SC_Mail_Address($NM_dest);
+            $Mens_Mail->addTo($Arr_addr[0], $Arr_addr[1]);
+        }
+    }
+    $Temp_mail = $mail_copies;
+    if (!is_array($Temp_mail))
+    {
+        $Temp_mail = explode(";", $mail_copies);
+    }
+    foreach ($Temp_mail as $NM_dest)
+    {
+        if (!empty($NM_dest))
+        {
+            $Arr_addr = SC_Mail_Address($NM_dest);
+            if (strtoupper(substr($sc_mail_tp_copy, 0, 2)) == "CC")
+            {
+                $Mens_Mail->addCc($Arr_addr[0], $Arr_addr[1]);
+            }
+            else
+            {
+                $Mens_Mail->addBcc($Arr_addr[0], $Arr_addr[1]);
+            }
+        }
+    }
+    $Arr_addr = SC_Mail_Address($mail_from);
+    $Err_mail = array();
+    $sc_mail_count = $Send_Mail->send($Mens_Mail->setFrom($Arr_addr[0], $Arr_addr[1]), $Err_mail);
+    if (!empty($Err_mail))
+    {
+        $sc_mail_erro = $Err_mail;
+        $sc_mail_ok   = false;
+    }
+;
+
+		}else{
+			    include_once($this->Ini->path_third . "/swift/swift_required.php");
+    $sc_mail_port     = "$mail_port";
+    $sc_mail_tp_port  = "$mail_tp_connection";
+    $sc_mail_tp_mens  = "$mail_format";
+    $sc_mail_tp_copy  = "$mail_tp_copies";
+    $sc_mail_count = 0;
+    $sc_mail_erro  = "";
+    $sc_mail_ok    = true;
+    if ($sc_mail_tp_port == "S" || $sc_mail_tp_port == "Y")
+    {
+        $sc_mail_port = !empty($sc_mail_port) ? $sc_mail_port : 465;
+        $Con_Mail = Swift_SmtpTransport::newInstance($mail_smtp_server, $sc_mail_port, 'ssl');
+    }
+    elseif ($sc_mail_tp_port == "T")
+    {
+        $sc_mail_port = !empty($sc_mail_port) ? $sc_mail_port : 587;
+        $Con_Mail = Swift_SmtpTransport::newInstance($mail_smtp_server, $sc_mail_port, 'tls');
+    }
+    else
+    {
+        $sc_mail_port = !empty($sc_mail_port) ? $sc_mail_port : 25;
+        $Con_Mail = Swift_SmtpTransport::newInstance($mail_smtp_server, $sc_mail_port);
+    }
+    $Con_Mail->setUsername($mail_smtp_user);
+    $Con_Mail->setpassword($mail_smtp_pass);
+    $Send_Mail = Swift_Mailer::newInstance($Con_Mail);
+    if ($sc_mail_tp_mens == "H")
+    {
+        $Mens_Mail = Swift_Message::newInstance($mail_subject)->setBody($mail_message)->setContentType("text/html");
+    }
+    else
+    {
+        $Mens_Mail = Swift_Message::newInstance($mail_subject)->setBody($mail_message);
+    }
+    if (!empty($_SESSION['scriptcase']['charset']))
+    {
+        $Mens_Mail->setCharset($_SESSION['scriptcase']['charset']);
+    }
+    $Temp_mail = $mail_to;
+    if (!is_array($Temp_mail))
+    {
+        $Temp_mail = explode(";", $mail_to);
+    }
+    foreach ($Temp_mail as $NM_dest)
+    {
+        if (!empty($NM_dest))
+        {
+            $Arr_addr = SC_Mail_Address($NM_dest);
+            $Mens_Mail->addTo($Arr_addr[0], $Arr_addr[1]);
+        }
+    }
+    $Temp_mail = $mail_copies;
+    if (!is_array($Temp_mail))
+    {
+        $Temp_mail = explode(";", $mail_copies);
+    }
+    foreach ($Temp_mail as $NM_dest)
+    {
+        if (!empty($NM_dest))
+        {
+            $Arr_addr = SC_Mail_Address($NM_dest);
+            if (strtoupper(substr($sc_mail_tp_copy, 0, 2)) == "CC")
+            {
+                $Mens_Mail->addCc($Arr_addr[0], $Arr_addr[1]);
+            }
+            else
+            {
+                $Mens_Mail->addBcc($Arr_addr[0], $Arr_addr[1]);
+            }
+        }
+    }
+    $Arr_addr = SC_Mail_Address($mail_from);
+    $Err_mail = array();
+    $sc_mail_count = $Send_Mail->send($Mens_Mail->setFrom($Arr_addr[0], $Arr_addr[1]), $Err_mail);
+    if (!empty($Err_mail))
+    {
+        $sc_mail_erro = $Err_mail;
+        $sc_mail_ok   = false;
+    }
+;
+		}
+
+
+		if ($sc_mail_ok ){
+			$resultado=1;
+		}else{
+			
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= $sc_mail_erro ;
+;
+			$resultado=0;	
+		}
+	}
+	else{
+		
+ if (!isset($this->Campos_Mens_erro)){$this->Campos_Mens_erro = "";}
+ if (!empty($this->Campos_Mens_erro)){$this->Campos_Mens_erro .= "<br>";}$this->Campos_Mens_erro .= "No existen los parametros de correo del sistema";
+;
+		if (isset($this->Campos_Mens_erro) && !empty($this->Campos_Mens_erro))
+{
+    $this->Erro->mensagem(__FILE__, __LINE__, "critica", $this->Campos_Mens_erro);
+    exit;
+}
+}
+	return $resultado;
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function numtoletras($xcifra,$sing='PESO',$plural='PESOS')
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                      
+	$xarray = array(0 => "Cero",
+					1 => "UN", "DOS", "TRES", "CUATRO", "CINCO", "SEIS", "SIETE", "OCHO", "NUEVE", 
+					"DIEZ", "ONCE", "DOCE", "TRECE", "CATORCE", "QUINCE", "DIECISEIS", "DIECISIETE", "DIECIOCHO", "DIECINUEVE", 
+					"VEINTI", 30 => "TREINTA", 40 => "CUARENTA", 50 => "CINCUENTA", 60 => "SESENTA", 70 => "SETENTA", 80 => "OCHENTA", 90 => "NOVENTA", 
+					100 => "CIENTO", 200 => "DOSCIENTOS", 300 => "TRESCIENTOS", 400 => "CUATROCIENTOS", 500 => "QUINIENTOS", 600 => "SEISCIENTOS", 700 => "SETECIENTOS", 800 => "OCHOCIENTOS", 900 => "NOVECIENTOS"
+				   );
+	$xcifra = trim($xcifra);
+	$xlength = strlen($xcifra);
+	$xpos_punto = strpos($xcifra, ".");
+	$xaux_int = $xcifra;
+	$xdecimales = "00";
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+	if (!($xpos_punto === false))
+	{
+		if ($xpos_punto == 0)
+		{
+			$xcifra = "0".$xcifra;
+			$xpos_punto = strpos($xcifra, ".");
+		}
+		$xaux_int = substr($xcifra, 0, $xpos_punto); 
+		$xdecimales = substr($xcifra."00", $xpos_punto + 1, 2); 
+	}
+
+	$XAUX = str_pad($xaux_int, 18, " ", STR_PAD_LEFT); 
+	$xcadena = "";
+	for($xz = 0; $xz < 3; $xz++)
+	{
+		$xaux = substr($XAUX, $xz * 6, 6);
+		$xi = 0; $xlimite = 6; 
+		$xexit = true; 
+		while ($xexit)
+		{
+			if ($xi == $xlimite) 
+			{
+				break; 
+			}
+
+			$x3digitos = ($xlimite - $xi) * -1; 
+			$xaux = substr($xaux, $x3digitos, abs($x3digitos)); 
+			for ($xy = 1; $xy < 4; $xy++) 
+			{
+				switch ($xy) 
+				{
+					case 1: 
+					if (substr($xaux, 0, 3) < 100) 
+					{
+					}
+					else
+					{
+						$xseek = $xarray[substr($xaux, 0, 3)]; 
+						if ($xseek)
+						{
+							$xsub =$this->subfijo($xaux); 
+							if (substr($xaux, 0, 3) == 100) 
+								$xcadena = " ".$xcadena." CIEN ".$xsub;
+							else
+								$xcadena = " ".$xcadena." ".$xseek." ".$xsub;
+							$xy = 3; 
+						}
+						else 
+						{
+							$xseek = $xarray[substr($xaux, 0, 1) * 100]; 
+							$xcadena = " ".$xcadena." ".$xseek;
+						} 
+					} 
+					break;
+					case 2: 
+					if (substr($xaux, 1, 2) < 10)
+					{
+					}
+					else
+					{
+						$xseek = $xarray[substr($xaux, 1, 2)];
+						if ($xseek)
+						{
+							$xsub =$this->subfijo($xaux);
+							if (substr($xaux, 1, 2) == 20)
+								$xcadena = " ".$xcadena." VEINTE ".$xsub;
+							else
+								$xcadena = " ".$xcadena." ".$xseek." ".$xsub;
+							$xy = 3;
+						}
+						else
+						{
+							$xseek = $xarray[substr($xaux, 1, 1) * 10];
+							if (substr($xaux, 1, 1) * 10 == 20)
+								$xcadena = " ".$xcadena." ".$xseek;
+							else 
+								$xcadena = " ".$xcadena." ".$xseek." Y ";
+						} 
+					} 
+					break;
+					case 3: 
+					if (substr($xaux, 2, 1) < 1) 
+					{
+					}
+					else
+					{
+						$xseek = $xarray[substr($xaux, 2, 1)]; 
+						$xsub =$this->subfijo($xaux);
+						$xcadena = " ".$xcadena." ".$xseek." ".$xsub;
+					} 
+					break;
+				} 
+			} 
+			$xi = $xi + 3;
+		} 
+		$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';
+		if (substr(trim($xcadena), -5, 5) == "ILLON") 
+			$xcadena.= " DE";
+
+		if (substr(trim($xcadena), -7, 7) == "ILLONES") 
+			$xcadena.= " DE";
+
+		if (trim($xaux) != "")
+		{
+			switch ($xz)
+			{
+				case 0:
+				if (trim(substr($XAUX, $xz * 6, 6)) == "1")
+					$xcadena.= "UN BILLON ";
+				else
+					$xcadena.= " BILLONES ";
+				break;
+				case 1:
+				if (trim(substr($XAUX, $xz * 6, 6)) == "1")
+					$xcadena.= "UN MILLON ";
+				else
+					$xcadena.= " MILLONES ";
+				break;
+				case 2:
+				if ($xcifra < 1 )
+				{
+					$xcadena = "CERO $plural ";
+				}
+				if ($xcifra >= 1 && $xcifra < 2)
+				{
+					$xcadena = "UN $sing ";
+				}
+				if ($xcifra >= 2)
+				{
+					$xcadena.= " $plural "; 
+				}
+				break;
+			} 
+		} 
+
+		$xcadena = str_replace("VEINTI ", "VEINTI", $xcadena); 
+		$xcadena = str_replace(" ", " ", $xcadena); 
+		$xcadena = str_replace("UN UN", "UN", $xcadena); 
+		$xcadena = str_replace(" ", " ", $xcadena); 
+		$xcadena = str_replace("BILLON DE MILLONES", "BILLON DE", $xcadena); 
+		$xcadena = str_replace("BILLONES DE MILLONES", "BILLONES DE", $xcadena); 
+		$xcadena = str_replace("DE UN", "UN", $xcadena); 
+	} 
+	return trim($xcadena);
+
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+function subfijo($xx)
+{
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'on';
+                                                                                                      
+	$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro']='off';	
+	$xx = trim($xx);
+	$xstrlen = strlen($xx);
+	if ($xstrlen == 1 || $xstrlen == 2 || $xstrlen == 3)
+		$xsub = "";
+	if ($xstrlen == 4 || $xstrlen == 5 || $xstrlen == 6)
+		$xsub = "MIL";
+	return $xsub;
+
+$_SESSION['scriptcase']['devs_en_tramite2']['contr_erro'] = 'off';
+}
+}
+
+?>

@@ -1,0 +1,18 @@
+.css_id__label {text-align:;}
+.css_id__line {text-align:left;}
+.css_id__obj {text-align:left;}
+.css_titulo__label { }
+.css_titulo__line {font-weight:bold;}
+.css_titulo__obj {font-weight:bold;width:300px;}
+.css_siglas__label { }
+.css_siglas__line { }
+.css_siglas__obj { }
+.css_periodicidad__label {text-align:right;}
+.css_periodicidad__line {text-align:right;}
+.css_periodicidad__obj {text-align:right;}
+.css_flota_taller_sistema_id__label { }
+.css_flota_taller_sistema_id__line {text-align:left;}
+.css_flota_taller_sistema_id__obj {text-align:left;width:250px;}
+.css_flota_taller_tipo_mantenimiento_id__label {text-align:left;}
+.css_flota_taller_tipo_mantenimiento_id__line {text-align:left;}
+.css_flota_taller_tipo_mantenimiento_id__obj {text-align:left;width:230px;}

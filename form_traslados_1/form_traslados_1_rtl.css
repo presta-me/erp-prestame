@@ -1,0 +1,51 @@
+.css_cod_label { }
+.css_cod_line { }
+.css_cod_obj {background-color:#DFDFDF;}
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {background-color:#DFDFDF;}
+.css_tipo_label { }
+.css_tipo_line {text-align:left;}
+.css_tipo_obj {text-align:left;}
+.css_user_autorizo_label { }
+.css_user_autorizo_line { }
+.css_user_autorizo_obj { }
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;}
+.css_subcentro_destinosol_label { }
+.css_subcentro_destinosol_line {text-align:left;}
+.css_subcentro_destinosol_obj {text-align:left;}
+.css_observ_label { }
+.css_observ_line { }
+.css_observ_obj { }
+.css_consecutivo_inter_label { }
+.css_consecutivo_inter_line { }
+.css_consecutivo_inter_obj { }
+.css_valor_total_label { }
+.css_valor_total_line {font-size:16px;color:#0000FF;font-weight:bold;text-align:right;}
+.css_valor_total_obj {background-color:#DFDFDF;text-align:right;}
+.css_boton_insetar_label { }
+.css_boton_insetar_line { }
+.css_boton_insetar_obj { }
+.css_cantidades_label { }
+.css_cantidades_line { }
+.css_cantidades_obj { }
+.css_det_label { }
+.css_det_line { }
+.css_det_obj { }
+.css_prod_label { }
+.css_prod_line { }
+.css_prod_obj { }
+.css_virtual_codigo_label { }
+.css_virtual_codigo_line { }
+.css_virtual_codigo_obj { }
+.css_virtual_und_label { }
+.css_virtual_und_line { }
+.css_virtual_und_obj { }
+.css_vir_atributo_id_label { }
+.css_vir_atributo_id_line { }
+.css_vir_atributo_id_obj { }
+.css_cantidad_trasladada_label { }
+.css_cantidad_trasladada_line {font-size:16px;color:#0000FF;font-weight:bold;text-align:right;}
+.css_cantidad_trasladada_obj {background-color:#DFDFDF;text-align:right;}

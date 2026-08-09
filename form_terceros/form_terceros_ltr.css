@@ -1,0 +1,45 @@
+.css_idtipo_identificacion_label { }
+.css_idtipo_identificacion_line { }
+.css_idtipo_identificacion_obj {text-align:left;width:300px;}
+.css_identificacion_label { }
+.css_identificacion_line { }
+.css_identificacion_obj {width:300px;}
+.css_razonsocial_label { }
+.css_razonsocial_line { }
+.css_razonsocial_obj {width:300px;}
+.css_primer_nombre_label { }
+.css_primer_nombre_line { }
+.css_primer_nombre_obj {width:300px;}
+.css_segundo_nombre_label { }
+.css_segundo_nombre_line { }
+.css_segundo_nombre_obj {width:300px;}
+.css_primer_apellido_label { }
+.css_primer_apellido_line { }
+.css_primer_apellido_obj {width:300px;}
+.css_segun_apellido_label { }
+.css_segun_apellido_line { }
+.css_segun_apellido_obj {width:300px;}
+.css_direccion_label { }
+.css_direccion_line { }
+.css_direccion_obj {width:300px;}
+.css_celular_label { }
+.css_celular_line { }
+.css_celular_obj {width:300px;}
+.css_email_label { }
+.css_email_line { }
+.css_email_obj {width:300px;}
+.css_digito_verifica_label {font-size:14px;font-weight:bold;text-align:right;}
+.css_digito_verifica_line { }
+.css_digito_verifica_obj {text-align:center;}
+.css_pais_label { }
+.css_pais_line {text-align:left;}
+.css_pais_obj {text-align:left;width:300px;}
+.css_departamento_label { }
+.css_departamento_line {text-align:left;width:300px;}
+.css_departamento_obj {text-align:left;width:300px;}
+.css_municipio_label { }
+.css_municipio_line {text-align:left;}
+.css_municipio_obj {text-align:left;width:300px;}
+.css_reporta_exogena_label { }
+.css_reporta_exogena_line {text-align:left;}
+.css_reporta_exogena_obj {text-align:left;}

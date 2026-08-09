@@ -1,0 +1,1088 @@
+<?php
+
+class generar_cod_bar_rtf
+{
+   var $Db;
+   var $Erro;
+   var $Ini;
+   var $Lookup;
+   var $nm_data;
+   var $Texto_tag;
+   var $Arquivo;
+   var $Tit_doc;
+   var $sc_proc_grid; 
+   var $NM_cmp_hidden = array();
+
+   //---- 
+   function __construct()
+   {
+      $this->nm_data   = new nm_data("es");
+      $this->Texto_tag = "";
+   }
+
+   //---- 
+   function monta_rtf()
+   {
+      $this->inicializa_vars();
+      $this->gera_texto_tag();
+      $this->grava_arquivo_rtf();
+      if ($this->Ini->sc_export_ajax)
+      {
+          $this->Arr_result['file_export']  = NM_charset_to_utf8($this->Rtf_f);
+          $this->Arr_result['title_export'] = NM_charset_to_utf8($this->Tit_doc);
+          $Temp = ob_get_clean();
+          $oJson = new Services_JSON();
+          echo $oJson->encode($this->Arr_result);
+          exit;
+      }
+      else
+      {
+          $this->progress_bar_end();
+      }
+   }
+
+   //----- 
+   function inicializa_vars()
+   {
+      global $nm_lang;
+      if (isset($GLOBALS['nmgp_parms']) && !empty($GLOBALS['nmgp_parms'])) 
+      { 
+          $GLOBALS['nmgp_parms'] = str_replace("@aspass@", "'", $GLOBALS['nmgp_parms']);
+          $todox = str_replace("?#?@?@?", "?#?@ ?@?", $GLOBALS["nmgp_parms"]);
+          $todo  = explode("?@?", $todox);
+          foreach ($todo as $param)
+          {
+               $cadapar = explode("?#?", $param);
+               if (1 < sizeof($cadapar))
+               {
+                   if (substr($cadapar[0], 0, 11) == "SC_glo_par_")
+                   {
+                       $cadapar[0] = substr($cadapar[0], 11);
+                       $cadapar[1] = $_SESSION[$cadapar[1]];
+                   }
+                   if (isset($GLOBALS['sc_conv_var'][$cadapar[0]]))
+                   {
+                       $cadapar[0] = $GLOBALS['sc_conv_var'][$cadapar[0]];
+                   }
+                   elseif (isset($GLOBALS['sc_conv_var'][strtolower($cadapar[0])]))
+                   {
+                       $cadapar[0] = $GLOBALS['sc_conv_var'][strtolower($cadapar[0])];
+                   }
+                   nm_limpa_str_generar_cod_bar($cadapar[1]);
+                   nm_protect_num_generar_cod_bar($cadapar[0], $cadapar[1]);
+                   if ($cadapar[1] == "@ ") {$cadapar[1] = trim($cadapar[1]); }
+                   $Tmp_par   = $cadapar[0];
+                   $$Tmp_par = $cadapar[1];
+                   if ($Tmp_par == "nmgp_opcao")
+                   {
+                       $_SESSION['sc_session'][$script_case_init]['generar_cod_bar']['opcao'] = $cadapar[1];
+                   }
+               }
+          }
+      }
+      if (isset($codbar)) 
+      {
+          $_SESSION['codbar'] = $codbar;
+          nm_limpa_str_generar_cod_bar($_SESSION["codbar"]);
+      }
+      if (isset($total_cod)) 
+      {
+          $_SESSION['total_cod'] = $total_cod;
+          nm_limpa_str_generar_cod_bar($_SESSION["total_cod"]);
+      }
+      if (isset($codser)) 
+      {
+          $_SESSION['codser'] = $codser;
+          nm_limpa_str_generar_cod_bar($_SESSION["codser"]);
+      }
+      if (isset($total_ser)) 
+      {
+          $_SESSION['total_ser'] = $total_ser;
+          nm_limpa_str_generar_cod_bar($_SESSION["total_ser"]);
+      }
+      if (isset($total_chked)) 
+      {
+          $_SESSION['total_chked'] = $total_chked;
+          nm_limpa_str_generar_cod_bar($_SESSION["total_chked"]);
+      }
+      if (isset($lim)) 
+      {
+          $_SESSION['lim'] = $lim;
+          nm_limpa_str_generar_cod_bar($_SESSION["lim"]);
+      }
+      if (isset($total_limpiar)) 
+      {
+          $_SESSION['total_limpiar'] = $total_limpiar;
+          nm_limpa_str_generar_cod_bar($_SESSION["total_limpiar"]);
+      }
+      if (isset($counter)) 
+      {
+          $_SESSION['counter'] = $counter;
+          nm_limpa_str_generar_cod_bar($_SESSION["counter"]);
+      }
+      if (isset($arr_articulos)) 
+      {
+          $_SESSION['arr_articulos'] = $arr_articulos;
+          nm_limpa_str_generar_cod_bar($_SESSION["arr_articulos"]);
+      }
+      if (isset($busco3)) 
+      {
+          $_SESSION['busco3'] = $busco3;
+          nm_limpa_str_generar_cod_bar($_SESSION["busco3"]);
+      }
+      if (isset($k)) 
+      {
+          $_SESSION['k'] = $k;
+          nm_limpa_str_generar_cod_bar($_SESSION["k"]);
+      }
+      if (isset($usr_login)) 
+      {
+          $_SESSION['usr_login'] = $usr_login;
+          nm_limpa_str_generar_cod_bar($_SESSION["usr_login"]);
+      }
+      if (isset($usr_empresa)) 
+      {
+          $_SESSION['usr_empresa'] = $usr_empresa;
+          nm_limpa_str_generar_cod_bar($_SESSION["usr_empresa"]);
+      }
+      if (isset($prueba)) 
+      {
+          $_SESSION['prueba'] = $prueba;
+          nm_limpa_str_generar_cod_bar($_SESSION["prueba"]);
+      }
+      if (isset($counter_p)) 
+      {
+          $_SESSION['counter_p'] = $counter_p;
+          nm_limpa_str_generar_cod_bar($_SESSION["counter_p"]);
+      }
+      if (isset($arr_articulos_p)) 
+      {
+          $_SESSION['arr_articulos_p'] = $arr_articulos_p;
+          nm_limpa_str_generar_cod_bar($_SESSION["arr_articulos_p"]);
+      }
+      if (isset($counter_a)) 
+      {
+          $_SESSION['counter_a'] = $counter_a;
+          nm_limpa_str_generar_cod_bar($_SESSION["counter_a"]);
+      }
+      if (isset($arr_articulos_a)) 
+      {
+          $_SESSION['arr_articulos_a'] = $arr_articulos_a;
+          nm_limpa_str_generar_cod_bar($_SESSION["arr_articulos_a"]);
+      }
+      $dir_raiz          = strrpos($_SERVER['PHP_SELF'],"/") ;  
+      $dir_raiz          = substr($_SERVER['PHP_SELF'], 0, $dir_raiz + 1) ;  
+      $this->nm_location = $this->Ini->sc_protocolo . $this->Ini->server . $dir_raiz; 
+      require_once($this->Ini->path_aplicacao . "generar_cod_bar_total.class.php"); 
+      $this->Tot      = new generar_cod_bar_total($this->Ini->sc_page);
+      $this->prep_modulos("Tot");
+      $Gb_geral = "quebra_geral_" . $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['SC_Ind_Groupby'];
+      if (method_exists($this->Tot,$Gb_geral))
+      {
+          $this->Tot->$Gb_geral();
+          $this->count_ger = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['tot_geral'][1];
+      }
+      if (!$this->Ini->sc_export_ajax) {
+          require_once($this->Ini->path_lib_php . "/sc_progress_bar.php");
+          $this->pb = new scProgressBar();
+          $this->pb->setRoot($this->Ini->root);
+          $this->pb->setDir($_SESSION['scriptcase']['generar_cod_bar']['glo_nm_path_imag_temp'] . "/");
+          $this->pb->setProgressbarMd5($_GET['pbmd5']);
+          $this->pb->initialize();
+          $this->pb->setReturnUrl("./");
+          $this->pb->setReturnOption('volta_grid');
+          $this->pb->setTotalSteps($this->count_ger);
+      }
+      $this->Arquivo    = "sc_rtf";
+      $this->Arquivo   .= "_" . date("YmdHis") . "_" . rand(0, 1000);
+      $this->Arquivo   .= "_generar_cod_bar";
+      $this->Arquivo   .= ".rtf";
+      $this->Tit_doc    = "generar_cod_bar.rtf";
+   }
+   //---- 
+   function prep_modulos($modulo)
+   {
+      $this->$modulo->Ini    = $this->Ini;
+      $this->$modulo->Db     = $this->Db;
+      $this->$modulo->Erro   = $this->Erro;
+      $this->$modulo->Lookup = $this->Lookup;
+   }
+
+
+   //----- 
+   function gera_texto_tag()
+   {
+     global $nm_lang;
+      global $nm_nada, $nm_lang;
+
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $this->sc_proc_grid = false; 
+      $nm_raiz_img  = ""; 
+      if (isset($_SESSION['scriptcase']['sc_apl_conf']['generar_cod_bar']['field_display']) && !empty($_SESSION['scriptcase']['sc_apl_conf']['generar_cod_bar']['field_display']))
+      {
+          foreach ($_SESSION['scriptcase']['sc_apl_conf']['generar_cod_bar']['field_display'] as $NM_cada_field => $NM_cada_opc)
+          {
+              $this->NM_cmp_hidden[$NM_cada_field] = $NM_cada_opc;
+          }
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['usr_cmp_sel']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['usr_cmp_sel']))
+      {
+          foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['usr_cmp_sel'] as $NM_cada_field => $NM_cada_opc)
+          {
+              $this->NM_cmp_hidden[$NM_cada_field] = $NM_cada_opc;
+          }
+      }
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['php_cmp_sel']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['php_cmp_sel']))
+      {
+          foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['php_cmp_sel'] as $NM_cada_field => $NM_cada_opc)
+          {
+              $this->NM_cmp_hidden[$NM_cada_field] = $NM_cada_opc;
+          }
+      }
+      $this->sc_where_orig   = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['where_orig'];
+      $this->sc_where_atual  = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['where_pesq'];
+      $this->sc_where_filtro = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['where_pesq_filtro'];
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['campos_busca']) && !empty($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['campos_busca']))
+      { 
+          $Busca_temp = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['campos_busca'];
+          if ($_SESSION['scriptcase']['charset'] != "UTF-8")
+          {
+              $Busca_temp = NM_conv_charset($Busca_temp, $_SESSION['scriptcase']['charset'], "UTF-8");
+          }
+          $this->idcausacion = $Busca_temp['idcausacion']; 
+          $tmp_pos = strpos($this->idcausacion, "##@@");
+          if ($tmp_pos !== false && !is_array($this->idcausacion))
+          {
+              $this->idcausacion = substr($this->idcausacion, 0, $tmp_pos);
+          }
+          $this->articulo = $Busca_temp['articulo']; 
+          $tmp_pos = strpos($this->articulo, "##@@");
+          if ($tmp_pos !== false && !is_array($this->articulo))
+          {
+              $this->articulo = substr($this->articulo, 0, $tmp_pos);
+          }
+      } 
+      $this->nm_where_dinamico = "";
+      $_SESSION['scriptcase']['generar_cod_bar']['contr_erro'] = 'on';
+if (!isset($_SESSION['k'])) {$_SESSION['k'] = "";}
+if (!isset($this->sc_temp_k)) {$this->sc_temp_k = (isset($_SESSION['k'])) ? $_SESSION['k'] : "";}
+if (!isset($_SESSION['busco3'])) {$_SESSION['busco3'] = "";}
+if (!isset($this->sc_temp_busco3)) {$this->sc_temp_busco3 = (isset($_SESSION['busco3'])) ? $_SESSION['busco3'] : "";}
+if (!isset($_SESSION['arr_articulos_p'])) {$_SESSION['arr_articulos_p'] = "";}
+if (!isset($this->sc_temp_arr_articulos_p)) {$this->sc_temp_arr_articulos_p = (isset($_SESSION['arr_articulos_p'])) ? $_SESSION['arr_articulos_p'] : "";}
+if (!isset($_SESSION['counter_p'])) {$_SESSION['counter_p'] = "";}
+if (!isset($this->sc_temp_counter_p)) {$this->sc_temp_counter_p = (isset($_SESSION['counter_p'])) ? $_SESSION['counter_p'] : "";}
+if (!isset($_SESSION['arr_articulos'])) {$_SESSION['arr_articulos'] = "";}
+if (!isset($this->sc_temp_arr_articulos)) {$this->sc_temp_arr_articulos = (isset($_SESSION['arr_articulos'])) ? $_SESSION['arr_articulos'] : "";}
+if (!isset($_SESSION['counter'])) {$_SESSION['counter'] = "";}
+if (!isset($this->sc_temp_counter)) {$this->sc_temp_counter = (isset($_SESSION['counter'])) ? $_SESSION['counter'] : "";}
+if (!isset($_SESSION['total_limpiar'])) {$_SESSION['total_limpiar'] = "";}
+if (!isset($this->sc_temp_total_limpiar)) {$this->sc_temp_total_limpiar = (isset($_SESSION['total_limpiar'])) ? $_SESSION['total_limpiar'] : "";}
+if (!isset($_SESSION['lim'])) {$_SESSION['lim'] = "";}
+if (!isset($this->sc_temp_lim)) {$this->sc_temp_lim = (isset($_SESSION['lim'])) ? $_SESSION['lim'] : "";}
+if (!isset($_SESSION['total_chked'])) {$_SESSION['total_chked'] = "";}
+if (!isset($this->sc_temp_total_chked)) {$this->sc_temp_total_chked = (isset($_SESSION['total_chked'])) ? $_SESSION['total_chked'] : "";}
+if (!isset($_SESSION['total_ser'])) {$_SESSION['total_ser'] = "";}
+if (!isset($this->sc_temp_total_ser)) {$this->sc_temp_total_ser = (isset($_SESSION['total_ser'])) ? $_SESSION['total_ser'] : "";}
+if (!isset($_SESSION['codser'])) {$_SESSION['codser'] = "";}
+if (!isset($this->sc_temp_codser)) {$this->sc_temp_codser = (isset($_SESSION['codser'])) ? $_SESSION['codser'] : "";}
+if (!isset($_SESSION['total_cod'])) {$_SESSION['total_cod'] = "";}
+if (!isset($this->sc_temp_total_cod)) {$this->sc_temp_total_cod = (isset($_SESSION['total_cod'])) ? $_SESSION['total_cod'] : "";}
+if (!isset($_SESSION['codbar'])) {$_SESSION['codbar'] = "";}
+if (!isset($this->sc_temp_codbar)) {$this->sc_temp_codbar = (isset($_SESSION['codbar'])) ? $_SESSION['codbar'] : "";}
+  $this->sc_temp_codbar = 0;
+$this->sc_temp_total_cod = array();
+
+$this->sc_temp_codser=0;
+$this->sc_temp_total_ser = array();
+
+$this->sc_temp_k=0;
+$this->sc_temp_total_chked= array();
+
+$this->sc_temp_lim=0;
+$this->sc_temp_total_limpiar=array();
+
+$this->sc_temp_counter = 0;
+$this->sc_temp_arr_articulos = array();
+
+$this->sc_temp_counter_p = 0;
+$this->sc_temp_arr_articulos_p = array();
+
+
+$save_current_where = $this->sc_where_atual ;
+
+
+
+$this->sc_temp_busco3= str_replace("where", "and", $save_current_where);
+if (isset($this->sc_temp_codbar)) {$_SESSION['codbar'] = $this->sc_temp_codbar;}
+if (isset($this->sc_temp_total_cod)) {$_SESSION['total_cod'] = $this->sc_temp_total_cod;}
+if (isset($this->sc_temp_codser)) {$_SESSION['codser'] = $this->sc_temp_codser;}
+if (isset($this->sc_temp_total_ser)) {$_SESSION['total_ser'] = $this->sc_temp_total_ser;}
+if (isset($this->sc_temp_total_chked)) {$_SESSION['total_chked'] = $this->sc_temp_total_chked;}
+if (isset($this->sc_temp_lim)) {$_SESSION['lim'] = $this->sc_temp_lim;}
+if (isset($this->sc_temp_total_limpiar)) {$_SESSION['total_limpiar'] = $this->sc_temp_total_limpiar;}
+if (isset($this->sc_temp_counter)) {$_SESSION['counter'] = $this->sc_temp_counter;}
+if (isset($this->sc_temp_arr_articulos)) {$_SESSION['arr_articulos'] = $this->sc_temp_arr_articulos;}
+if (isset($this->sc_temp_counter_p)) {$_SESSION['counter_p'] = $this->sc_temp_counter_p;}
+if (isset($this->sc_temp_arr_articulos_p)) {$_SESSION['arr_articulos_p'] = $this->sc_temp_arr_articulos_p;}
+if (isset($this->sc_temp_busco3)) {$_SESSION['busco3'] = $this->sc_temp_busco3;}
+if (isset($this->sc_temp_k)) {$_SESSION['k'] = $this->sc_temp_k;}
+$_SESSION['scriptcase']['generar_cod_bar']['contr_erro'] = 'off'; 
+      if  (!empty($this->nm_where_dinamico)) 
+      {   
+          $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['where_pesq'] .= $this->nm_where_dinamico;
+      }   
+      if (isset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_name']))
+      {
+          $Pos = strrpos($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_name'], ".");
+          if ($Pos === false) {
+              $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_name'] .= ".rtf";
+          }
+          $this->Arquivo = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_name'];
+          $this->Tit_doc = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_name'];
+          unset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_name']);
+      }
+      $this->arr_export = array('label' => array(), 'lines' => array());
+      $this->arr_span   = array();
+
+      $this->Texto_tag .= "<table>\r\n";
+      $this->Texto_tag .= "<tr>\r\n";
+      foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['field_order'] as $Cada_col)
+      { 
+          $SC_Label = (isset($this->New_label['serial'])) ? $this->New_label['serial'] : "Serial"; 
+          if ($Cada_col == "serial" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['articulo'])) ? $this->New_label['articulo'] : "Articulo"; 
+          if ($Cada_col == "articulo" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['recibida'])) ? $this->New_label['recibida'] : "Cant"; 
+          if ($Cada_col == "recibida" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['l1'])) ? $this->New_label['l1'] : "L 1"; 
+          if ($Cada_col == "l1" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['l2'])) ? $this->New_label['l2'] : "L 2"; 
+          if ($Cada_col == "l2" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['l3'])) ? $this->New_label['l3'] : "L 3"; 
+          if ($Cada_col == "l3" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['l4'])) ? $this->New_label['l4'] : "L 4"; 
+          if ($Cada_col == "l4" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['l5'])) ? $this->New_label['l5'] : "L 5"; 
+          if ($Cada_col == "l5" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['statusicon'])) ? $this->New_label['statusicon'] : ""; 
+          if ($Cada_col == "statusicon" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['valor'])) ? $this->New_label['valor'] : "Vlr.Compra"; 
+          if ($Cada_col == "valor" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+          $SC_Label = (isset($this->New_label['pedido'])) ? $this->New_label['pedido'] : "Pedido"; 
+          if ($Cada_col == "pedido" && (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off"))
+          {
+              $SC_Label = NM_charset_to_utf8($SC_Label);
+              $SC_Label = str_replace('<', '&lt;', $SC_Label);
+              $SC_Label = str_replace('>', '&gt;', $SC_Label);
+              $this->Texto_tag .= "<td>" . $SC_Label . "</td>\r\n";
+          }
+      } 
+      $this->Texto_tag .= "</tr>\r\n";
+      $this->nm_field_dinamico = array();
+      $this->nm_order_dinamico = array();
+      $nmgp_select_count = "SELECT count(*) AS countTest from (SELECT      _tmp_detalle_orden_compra.id,      articulo,      valor,      recibida,     idcausacion,     (select statusicon from generado where statusname=genera) as  statusicon,    (select pedido from _tmp_orden_compra where id=idcausacion) as pedido,  (select serial from _tmp_orden_compra where id=idcausacion) as serial,       (select COALESCE(a.valor_venta,0) from lista_precios_venta as a  where a.id_articulo=articulo and a.maestro_id=1 and a.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion) limit 1 )  	 as l1, 	  (select COALESCE(b.valor_venta,0) from lista_precios_venta as b where b.id_articulo=articulo and b.maestro_id=2 and b.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l2, 	  (select  COALESCE(c.valor_venta,0) from lista_precios_venta as c where c.id_articulo=articulo and c.maestro_id=3 and c.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l3,  	  (select COALESCE(d.valor_venta,0) from lista_precios_venta as d where d.id_articulo=articulo and d.maestro_id=4 and d.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l4, 	  (select COALESCE(e.valor_venta,0) from lista_precios_venta as e where e.id_articulo=articulo and e.maestro_id=5 and e.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l5 FROM      _tmp_detalle_orden_compra  where recibida >0  " . $_SESSION['busco3'] . ") nm_sel_esp"; 
+      if (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_sybase))
+      { 
+          $nmgp_select = "SELECT serial, articulo, recibida, l1, l2, l3, l4, l5, statusicon, valor, pedido, id from (SELECT      _tmp_detalle_orden_compra.id,      articulo,      valor,      recibida,     idcausacion,     (select statusicon from generado where statusname=genera) as  statusicon,    (select pedido from _tmp_orden_compra where id=idcausacion) as pedido,  (select serial from _tmp_orden_compra where id=idcausacion) as serial,       (select COALESCE(a.valor_venta,0) from lista_precios_venta as a  where a.id_articulo=articulo and a.maestro_id=1 and a.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion) limit 1 )  	 as l1, 	  (select COALESCE(b.valor_venta,0) from lista_precios_venta as b where b.id_articulo=articulo and b.maestro_id=2 and b.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l2, 	  (select  COALESCE(c.valor_venta,0) from lista_precios_venta as c where c.id_articulo=articulo and c.maestro_id=3 and c.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l3,  	  (select COALESCE(d.valor_venta,0) from lista_precios_venta as d where d.id_articulo=articulo and d.maestro_id=4 and d.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l4, 	  (select COALESCE(e.valor_venta,0) from lista_precios_venta as e where e.id_articulo=articulo and e.maestro_id=5 and e.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l5 FROM      _tmp_detalle_orden_compra  where recibida >0  " . $_SESSION['busco3'] . ") nm_sel_esp"; 
+      } 
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mysql))
+      { 
+          $nmgp_select = "SELECT serial, articulo, recibida, l1, l2, l3, l4, l5, statusicon, valor, pedido, id from (SELECT      _tmp_detalle_orden_compra.id,      articulo,      valor,      recibida,     idcausacion,     (select statusicon from generado where statusname=genera) as  statusicon,    (select pedido from _tmp_orden_compra where id=idcausacion) as pedido,  (select serial from _tmp_orden_compra where id=idcausacion) as serial,       (select COALESCE(a.valor_venta,0) from lista_precios_venta as a  where a.id_articulo=articulo and a.maestro_id=1 and a.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion) limit 1 )  	 as l1, 	  (select COALESCE(b.valor_venta,0) from lista_precios_venta as b where b.id_articulo=articulo and b.maestro_id=2 and b.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l2, 	  (select  COALESCE(c.valor_venta,0) from lista_precios_venta as c where c.id_articulo=articulo and c.maestro_id=3 and c.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l3,  	  (select COALESCE(d.valor_venta,0) from lista_precios_venta as d where d.id_articulo=articulo and d.maestro_id=4 and d.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l4, 	  (select COALESCE(e.valor_venta,0) from lista_precios_venta as e where e.id_articulo=articulo and e.maestro_id=5 and e.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l5 FROM      _tmp_detalle_orden_compra  where recibida >0  " . $_SESSION['busco3'] . ") nm_sel_esp"; 
+      } 
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_mssql))
+      { 
+          $nmgp_select = "SELECT serial, articulo, recibida, l1, l2, l3, l4, l5, statusicon, valor, pedido, id from (SELECT      _tmp_detalle_orden_compra.id,      articulo,      valor,      recibida,     idcausacion,     (select statusicon from generado where statusname=genera) as  statusicon,    (select pedido from _tmp_orden_compra where id=idcausacion) as pedido,  (select serial from _tmp_orden_compra where id=idcausacion) as serial,       (select COALESCE(a.valor_venta,0) from lista_precios_venta as a  where a.id_articulo=articulo and a.maestro_id=1 and a.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion) limit 1 )  	 as l1, 	  (select COALESCE(b.valor_venta,0) from lista_precios_venta as b where b.id_articulo=articulo and b.maestro_id=2 and b.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l2, 	  (select  COALESCE(c.valor_venta,0) from lista_precios_venta as c where c.id_articulo=articulo and c.maestro_id=3 and c.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l3,  	  (select COALESCE(d.valor_venta,0) from lista_precios_venta as d where d.id_articulo=articulo and d.maestro_id=4 and d.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l4, 	  (select COALESCE(e.valor_venta,0) from lista_precios_venta as e where e.id_articulo=articulo and e.maestro_id=5 and e.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l5 FROM      _tmp_detalle_orden_compra  where recibida >0  " . $_SESSION['busco3'] . ") nm_sel_esp"; 
+      } 
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_oracle))
+      { 
+          $nmgp_select = "SELECT serial, articulo, recibida, l1, l2, l3, l4, l5, statusicon, valor, pedido, id from (SELECT      _tmp_detalle_orden_compra.id,      articulo,      valor,      recibida,     idcausacion,     (select statusicon from generado where statusname=genera) as  statusicon,    (select pedido from _tmp_orden_compra where id=idcausacion) as pedido,  (select serial from _tmp_orden_compra where id=idcausacion) as serial,       (select COALESCE(a.valor_venta,0) from lista_precios_venta as a  where a.id_articulo=articulo and a.maestro_id=1 and a.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion) limit 1 )  	 as l1, 	  (select COALESCE(b.valor_venta,0) from lista_precios_venta as b where b.id_articulo=articulo and b.maestro_id=2 and b.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l2, 	  (select  COALESCE(c.valor_venta,0) from lista_precios_venta as c where c.id_articulo=articulo and c.maestro_id=3 and c.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l3,  	  (select COALESCE(d.valor_venta,0) from lista_precios_venta as d where d.id_articulo=articulo and d.maestro_id=4 and d.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l4, 	  (select COALESCE(e.valor_venta,0) from lista_precios_venta as e where e.id_articulo=articulo and e.maestro_id=5 and e.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l5 FROM      _tmp_detalle_orden_compra  where recibida >0  " . $_SESSION['busco3'] . ") nm_sel_esp"; 
+       } 
+      elseif (in_array(strtolower($this->Ini->nm_tpbanco), $this->Ini->nm_bases_informix))
+      { 
+          $nmgp_select = "SELECT serial, articulo, recibida, l1, l2, l3, l4, l5, statusicon, valor, pedido, id from (SELECT      _tmp_detalle_orden_compra.id,      articulo,      valor,      recibida,     idcausacion,     (select statusicon from generado where statusname=genera) as  statusicon,    (select pedido from _tmp_orden_compra where id=idcausacion) as pedido,  (select serial from _tmp_orden_compra where id=idcausacion) as serial,       (select COALESCE(a.valor_venta,0) from lista_precios_venta as a  where a.id_articulo=articulo and a.maestro_id=1 and a.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion) limit 1 )  	 as l1, 	  (select COALESCE(b.valor_venta,0) from lista_precios_venta as b where b.id_articulo=articulo and b.maestro_id=2 and b.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l2, 	  (select  COALESCE(c.valor_venta,0) from lista_precios_venta as c where c.id_articulo=articulo and c.maestro_id=3 and c.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l3,  	  (select COALESCE(d.valor_venta,0) from lista_precios_venta as d where d.id_articulo=articulo and d.maestro_id=4 and d.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l4, 	  (select COALESCE(e.valor_venta,0) from lista_precios_venta as e where e.id_articulo=articulo and e.maestro_id=5 and e.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l5 FROM      _tmp_detalle_orden_compra  where recibida >0  " . $_SESSION['busco3'] . ") nm_sel_esp"; 
+       } 
+      else 
+      { 
+          $nmgp_select = "SELECT serial, articulo, recibida, l1, l2, l3, l4, l5, statusicon, valor, pedido, id from (SELECT      _tmp_detalle_orden_compra.id,      articulo,      valor,      recibida,     idcausacion,     (select statusicon from generado where statusname=genera) as  statusicon,    (select pedido from _tmp_orden_compra where id=idcausacion) as pedido,  (select serial from _tmp_orden_compra where id=idcausacion) as serial,       (select COALESCE(a.valor_venta,0) from lista_precios_venta as a  where a.id_articulo=articulo and a.maestro_id=1 and a.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion) limit 1 )  	 as l1, 	  (select COALESCE(b.valor_venta,0) from lista_precios_venta as b where b.id_articulo=articulo and b.maestro_id=2 and b.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l2, 	  (select  COALESCE(c.valor_venta,0) from lista_precios_venta as c where c.id_articulo=articulo and c.maestro_id=3 and c.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l3,  	  (select COALESCE(d.valor_venta,0) from lista_precios_venta as d where d.id_articulo=articulo and d.maestro_id=4 and d.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1)  	 as l4, 	  (select COALESCE(e.valor_venta,0) from lista_precios_venta as e where e.id_articulo=articulo and e.maestro_id=5 and e.centro_costo=(select ofsolicita from _tmp_orden_compra where  id=idcausacion)  limit 1 )  	 as l5 FROM      _tmp_detalle_orden_compra  where recibida >0  " . $_SESSION['busco3'] . ") nm_sel_esp"; 
+      } 
+      $nmgp_select .= " " . $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['where_pesq'];
+      $nmgp_select_count .= " " . $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['where_pesq'];
+      $nmgp_order_by = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['order_grid'];
+      $nmgp_select .= $nmgp_order_by; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nmgp_select_count;
+      $rt = $this->Db->Execute($nmgp_select_count);
+      if ($rt === false && !$rt->EOF && $GLOBALS["NM_ERRO_IBASE"] != 1)
+      {
+         $this->Erro->mensagem(__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+         exit;
+      }
+      $this->count_ger = $rt->fields[0];
+      $rt->Close();
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nmgp_select;
+      $rs = $this->Db->Execute($nmgp_select);
+      if ($rs === false && !$rs->EOF && $GLOBALS["NM_ERRO_IBASE"] != 1)
+      {
+         $this->Erro->mensagem(__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+         exit;
+      }
+      if (!$rs->EOF)
+      {
+         $this->serial = $rs->fields[0] ;  
+         $this->articulo = $rs->fields[1] ;  
+         $this->articulo = (string)$this->articulo;
+         $this->recibida = $rs->fields[2] ;  
+         $this->recibida = (strpos(strtolower($this->recibida), "e")) ? (float)$this->recibida : $this->recibida; 
+         $this->recibida = (string)$this->recibida;
+         $this->l1 = $rs->fields[3] ;  
+         $this->l1 =  str_replace(",", ".", $this->l1);
+         $this->l1 = (strpos(strtolower($this->l1), "e")) ? (float)$this->l1 : $this->l1; 
+         $this->l1 = (string)$this->l1;
+         $this->l2 = $rs->fields[4] ;  
+         $this->l2 =  str_replace(",", ".", $this->l2);
+         $this->l2 = (strpos(strtolower($this->l2), "e")) ? (float)$this->l2 : $this->l2; 
+         $this->l2 = (string)$this->l2;
+         $this->l3 = $rs->fields[5] ;  
+         $this->l3 =  str_replace(",", ".", $this->l3);
+         $this->l3 = (strpos(strtolower($this->l3), "e")) ? (float)$this->l3 : $this->l3; 
+         $this->l3 = (string)$this->l3;
+         $this->l4 = $rs->fields[6] ;  
+         $this->l4 =  str_replace(",", ".", $this->l4);
+         $this->l4 = (strpos(strtolower($this->l4), "e")) ? (float)$this->l4 : $this->l4; 
+         $this->l4 = (string)$this->l4;
+         $this->l5 = $rs->fields[7] ;  
+         $this->l5 =  str_replace(",", ".", $this->l5);
+         $this->l5 = (strpos(strtolower($this->l5), "e")) ? (float)$this->l5 : $this->l5; 
+         $this->l5 = (string)$this->l5;
+         $this->statusicon = $rs->fields[8] ;  
+         $this->valor = $rs->fields[9] ;  
+         $this->valor =  str_replace(",", ".", $this->valor);
+         $this->valor = (strpos(strtolower($this->valor), "e")) ? (float)$this->valor : $this->valor; 
+         $this->valor = (string)$this->valor;
+         $this->pedido = $rs->fields[10] ;  
+         $this->pedido = (string)$this->pedido;
+         $this->id = $rs->fields[11] ;  
+         $this->id = (string)$this->id;
+   $_SESSION['scriptcase']['generar_cod_bar']['contr_erro'] = 'on';
+  ?>
+<link rel="stylesheet" type="text/css" href="<?php echo sc_url_library('prj', 'paceJS', 'pace/themes/blue/pace-theme-center-circle.css'); ?>" />
+
+<script data_pace-options='{"ghosTime", 2000}' src="<?php echo sc_url_library('prj', 'paceJS','pace/pace.js');?>"></script>
+
+<?php
+$_SESSION['scriptcase']['generar_cod_bar']['contr_erro'] = 'off';
+      }
+      $this->SC_seq_register = 0;
+      $PB_tot = (isset($this->count_ger) && $this->count_ger > 0) ? "/" . $this->count_ger : "";
+      while (!$rs->EOF)
+      {
+         $this->SC_seq_register++;
+         if (!$this->Ini->sc_export_ajax) {
+             $Mens_bar = NM_charset_to_utf8($this->Ini->Nm_lang['lang_othr_prcs']);
+             $this->pb->setProgressbarMessage($Mens_bar . ": " . $this->SC_seq_register . $PB_tot);
+             $this->pb->addSteps(1);
+         }
+         $this->Texto_tag .= "<tr>\r\n";
+         $this->serial = $rs->fields[0] ;  
+         $this->articulo = $rs->fields[1] ;  
+         $this->articulo = (string)$this->articulo;
+         $this->recibida = $rs->fields[2] ;  
+         $this->recibida = (strpos(strtolower($this->recibida), "e")) ? (float)$this->recibida : $this->recibida; 
+         $this->recibida = (string)$this->recibida;
+         $this->l1 = $rs->fields[3] ;  
+         $this->l1 =  str_replace(",", ".", $this->l1);
+         $this->l1 = (strpos(strtolower($this->l1), "e")) ? (float)$this->l1 : $this->l1; 
+         $this->l1 = (string)$this->l1;
+         $this->l2 = $rs->fields[4] ;  
+         $this->l2 =  str_replace(",", ".", $this->l2);
+         $this->l2 = (strpos(strtolower($this->l2), "e")) ? (float)$this->l2 : $this->l2; 
+         $this->l2 = (string)$this->l2;
+         $this->l3 = $rs->fields[5] ;  
+         $this->l3 =  str_replace(",", ".", $this->l3);
+         $this->l3 = (strpos(strtolower($this->l3), "e")) ? (float)$this->l3 : $this->l3; 
+         $this->l3 = (string)$this->l3;
+         $this->l4 = $rs->fields[6] ;  
+         $this->l4 =  str_replace(",", ".", $this->l4);
+         $this->l4 = (strpos(strtolower($this->l4), "e")) ? (float)$this->l4 : $this->l4; 
+         $this->l4 = (string)$this->l4;
+         $this->l5 = $rs->fields[7] ;  
+         $this->l5 =  str_replace(",", ".", $this->l5);
+         $this->l5 = (strpos(strtolower($this->l5), "e")) ? (float)$this->l5 : $this->l5; 
+         $this->l5 = (string)$this->l5;
+         $this->statusicon = $rs->fields[8] ;  
+         $this->valor = $rs->fields[9] ;  
+         $this->valor =  str_replace(",", ".", $this->valor);
+         $this->valor = (strpos(strtolower($this->valor), "e")) ? (float)$this->valor : $this->valor; 
+         $this->valor = (string)$this->valor;
+         $this->pedido = $rs->fields[10] ;  
+         $this->pedido = (string)$this->pedido;
+         $this->id = $rs->fields[11] ;  
+         $this->id = (string)$this->id;
+         //----- lookup - articulo
+         $this->look_articulo = $this->articulo; 
+         $this->Lookup->lookup_articulo($this->look_articulo, $this->articulo) ; 
+         $this->look_articulo = ($this->look_articulo == "&nbsp;") ? "" : $this->look_articulo; 
+         $this->statusicon = "";
+         $this->sc_proc_grid = true; 
+         foreach ($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['field_order'] as $Cada_col)
+         { 
+            if (!isset($this->NM_cmp_hidden[$Cada_col]) || $this->NM_cmp_hidden[$Cada_col] != "off")
+            { 
+                $NM_func_exp = "NM_export_" . $Cada_col;
+                $this->$NM_func_exp();
+            } 
+         } 
+         $this->Texto_tag .= "</tr>\r\n";
+         $rs->MoveNext();
+      }
+      $this->Texto_tag .= "</table>\r\n";
+      if(isset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['export_sel_columns']['field_order']))
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['field_order'] = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['export_sel_columns']['field_order'];
+          unset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['export_sel_columns']['field_order']);
+      }
+      if(isset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['export_sel_columns']['usr_cmp_sel']))
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['usr_cmp_sel'] = $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['export_sel_columns']['usr_cmp_sel'];
+          unset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['export_sel_columns']['usr_cmp_sel']);
+      }
+      $rs->Close();
+   }
+   //----- serial
+   function NM_export_serial()
+   {
+         $this->serial = html_entity_decode($this->serial, ENT_COMPAT, $_SESSION['scriptcase']['charset']);
+         $this->serial = strip_tags($this->serial);
+         $this->serial = NM_charset_to_utf8($this->serial);
+         $this->serial = str_replace('<', '&lt;', $this->serial);
+         $this->serial = str_replace('>', '&gt;', $this->serial);
+         $this->Texto_tag .= "<td>" . $this->serial . "</td>\r\n";
+   }
+   //----- articulo
+   function NM_export_articulo()
+   {
+         $this->look_articulo = html_entity_decode($this->look_articulo, ENT_COMPAT, $_SESSION['scriptcase']['charset']);
+         $this->look_articulo = strip_tags($this->look_articulo);
+         $this->look_articulo = NM_charset_to_utf8($this->look_articulo);
+         $this->look_articulo = str_replace('<', '&lt;', $this->look_articulo);
+         $this->look_articulo = str_replace('>', '&gt;', $this->look_articulo);
+         $this->Texto_tag .= "<td>" . $this->look_articulo . "</td>\r\n";
+   }
+   //----- recibida
+   function NM_export_recibida()
+   {
+             nmgp_Form_Num_Val($this->recibida, $_SESSION['scriptcase']['reg_conf']['grup_num'], $_SESSION['scriptcase']['reg_conf']['dec_num'], "0", "S", "2", "", "N:" . $_SESSION['scriptcase']['reg_conf']['neg_num'] , $_SESSION['scriptcase']['reg_conf']['simb_neg'], $_SESSION['scriptcase']['reg_conf']['num_group_digit']) ; 
+         $this->recibida = NM_charset_to_utf8($this->recibida);
+         $this->recibida = str_replace('<', '&lt;', $this->recibida);
+         $this->recibida = str_replace('>', '&gt;', $this->recibida);
+         $this->Texto_tag .= "<td>" . $this->recibida . "</td>\r\n";
+   }
+   //----- l1
+   function NM_export_l1()
+   {
+             nmgp_Form_Num_Val($this->l1, $_SESSION['scriptcase']['reg_conf']['grup_val'], $_SESSION['scriptcase']['reg_conf']['dec_val'], "2", "S", "2", $_SESSION['scriptcase']['reg_conf']['monet_simb'], "V:" . $_SESSION['scriptcase']['reg_conf']['monet_f_pos'] . ":" . $_SESSION['scriptcase']['reg_conf']['monet_f_neg'], $_SESSION['scriptcase']['reg_conf']['simb_neg'], $_SESSION['scriptcase']['reg_conf']['unid_mont_group_digit']) ; 
+         $this->l1 = NM_charset_to_utf8($this->l1);
+         $this->l1 = str_replace('<', '&lt;', $this->l1);
+         $this->l1 = str_replace('>', '&gt;', $this->l1);
+         $this->Texto_tag .= "<td>" . $this->l1 . "</td>\r\n";
+   }
+   //----- l2
+   function NM_export_l2()
+   {
+             nmgp_Form_Num_Val($this->l2, $_SESSION['scriptcase']['reg_conf']['grup_val'], $_SESSION['scriptcase']['reg_conf']['dec_val'], "2", "S", "2", $_SESSION['scriptcase']['reg_conf']['monet_simb'], "V:" . $_SESSION['scriptcase']['reg_conf']['monet_f_pos'] . ":" . $_SESSION['scriptcase']['reg_conf']['monet_f_neg'], $_SESSION['scriptcase']['reg_conf']['simb_neg'], $_SESSION['scriptcase']['reg_conf']['unid_mont_group_digit']) ; 
+         $this->l2 = NM_charset_to_utf8($this->l2);
+         $this->l2 = str_replace('<', '&lt;', $this->l2);
+         $this->l2 = str_replace('>', '&gt;', $this->l2);
+         $this->Texto_tag .= "<td>" . $this->l2 . "</td>\r\n";
+   }
+   //----- l3
+   function NM_export_l3()
+   {
+             nmgp_Form_Num_Val($this->l3, $_SESSION['scriptcase']['reg_conf']['grup_val'], $_SESSION['scriptcase']['reg_conf']['dec_val'], "2", "S", "2", $_SESSION['scriptcase']['reg_conf']['monet_simb'], "V:" . $_SESSION['scriptcase']['reg_conf']['monet_f_pos'] . ":" . $_SESSION['scriptcase']['reg_conf']['monet_f_neg'], $_SESSION['scriptcase']['reg_conf']['simb_neg'], $_SESSION['scriptcase']['reg_conf']['unid_mont_group_digit']) ; 
+         $this->l3 = NM_charset_to_utf8($this->l3);
+         $this->l3 = str_replace('<', '&lt;', $this->l3);
+         $this->l3 = str_replace('>', '&gt;', $this->l3);
+         $this->Texto_tag .= "<td>" . $this->l3 . "</td>\r\n";
+   }
+   //----- l4
+   function NM_export_l4()
+   {
+             nmgp_Form_Num_Val($this->l4, $_SESSION['scriptcase']['reg_conf']['grup_val'], $_SESSION['scriptcase']['reg_conf']['dec_val'], "2", "S", "2", $_SESSION['scriptcase']['reg_conf']['monet_simb'], "V:" . $_SESSION['scriptcase']['reg_conf']['monet_f_pos'] . ":" . $_SESSION['scriptcase']['reg_conf']['monet_f_neg'], $_SESSION['scriptcase']['reg_conf']['simb_neg'], $_SESSION['scriptcase']['reg_conf']['unid_mont_group_digit']) ; 
+         $this->l4 = NM_charset_to_utf8($this->l4);
+         $this->l4 = str_replace('<', '&lt;', $this->l4);
+         $this->l4 = str_replace('>', '&gt;', $this->l4);
+         $this->Texto_tag .= "<td>" . $this->l4 . "</td>\r\n";
+   }
+   //----- l5
+   function NM_export_l5()
+   {
+             nmgp_Form_Num_Val($this->l5, $_SESSION['scriptcase']['reg_conf']['grup_val'], $_SESSION['scriptcase']['reg_conf']['dec_val'], "2", "S", "2", $_SESSION['scriptcase']['reg_conf']['monet_simb'], "V:" . $_SESSION['scriptcase']['reg_conf']['monet_f_pos'] . ":" . $_SESSION['scriptcase']['reg_conf']['monet_f_neg'], $_SESSION['scriptcase']['reg_conf']['simb_neg'], $_SESSION['scriptcase']['reg_conf']['unid_mont_group_digit']) ; 
+         $this->l5 = NM_charset_to_utf8($this->l5);
+         $this->l5 = str_replace('<', '&lt;', $this->l5);
+         $this->l5 = str_replace('>', '&gt;', $this->l5);
+         $this->Texto_tag .= "<td>" . $this->l5 . "</td>\r\n";
+   }
+   //----- statusicon
+   function NM_export_statusicon()
+   {
+         $this->statusicon = NM_charset_to_utf8($this->statusicon);
+         $this->statusicon = str_replace('<', '&lt;', $this->statusicon);
+         $this->statusicon = str_replace('>', '&gt;', $this->statusicon);
+         $this->Texto_tag .= "<td>" . $this->statusicon . "</td>\r\n";
+   }
+   //----- valor
+   function NM_export_valor()
+   {
+             nmgp_Form_Num_Val($this->valor, $_SESSION['scriptcase']['reg_conf']['grup_val'], $_SESSION['scriptcase']['reg_conf']['dec_val'], "0", "S", "2", "", "V:" . $_SESSION['scriptcase']['reg_conf']['monet_f_pos'] . ":" . $_SESSION['scriptcase']['reg_conf']['monet_f_neg'], $_SESSION['scriptcase']['reg_conf']['simb_neg'], $_SESSION['scriptcase']['reg_conf']['unid_mont_group_digit']) ; 
+         $this->valor = NM_charset_to_utf8($this->valor);
+         $this->valor = str_replace('<', '&lt;', $this->valor);
+         $this->valor = str_replace('>', '&gt;', $this->valor);
+         $this->Texto_tag .= "<td>" . $this->valor . "</td>\r\n";
+   }
+   //----- pedido
+   function NM_export_pedido()
+   {
+             nmgp_Form_Num_Val($this->pedido, $_SESSION['scriptcase']['reg_conf']['grup_num'], $_SESSION['scriptcase']['reg_conf']['dec_num'], "0", "S", "2", "", "N:" . $_SESSION['scriptcase']['reg_conf']['neg_num'] , $_SESSION['scriptcase']['reg_conf']['simb_neg'], $_SESSION['scriptcase']['reg_conf']['num_group_digit']) ; 
+         $this->pedido = NM_charset_to_utf8($this->pedido);
+         $this->pedido = str_replace('<', '&lt;', $this->pedido);
+         $this->pedido = str_replace('>', '&gt;', $this->pedido);
+         $this->Texto_tag .= "<td>" . $this->pedido . "</td>\r\n";
+   }
+
+   //----- 
+   function grava_arquivo_rtf()
+   {
+      global $nm_lang, $doc_wrap;
+      $this->Rtf_f = $this->Ini->root . $this->Ini->path_imag_temp . "/" . $this->Arquivo;
+      $rtf_f       = fopen($this->Ini->root . $this->Ini->path_imag_temp . "/" . $this->Arquivo, "w");
+      require_once($this->Ini->path_third      . "/rtf_new/document_generator/cl_xml2driver.php"); 
+      $text_ok  =  "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\r\n"; 
+      $text_ok .=  "<DOC config_file=\"" . $this->Ini->path_third . "/rtf_new/doc_config.inc\" >\r\n"; 
+      $text_ok .=  $this->Texto_tag; 
+      $text_ok .=  "</DOC>\r\n"; 
+      $xml = new nDOCGEN($text_ok,"RTF"); 
+      fwrite($rtf_f, $xml->get_result_file());
+      fclose($rtf_f);
+   }
+
+   function nm_conv_data_db($dt_in, $form_in, $form_out)
+   {
+       $dt_out = $dt_in;
+       if (strtoupper($form_in) == "DB_FORMAT") {
+           if ($dt_out == "null" || $dt_out == "")
+           {
+               $dt_out = "";
+               return $dt_out;
+           }
+           $form_in = "AAAA-MM-DD";
+       }
+       if (strtoupper($form_out) == "DB_FORMAT") {
+           if (empty($dt_out))
+           {
+               $dt_out = "null";
+               return $dt_out;
+           }
+           $form_out = "AAAA-MM-DD";
+       }
+       if (strtoupper($form_out) == "SC_FORMAT_REGION") {
+           $this->nm_data->SetaData($dt_in, strtoupper($form_in));
+           $prep_out  = (strpos(strtolower($form_in), "dd") !== false) ? "dd" : "";
+           $prep_out .= (strpos(strtolower($form_in), "mm") !== false) ? "mm" : "";
+           $prep_out .= (strpos(strtolower($form_in), "aa") !== false) ? "aaaa" : "";
+           $prep_out .= (strpos(strtolower($form_in), "yy") !== false) ? "aaaa" : "";
+           return $this->nm_data->FormataSaida($this->nm_data->FormatRegion("DT", $prep_out));
+       }
+       else {
+           nm_conv_form_data($dt_out, $form_in, $form_out);
+           return $dt_out;
+       }
+   }
+   function progress_bar_end()
+   {
+      unset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_file']);
+      if (is_file($this->Ini->root . $this->Ini->path_imag_temp . "/" . $this->Arquivo))
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_file'] = $this->Ini->root . $this->Ini->path_imag_temp . "/" . $this->Arquivo;
+      }
+      $path_doc_md5 = md5($this->Ini->path_imag_temp . "/" . $this->Arquivo);
+      $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar'][$path_doc_md5][0] = $this->Ini->path_imag_temp . "/" . $this->Arquivo;
+      $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar'][$path_doc_md5][1] = $this->Tit_doc;
+      $Mens_bar = $this->Ini->Nm_lang['lang_othr_file_msge'];
+      if ($_SESSION['scriptcase']['charset'] != "UTF-8") {
+          $Mens_bar = sc_convert_encoding($Mens_bar, "UTF-8", $_SESSION['scriptcase']['charset']);
+      }
+      $this->pb->setProgressbarMessage($Mens_bar);
+      $this->pb->setDownloadLink($this->Ini->path_imag_temp . "/" . $this->Arquivo);
+      $this->pb->setDownloadMd5($path_doc_md5);
+      $this->pb->completed();
+   }
+   //---- 
+   function monta_html()
+   {
+      global $nm_url_saida, $nm_lang;
+      include($this->Ini->path_btn . $this->Ini->Str_btn_grid);
+      unset($_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_file']);
+      if (is_file($this->Ini->root . $this->Ini->path_imag_temp . "/" . $this->Arquivo))
+      {
+          $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar']['rtf_file'] = $this->Ini->root . $this->Ini->path_imag_temp . "/" . $this->Arquivo;
+      }
+      $path_doc_md5 = md5($this->Ini->path_imag_temp . "/" . $this->Arquivo);
+      $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar'][$path_doc_md5][0] = $this->Ini->path_imag_temp . "/" . $this->Arquivo;
+      $_SESSION['sc_session'][$this->Ini->sc_page]['generar_cod_bar'][$path_doc_md5][1] = $this->Tit_doc;
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+<HTML<?php echo $_SESSION['scriptcase']['reg_conf']['html_dir'] ?>>
+<HEAD>
+ <TITLE>GENERAR CODIGOS DE BARRA :: RTF</TITLE>
+ <META http-equiv="Content-Type" content="text/html; charset=<?php echo $_SESSION['scriptcase']['charset_html'] ?>" />
+<?php
+if ($_SESSION['scriptcase']['proc_mobile'])
+{
+?>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<?php
+}
+?>
+  <META http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT"/>
+  <META http-equiv="Last-Modified" content="<?php echo gmdate("D, d M Y H:i:s"); ?> GMT"/>
+  <META http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+  <META http-equiv="Cache-Control" content="post-check=0, pre-check=0"/>
+  <META http-equiv="Pragma" content="no-cache"/>
+ <link rel="shortcut icon" href="../_lib/img/scriptcase__NM__ico__NM__favicon.ico">
+  <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_all ?>_export.css" /> 
+  <link rel="stylesheet" type="text/css" href="../_lib/css/<?php echo $this->Ini->str_schema_all ?>_export<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" /> 
+ <?php
+ if(isset($this->Ini->str_google_fonts) && !empty($this->Ini->str_google_fonts))
+ {
+ ?>
+    <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->str_google_fonts ?>" />
+ <?php
+ }
+ ?>
+  <link rel="stylesheet" type="text/css" href="../_lib/buttons/<?php echo $this->Ini->Str_btn_css ?>" /> 
+</HEAD>
+<BODY class="scExportPage">
+<?php echo $this->Ini->Ajax_result_set ?>
+<table style="border-collapse: collapse; border-width: 0; height: 100%; width: 100%"><tr><td style="padding: 0; text-align: center; vertical-align: middle">
+ <table class="scExportTable" align="center">
+  <tr>
+   <td class="scExportTitle" style="height: 25px">RTF</td>
+  </tr>
+  <tr>
+   <td class="scExportLine" style="width: 100%">
+    <table style="border-collapse: collapse; border-width: 0; width: 100%"><tr><td class="scExportLineFont" style="padding: 3px 0 0 0" id="idMessage">
+    <?php echo $this->Ini->Nm_lang['lang_othr_file_msge'] ?>
+    </td><td class="scExportLineFont" style="text-align:right; padding: 3px 0 0 0">
+     <?php echo nmButtonOutput($this->arr_buttons, "bexportview", "document.Fview.submit()", "document.Fview.submit()", "idBtnView", "", "", "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "", "");
+ ?>
+     <?php echo nmButtonOutput($this->arr_buttons, "bdownload", "document.Fdown.submit()", "document.Fdown.submit()", "idBtnDown", "", "", "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "", "");
+ ?>
+     <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "document.F0.submit()", "document.F0.submit()", "idBtnBack", "", "", "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "", "only_text", "text_right", "", "", "", "", "", "", "");
+ ?>
+    </td></tr></table>
+   </td>
+  </tr>
+ </table>
+</td></tr></table>
+<form name="Fview" method="get" action="<?php echo $this->Ini->path_imag_temp . "/" . $this->Arquivo ?>" target="_blank" style="display: none"> 
+</form>
+<form name="Fdown" method="get" action="generar_cod_bar_download.php" target="_blank" style="display: none"> 
+<input type="hidden" name="script_case_init" value="<?php echo NM_encode_input($this->Ini->sc_page); ?>"> 
+<input type="hidden" name="nm_tit_doc" value="generar_cod_bar"> 
+<input type="hidden" name="nm_name_doc" value="<?php echo $path_doc_md5 ?>"> 
+</form>
+<FORM name="F0" method=post action="./"> 
+<INPUT type="hidden" name="script_case_init" value="<?php echo NM_encode_input($this->Ini->sc_page); ?>"> 
+<INPUT type="hidden" name="nmgp_opcao" value="volta_grid"> 
+</FORM> 
+</BODY>
+</HTML>
+<?php
+   }
+   function nm_gera_mask(&$nm_campo, $nm_mask)
+   { 
+      $trab_campo = $nm_campo;
+      $trab_mask  = $nm_mask;
+      $tam_campo  = strlen($nm_campo);
+      $trab_saida = "";
+      $str_highlight_ini = "";
+      $str_highlight_fim = "";
+      if(substr($nm_campo, 0, 23) == '<div class="highlight">' && substr($nm_campo, -6) == '</div>')
+      {
+           $str_highlight_ini = substr($nm_campo, 0, 23);
+           $str_highlight_fim = substr($nm_campo, -6);
+
+           $trab_campo = substr($nm_campo, 23, -6);
+           $tam_campo  = strlen($trab_campo);
+      }      $mask_num = false;
+      for ($x=0; $x < strlen($trab_mask); $x++)
+      {
+          if (substr($trab_mask, $x, 1) == "#")
+          {
+              $mask_num = true;
+              break;
+          }
+      }
+      if ($mask_num )
+      {
+          $ver_duas = explode(";", $trab_mask);
+          if (isset($ver_duas[1]) && !empty($ver_duas[1]))
+          {
+              $cont1 = count(explode("#", $ver_duas[0])) - 1;
+              $cont2 = count(explode("#", $ver_duas[1])) - 1;
+              if ($cont2 >= $tam_campo)
+              {
+                  $trab_mask = $ver_duas[1];
+              }
+              else
+              {
+                  $trab_mask = $ver_duas[0];
+              }
+          }
+          $tam_mask = strlen($trab_mask);
+          $xdados = 0;
+          for ($x=0; $x < $tam_mask; $x++)
+          {
+              if (substr($trab_mask, $x, 1) == "#" && $xdados < $tam_campo)
+              {
+                  $trab_saida .= substr($trab_campo, $xdados, 1);
+                  $xdados++;
+              }
+              elseif ($xdados < $tam_campo)
+              {
+                  $trab_saida .= substr($trab_mask, $x, 1);
+              }
+          }
+          if ($xdados < $tam_campo)
+          {
+              $trab_saida .= substr($trab_campo, $xdados);
+          }
+          $nm_campo = $str_highlight_ini . $trab_saida . $str_highlight_ini;
+          return;
+      }
+      for ($ix = strlen($trab_mask); $ix > 0; $ix--)
+      {
+           $char_mask = substr($trab_mask, $ix - 1, 1);
+           if ($char_mask != "x" && $char_mask != "z")
+           {
+               $trab_saida = $char_mask . $trab_saida;
+           }
+           else
+           {
+               if ($tam_campo != 0)
+               {
+                   $trab_saida = substr($trab_campo, $tam_campo - 1, 1) . $trab_saida;
+                   $tam_campo--;
+               }
+               else
+               {
+                   $trab_saida = "0" . $trab_saida;
+               }
+           }
+      }
+      if ($tam_campo != 0)
+      {
+          $trab_saida = substr($trab_campo, 0, $tam_campo) . $trab_saida;
+          $trab_mask  = str_repeat("z", $tam_campo) . $trab_mask;
+      }
+   
+      $iz = 0; 
+      for ($ix = 0; $ix < strlen($trab_mask); $ix++)
+      {
+           $char_mask = substr($trab_mask, $ix, 1);
+           if ($char_mask != "x" && $char_mask != "z")
+           {
+               if ($char_mask == "." || $char_mask == ",")
+               {
+                   $trab_saida = substr($trab_saida, 0, $iz) . substr($trab_saida, $iz + 1);
+               }
+               else
+               {
+                   $iz++;
+               }
+           }
+           elseif ($char_mask == "x" || substr($trab_saida, $iz, 1) != "0")
+           {
+               $ix = strlen($trab_mask) + 1;
+           }
+           else
+           {
+               $trab_saida = substr($trab_saida, 0, $iz) . substr($trab_saida, $iz + 1);
+           }
+      }
+      $nm_campo = $str_highlight_ini . $trab_saida . $str_highlight_ini;
+   } 
+function trazabilidad($cod, $art, $centro, $id_cau)
+{
+$_SESSION['scriptcase']['generar_cod_bar']['contr_erro'] = 'on';
+if (!isset($_SESSION['usr_empresa'])) {$_SESSION['usr_empresa'] = "";}
+if (!isset($this->sc_temp_usr_empresa)) {$this->sc_temp_usr_empresa = (isset($_SESSION['usr_empresa'])) ? $_SESSION['usr_empresa'] : "";}
+if (!isset($_SESSION['usr_login'])) {$_SESSION['usr_login'] = "";}
+if (!isset($this->sc_temp_usr_login)) {$this->sc_temp_usr_login = (isset($_SESSION['usr_login'])) ? $_SESSION['usr_login'] : "";}
+  
+$momento_actual=date("Y-m-d H:i:s");
+
+ 
+      $nm_select = "select factura_proveedor,proveedorid from _tmp_orden_compra where id=$id_cau"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $this->dscau = array();
+      if ($SCrx = $this->Db->Execute($nm_select)) 
+      { 
+          $SCy = 0; 
+          $nm_count = $SCrx->FieldCount();
+          while (!$SCrx->EOF)
+          { 
+                 $SCrx->fields[1] = str_replace(',', '.', $SCrx->fields[1]);
+                 $SCrx->fields[1] = (strpos(strtolower($SCrx->fields[1]), "e")) ? (float)$SCrx->fields[1] : $SCrx->fields[1];
+                 $SCrx->fields[1] = (string)$SCrx->fields[1];
+                 for ($SCx = 0; $SCx < $nm_count; $SCx++)
+                 { 
+                        $this->dscau[$SCy] [$SCx] = $SCrx->fields[$SCx];
+                 }
+                 $SCy++; 
+                 $SCrx->MoveNext();
+          } 
+          $SCrx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $this->dscau = false;
+          $this->dscau_erro = $this->Db->ErrorMsg();
+      } 
+;
+$num_fact=$this->dscau[0][0];
+$num_prov=$this->dscau[0][1];
+
+ 
+      $nm_select = "select nombre from articulo where idarticulo=$art"; 
+      $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select; 
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+      $this->ds = array();
+      if ($SCrx = $this->Db->Execute($nm_select)) 
+      { 
+          $SCy = 0; 
+          $nm_count = $SCrx->FieldCount();
+          while (!$SCrx->EOF)
+          { 
+                 for ($SCx = 0; $SCx < $nm_count; $SCx++)
+                 { 
+                        $this->ds[$SCy] [$SCx] = $SCrx->fields[$SCx];
+                 }
+                 $SCy++; 
+                 $SCrx->MoveNext();
+          } 
+          $SCrx->Close();
+      } 
+      elseif (isset($GLOBALS["NM_ERRO_IBASE"]) && $GLOBALS["NM_ERRO_IBASE"] != 1)  
+      { 
+          $this->ds = false;
+          $this->ds_erro = $this->Db->ErrorMsg();
+      } 
+;
+$nomart=$this->ds[0][0];
+
+$insert_table  = 'trazabilidad_seriales';      
+$insert_fields = array(   
+     'serial' => "'$cod'",
+     'articulo' => "'$art'",
+	 'fecha_mov' => "'$momento_actual'",
+	 'usuario' => "'$this->sc_temp_usr_login'",
+	 'tipo_mov' => "'1'",
+	 'nombre_articulo' => "'$nomart'",
+	 'centro_costo' => "'$centro'",
+	 'matriz' => "'$this->sc_temp_usr_empresa'",
+	 'observacion' => "'ENTRADA X COMPRA'",
+	 'documento' => "'$num_fact'",
+	 'proveedor' => "'$num_prov'",
+ );
+
+$insert_sql = 'INSERT INTO ' . $insert_table
+    . ' ('   . implode(', ', array_keys($insert_fields))   . ')'
+    . ' VALUES ('    . implode(', ', array_values($insert_fields)) . ')';
+
+
+     $nm_select = $insert_sql; 
+         $_SESSION['scriptcase']['sc_sql_ult_comando'] = $nm_select;
+      $_SESSION['scriptcase']['sc_sql_ult_conexao'] = ''; 
+         $rf = $this->Db->Execute($nm_select);
+         if ($rf === false)
+         {
+             $this->Erro->mensagem (__FILE__, __LINE__, "banco", $this->Ini->Nm_lang['lang_errm_dber'], $this->Db->ErrorMsg());
+             if ($this->Ini->sc_tem_trans_banco)
+             {
+                 $this->Db->RollbackTrans(); 
+                 $this->Ini->sc_tem_trans_banco = false;
+             }
+             exit;
+         }
+         $rf->Close();
+      ;
+if (isset($this->sc_temp_usr_login)) {$_SESSION['usr_login'] = $this->sc_temp_usr_login;}
+if (isset($this->sc_temp_usr_empresa)) {$_SESSION['usr_empresa'] = $this->sc_temp_usr_empresa;}
+$_SESSION['scriptcase']['generar_cod_bar']['contr_erro'] = 'off';
+}
+}
+
+?>

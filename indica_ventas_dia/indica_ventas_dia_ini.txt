@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+indica_ventas_dia
+SIM
+blank
+indica_ventas_dia
+LigMd5

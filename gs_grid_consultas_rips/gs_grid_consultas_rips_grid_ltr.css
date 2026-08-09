@@ -1,0 +1,52 @@
+.css_codigo_prestador_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_codigo_prestador_grid_line {text-align: center;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_numero_autorizacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_numero_autorizacion_grid_line {vertical-align: top;text-align: center;}
+.css_codigo_cups_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_codigo_cups_grid_line {text-align: center;}
+.css_modalidad_servicios_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_modalidad_servicios_grid_line {vertical-align: top;text-align: right;}
+.css_grupo_servicios_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_grupo_servicios_grid_line {vertical-align: top;text-align: right;}
+.css_codigo_servicios_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_codigo_servicios_grid_line {vertical-align: top;text-align: right;}
+.css_finalidad_consulta_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_finalidad_consulta_grid_line {vertical-align: top;text-align: center;}
+.css_causa_externa_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_causa_externa_grid_line {vertical-align: top;text-align: center;}
+.css_diagnostico_principal_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_diagnostico_principal_grid_line {text-align: center;}
+.css_diagnostico_sec1_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_diagnostico_sec1_grid_line {text-align: center;}
+.css_diagnostico_sec2_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_diagnostico_sec2_grid_line {text-align: center;}
+.css_diagnostico_sec3_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_diagnostico_sec3_grid_line {text-align: center;}
+.css_tipo_diagnostico_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tipo_diagnostico_grid_line {text-align: center;}
+.css_medico_tipo_id_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_medico_tipo_id_grid_line {text-align: center;}
+.css_medico_identificacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_medico_identificacion_grid_line {text-align: center;}
+.css_valor_unitario_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_valor_unitario_grid_line {text-align: center;}
+.css_concepto_recaudo_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_concepto_recaudo_grid_line {text-align: center;}
+.css_valor_moderadora_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_valor_moderadora_grid_line {text-align: center;}
+.css_numero_factura_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_numero_factura_grid_line {text-align: center;}
+.css_consecutivo_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_consecutivo_grid_line {text-align: center;}
+.css_id_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_cita_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cita_grid_line {vertical-align: top;text-align: right;}
+.css_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_control_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_control_grid_line {vertical-align: top;text-align: right;}
+.css_codigo_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_codigo_consulta_grid_line {vertical-align: top;text-align: right;}

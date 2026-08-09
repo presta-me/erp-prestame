@@ -1,0 +1,30 @@
+.css_serial_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_serial_grid_line {vertical-align: top;text-align: left;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_sede_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sede_grid_line {vertical-align: middle;text-align: left;}
+.css_tercero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tercero_grid_line {vertical-align: middle;text-align: left;}
+.css_observacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: left;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_saldo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_saldo_grid_line {vertical-align: top;text-align: right;}
+.css_movii_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_movii_grid_line {text-align: center;}
+.css_id_factura_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_id_factura_grid_line {vertical-align: top;text-align: left;}
+.css_iddevolucion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_iddevolucion_grid_line {vertical-align: top;text-align: left;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: left;}
+.css_devolver_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_devolver_grid_line {text-align: center;}
+.css_imprimir_ticket_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_imprimir_ticket_grid_line {text-align: left;}
+.css_imprimir_pdf_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_imprimir_pdf_grid_line {text-align: left;}
+.css_idnota_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_idnota_grid_line {vertical-align: top;text-align: right;}

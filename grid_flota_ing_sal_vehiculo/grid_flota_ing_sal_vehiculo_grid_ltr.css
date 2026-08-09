@@ -1,0 +1,10 @@
+.css_placa_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_placa_grid_line {vertical-align: top;text-align: left;}
+.css_ingreso_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_ingreso_grid_line {vertical-align: top;text-align: center;}
+.css_marca_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_marca_grid_line {vertical-align: top;text-align: left;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_vehiculo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_tipo_vehiculo_grid_line {vertical-align: top;text-align: right;}

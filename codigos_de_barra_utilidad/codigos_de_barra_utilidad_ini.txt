@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+codigos_de_barra_utilidad
+NAO
+blank
+codigos_de_barra_utilidad
+LigMd5

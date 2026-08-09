@@ -1,0 +1,30 @@
+.css_ref_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_ref_grid_line {vertical-align: top;text-align: right;}
+.css_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;width: 350px;text-align: right;}
+.css_marca_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_marca_grid_line {vertical-align: top;text-align: right;}
+.css_grupo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_grupo_grid_line {vertical-align: top;text-align: right;}
+.css_subgrupo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subgrupo_grid_line {vertical-align: top;text-align: right;}
+.css_und_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_und_grid_line {vertical-align: top;text-align: right;}
+.css_costo_p_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_costo_p_grid_line {vertical-align: top;text-align: right;}
+.css_mes1_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mes1_grid_line {text-align: right;}
+.css_mes2_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mes2_grid_line {text-align: right;}
+.css_cantidad_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_cant_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cant_grid_line {vertical-align: top;text-align: right;}
+.css_pendiente_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_pendiente_grid_line {vertical-align: top;text-align: right;}
+.css_fec_ultma_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fec_ultma_grid_line {vertical-align: top;text-align: center;}
+.css_new_sug_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_new_sug_grid_line {text-align: right;}
+.css_stock_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_stock_grid_line {font-weight:bold;text-align: right;}

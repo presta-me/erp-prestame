@@ -1,0 +1,1 @@
+control_gen_etiquetas_compras

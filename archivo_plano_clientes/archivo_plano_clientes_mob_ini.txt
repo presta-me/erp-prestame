@@ -1,0 +1,7 @@
+archivo_plano_clientes_mob.php
+gestion_erp
+archivo_plano_clientes_mob
+NAO
+contr
+archivo_plano_clientes
+LigMd5

@@ -1,0 +1,7 @@
+control_historico_ventas_x_articulo_mob.php
+gestion_erp
+control_historico_ventas_x_articulo_mob
+NAO
+contr
+control_historico_ventas_x_articulo
+LigMd5

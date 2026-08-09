@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+documento_notas_bancarias
+NAO
+blank
+documento_notas_bancarias
+LigMd5

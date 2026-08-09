@@ -1,0 +1,1582 @@
+<?php
+
+if (!isset($this->NM_ajax_info['param']['buffer_output']) || !$this->NM_ajax_info['param']['buffer_output'])
+{
+    $sOBContents = ob_get_contents();
+    ob_end_clean();
+}
+
+?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+
+<html<?php echo $_SESSION['scriptcase']['reg_conf']['html_dir'] ?>>
+<HEAD>
+ <TITLE><?php if ('novo' == $this->nmgp_opcao) { echo strip_tags("Crear convocatoria"); } else { echo strip_tags("Actualización de convocatoria"); } ?></TITLE>
+ <META http-equiv="Content-Type" content="text/html; charset=<?php echo $_SESSION['scriptcase']['charset_html'] ?>" />
+ <META http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT"/>
+ <META http-equiv="Last-Modified" content="<?php echo gmdate("D, d M Y H:i:s"); ?> GMT"/>
+ <META http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+ <META http-equiv="Cache-Control" content="post-check=0, pre-check=0"/>
+ <META http-equiv="Pragma" content="no-cache"/>
+ <link rel="shortcut icon" href="../_lib/img/scriptcase__NM__ico__NM__favicon.ico">
+<?php
+header("X-XSS-Protection: 0");
+?>
+<?php
+
+if (isset($_SESSION['scriptcase']['device_mobile']) && $_SESSION['scriptcase']['device_mobile'] && $_SESSION['scriptcase']['display_mobile'])
+{
+?>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<?php
+}
+
+?>
+ <link rel="stylesheet" href="<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/thickbox/thickbox.css" type="text/css" media="screen" />
+ <SCRIPT type="text/javascript">
+  var sc_pathToTB = '<?php echo $this->Ini->path_prod ?>/third/jquery_plugin/thickbox/';
+  var sc_tbLangClose = "<?php echo html_entity_decode($this->Ini->Nm_lang["lang_tb_close"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>";
+  var sc_tbLangEsc = "<?php echo html_entity_decode($this->Ini->Nm_lang["lang_tb_esc"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]) ?>";
+ </SCRIPT>
+ <SCRIPT type="text/javascript">
+  var sc_blockCol = '<?php echo $this->Ini->Block_img_col; ?>';
+  var sc_blockExp = '<?php echo $this->Ini->Block_img_exp; ?>';
+  var sc_ajaxBg = '<?php echo $this->Ini->Color_bg_ajax; ?>';
+  var sc_ajaxBordC = '<?php echo $this->Ini->Border_c_ajax; ?>';
+  var sc_ajaxBordS = '<?php echo $this->Ini->Border_s_ajax; ?>';
+  var sc_ajaxBordW = '<?php echo $this->Ini->Border_w_ajax; ?>';
+  var sc_ajaxMsgTime = 2;
+  var sc_img_status_ok = '<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Img_status_ok; ?>';
+  var sc_img_status_err = '<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Img_status_err; ?>';
+  var sc_css_status = '<?php echo $this->Ini->Css_status; ?>';
+  var sc_img_mupload_pending = '<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Img_mupload_pending; ?>';
+  var sc_img_mupload_finished = '<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Img_mupload_finished; ?>';
+ </SCRIPT>
+        <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery/js/jquery.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery/js/jquery-ui.js"></SCRIPT>
+ <link rel="stylesheet" href="<?php echo $this->Ini->path_prod ?>/third/jquery/css/smoothness/jquery-ui.css" type="text/css" media="screen" />
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.iframe-transport.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.fileupload.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery_plugin/malsup-blockui/jquery.blockUI.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->path_prod; ?>/third/jquery_plugin/thickbox/thickbox-compressed.js"></SCRIPT>
+ <style type="text/css">
+  #quicksearchph_t {
+   position: relative;
+  }
+  #quicksearchph_t img {
+   position: absolute;
+   top: 0;
+   right: 0;
+  }
+ </style>
+ <style type="text/css">
+  .fileinput-button-padding {
+   padding: 3px 10px !important;
+  }
+  .fileinput-button {
+   position: relative;
+   overflow: hidden;
+   float: left;
+   margin-right: 4px;
+  }
+  .fileinput-button input {
+   position: absolute;
+   top: 0;
+   right: 0;
+   margin: 0;
+   border: solid transparent;
+   border-width: 0 0 100px 200px;
+   opacity: 0;
+   filter: alpha(opacity=0);
+   -moz-transform: translate(-300px, 0) scale(4);
+   direction: ltr;
+   cursor: pointer;
+  }
+ </style>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>scInput.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.scInput.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.scInput2.js"></SCRIPT>
+ <SCRIPT type="text/javascript" src="<?php echo $this->Ini->url_lib_js; ?>jquery.fieldSelection.js"></SCRIPT>
+ <?php
+ if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['embutida_pdf']))
+ {
+ ?>
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_form.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_form<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_tab.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_tab<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/buttons/<?php echo $this->Ini->Str_btn_form . '/' . $this->Ini->Str_btn_form ?>.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_calendar.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_calendar<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_progressbar.css" />
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>_lib/css/<?php echo $this->Ini->str_schema_all ?>_progressbar<?php echo $_SESSION['scriptcase']['reg_conf']['css_dir'] ?>.css" />
+<?php
+   include_once("../_lib/css/" . $this->Ini->str_schema_all . "_tab.php");
+ }
+?>
+ <link rel="stylesheet" type="text/css" href="<?php echo $this->Ini->path_link ?>form_convocatoria/form_convocatoria_<?php echo strtolower($_SESSION['scriptcase']['reg_conf']['css_dir']) ?>.css" />
+
+<script>
+var scFocusFirstErrorField = false;
+var scFocusFirstErrorName  = "<?php echo $this->scFormFocusErrorName; ?>";
+</script>
+
+<?php
+include_once("form_convocatoria_sajax_js.php");
+?>
+<script type="text/javascript">
+if (document.getElementById("id_error_display_fixed"))
+{
+ scCenterFixedElement("id_error_display_fixed");
+}
+var posDispLeft = 0;
+var posDispTop = 0;
+var Nm_Proc_Atualiz = false;
+function findPos(obj)
+{
+ var posCurLeft = posCurTop = 0;
+ if (obj.offsetParent)
+ {
+  posCurLeft = obj.offsetLeft
+  posCurTop = obj.offsetTop
+  while (obj = obj.offsetParent)
+  {
+   posCurLeft += obj.offsetLeft
+   posCurTop += obj.offsetTop
+  }
+ }
+ posDispLeft = posCurLeft - 10;
+ posDispTop = posCurTop + 30;
+}
+var Nav_permite_ret = "<?php if ($this->Nav_permite_ret) { echo 'S'; } else { echo 'N'; } ?>";
+var Nav_permite_ava = "<?php if ($this->Nav_permite_ava) { echo 'S'; } else { echo 'N'; } ?>";
+var Nav_binicio     = "<?php echo $this->arr_buttons['binicio']['type']; ?>";
+var Nav_binicio_off = "<?php echo $this->arr_buttons['binicio_off']['type']; ?>";
+var Nav_bavanca     = "<?php echo $this->arr_buttons['bavanca']['type']; ?>";
+var Nav_bavanca_off = "<?php echo $this->arr_buttons['bavanca_off']['type']; ?>";
+var Nav_bretorna    = "<?php echo $this->arr_buttons['bretorna']['type']; ?>";
+var Nav_bretorna_off = "<?php echo $this->arr_buttons['bretorna_off']['type']; ?>";
+var Nav_bfinal      = "<?php echo $this->arr_buttons['bfinal']['type']; ?>";
+var Nav_bfinal_off  = "<?php echo $this->arr_buttons['bfinal_off']['type']; ?>";
+function nav_atualiza(str_ret, str_ava, str_pos)
+{
+<?php
+ if (isset($this->NM_btn_navega) && 'N' == $this->NM_btn_navega)
+ {
+     echo " return;";
+ }
+ else
+ {
+?>
+ if ('S' == str_ret)
+ {
+<?php
+    if ($this->nmgp_botoes['first'] == "on")
+    {
+?>
+       $("#sc_b_ini_" + str_pos).show();
+       $("#sc_b_ini_off_" + str_pos).hide().prop("disabled", false);
+       $("#gbl_sc_b_ini_" + str_pos).show();
+       $("#gbl_sc_b_ini_off_" + str_pos).hide();
+<?php
+    }
+    if ($this->nmgp_botoes['back'] == "on")
+    {
+?>
+       $("#sc_b_ret_" + str_pos).show();
+       $("#sc_b_ret_off_" + str_pos).hide().prop("disabled", false);
+       $("#gbl_sc_b_ret_" + str_pos).show();
+       $("#gbl_sc_b_ret_off_" + str_pos).hide();
+<?php
+    }
+?>
+ }
+ else
+ {
+<?php
+    if ($this->nmgp_botoes['first'] == "on")
+    {
+?>
+       $("#sc_b_ini_" + str_pos).hide();
+       $("#sc_b_ini_off_" + str_pos).prop("disabled", true).show();
+       $("#gbl_sc_b_ini_" + str_pos).hide();
+       $("#gbl_sc_b_ini_off_" + str_pos).show();
+<?php
+    }
+    if ($this->nmgp_botoes['back'] == "on")
+    {
+?>
+       $("#sc_b_ret_" + str_pos).hide();
+       $("#sc_b_ret_off_" + str_pos).prop("disabled", true).show();
+       $("#gbl_sc_b_ret_" + str_pos).hide();
+       $("#gbl_sc_b_ret_off_" + str_pos).show();
+<?php
+    }
+?>
+ }
+ if ('S' == str_ava)
+ {
+<?php
+    if ($this->nmgp_botoes['last'] == "on")
+    {
+?>
+       $("#sc_b_fim_" + str_pos).show();
+       $("#sc_b_fim_off_" + str_pos).hide().prop("disabled", false);
+       $("#gbl_sc_b_fim_" + str_pos).show();
+       $("#gbl_sc_b_fim_off_" + str_pos).hide();
+<?php
+    }
+    if ($this->nmgp_botoes['forward'] == "on")
+    {
+?>
+       $("#sc_b_avc_" + str_pos).show();
+       $("#sc_b_avc_off_" + str_pos).hide().prop("disabled", false);
+       $("#gbl_sc_b_avc_" + str_pos).show();
+       $("#gbl_sc_b_avc_off_" + str_pos).hide();
+<?php
+    }
+?>
+ }
+ else
+ {
+<?php
+    if ($this->nmgp_botoes['last'] == "on")
+    {
+?>
+       $("#sc_b_fim_" + str_pos).hide();
+       $("#sc_b_fim_off_" + str_pos).prop("disabled", true).show();
+       $("#gbl_sc_b_fim_" + str_pos).hide();
+       $("#gbl_sc_b_fim_off_" + str_pos).show();
+<?php
+    }
+    if ($this->nmgp_botoes['forward'] == "on")
+    {
+?>
+       $("#sc_b_avc_" + str_pos).hide();
+       $("#sc_b_avc_off_" + str_pos).prop("disabled", true).show();
+       $("#gbl_sc_b_avc_" + str_pos).hide();
+       $("#gbl_sc_b_avc_off_" + str_pos).show();
+<?php
+    }
+?>
+ }
+<?php
+  }
+?>
+}
+function nav_liga_img()
+{
+ sExt = sImg.substr(sImg.length - 4);
+ sImg = sImg.substr(0, sImg.length - 4);
+ if ('_off' == sImg.substr(sImg.length - 4))
+ {
+  sImg = sImg.substr(0, sImg.length - 4);
+ }
+ sImg += sExt;
+}
+function nav_desliga_img()
+{
+ sExt = sImg.substr(sImg.length - 4);
+ sImg = sImg.substr(0, sImg.length - 4);
+ if ('_off' != sImg.substr(sImg.length - 4))
+ {
+  sImg += '_off';
+ }
+ sImg += sExt;
+}
+function summary_atualiza(reg_ini, reg_qtd, reg_tot)
+{
+    nm_sumario = "[<?php echo substr($this->Ini->Nm_lang['lang_othr_smry_info'], strpos($this->Ini->Nm_lang['lang_othr_smry_info'], "?final?")) ?>]";
+    nm_sumario = nm_sumario.replace("?final?", reg_qtd);
+    nm_sumario = nm_sumario.replace("?total?", reg_tot);
+    if (reg_qtd < 1) {
+        nm_sumario = "";
+    }
+    if (document.getElementById("sc_b_summary_b")) document.getElementById("sc_b_summary_b").innerHTML = nm_sumario;
+}
+function navpage_atualiza(str_navpage)
+{
+    if (document.getElementById("sc_b_navpage_b")) document.getElementById("sc_b_navpage_b").innerHTML = str_navpage;
+}
+<?php
+
+include_once('form_convocatoria_jquery.php');
+
+?>
+
+ var scQSInit = true;
+ var scQSPos  = {};
+ var Dyn_Ini  = true;
+ $(function() {
+
+  scJQElementsAdd('');
+
+  scJQGeneralAdd();
+
+  $('#SC_fast_search_t').keyup(function(e) {
+   scQuickSearchKeyUp('t', e);
+  });
+
+  $(document).bind('drop dragover', function (e) {
+      e.preventDefault();
+  });
+
+  var i, iTestWidth, iMaxLabelWidth = 0, $labelList = $(".scUiLabelWidthFix");
+  for (i = 0; i < $labelList.length; i++) {
+    iTestWidth = $($labelList[i]).width();
+    sTestWidth = iTestWidth + "";
+    if ("" == iTestWidth) {
+      iTestWidth = 0;
+    }
+    else if ("px" == sTestWidth.substr(sTestWidth.length - 2)) {
+      iTestWidth = parseInt(sTestWidth.substr(0, sTestWidth.length - 2));
+    }
+    iMaxLabelWidth = Math.max(iMaxLabelWidth, iTestWidth);
+  }
+  if (0 < iMaxLabelWidth) {
+    $(".scUiLabelWidthFix").css("width", iMaxLabelWidth + "px");
+  }
+<?php
+if (!$this->NM_ajax_flag && isset($this->NM_non_ajax_info['ajaxJavascript']) && !empty($this->NM_non_ajax_info['ajaxJavascript']))
+{
+    foreach ($this->NM_non_ajax_info['ajaxJavascript'] as $aFnData)
+    {
+?>
+  <?php echo $aFnData[0]; ?>(<?php echo implode(', ', $aFnData[1]); ?>);
+
+<?php
+    }
+}
+?>
+ });
+
+   $(window).on('load', function() {
+     scQuickSearchInit(false, '');
+     if (document.getElementById('SC_fast_search_t')) {
+         scQuickSearchKeyUp('t', null);
+     }
+     scQSInit = false;
+   });
+   function scQuickSearchSubmit_t() {
+     nm_move('fast_search', 't');
+   }
+
+   function scQuickSearchInit(bPosOnly, sPos) {
+     if (!bPosOnly) {
+       if (document.getElementById('SC_fast_search_t')) {
+           if ('' == sPos || 't' == sPos) {
+               scQuickSearchSize('SC_fast_search_t', 'SC_fast_search_close_t', 'SC_fast_search_submit_t', 'quicksearchph_t');
+           }
+       }
+     }
+   }
+   function scQuickSearchSize(sIdInput, sIdClose, sIdSubmit, sPlaceHolder) {
+     var oInput = $('#' + sIdInput),
+         oClose = $('#' + sIdClose),
+         oSubmit = $('#' + sIdSubmit),
+         oPlace = $('#' + sPlaceHolder),
+         iInputP = parseInt(oInput.css('padding-right')) || 0,
+         iInputB = parseInt(oInput.css('border-right-width')) || 0,
+         iInputW = oInput.outerWidth(),
+         iPlaceW = oPlace.outerWidth(),
+         oInputO = oInput.offset(),
+         oPlaceO = oPlace.offset(),
+         iNewRight;
+     iNewRight = (iPlaceW - iInputW) - (oInputO.left - oPlaceO.left) + iInputB + 1;
+     oInput.css({
+       'height': Math.max(oInput.height(), 16) + 'px',
+       'padding-right': iInputP + 16 + <?php echo $this->Ini->Str_qs_image_padding ?> + 'px'
+     });
+     oClose.css({
+       'right': iNewRight + <?php echo $this->Ini->Str_qs_image_padding ?> + 'px',
+       'cursor': 'pointer'
+     });
+     oSubmit.css({
+       'right': iNewRight + <?php echo $this->Ini->Str_qs_image_padding ?> + 'px',
+       'cursor': 'pointer'
+     });
+   }
+   function scQuickSearchKeyUp(sPos, e) {
+     if ('' != scQSInitVal && $('#SC_fast_search_' + sPos).val() == scQSInitVal && scQSInit) {
+       $('#SC_fast_search_close_' + sPos).show();
+       $('#SC_fast_search_submit_' + sPos).hide();
+     }
+     else {
+       $('#SC_fast_search_close_' + sPos).hide();
+       $('#SC_fast_search_submit_' + sPos).show();
+     }
+     if (null != e) {
+       var keyPressed = e.charCode || e.keyCode || e.which;
+       if (13 == keyPressed) {
+         if ('t' == sPos) scQuickSearchSubmit_t();
+       }
+     }
+   }
+ if($(".sc-ui-block-control").length) {
+  preloadBlock = new Image();
+  preloadBlock.src = "<?php echo $this->Ini->path_icones; ?>/" + sc_blockExp;
+ }
+
+ var show_block = {
+  
+ };
+
+ function toggleBlock(e) {
+  var block = e.data.block,
+      block_id = $(block).attr("id");
+      block_img = $("#" + block_id + " .sc-ui-block-control");
+
+  if (1 >= block.rows.length) {
+   return;
+  }
+
+  show_block[block_id] = !show_block[block_id];
+
+  if (show_block[block_id]) {
+    $(block).css("height", "100%");
+    if (block_img.length) block_img.attr("src", changeImgName(block_img.attr("src"), sc_blockCol));
+  }
+  else {
+    $(block).css("height", "");
+    if (block_img.length) block_img.attr("src", changeImgName(block_img.attr("src"), sc_blockExp));
+  }
+
+  for (var i = 1; i < block.rows.length; i++) {
+   if (show_block[block_id])
+    $(block.rows[i]).show();
+   else
+    $(block.rows[i]).hide();
+  }
+
+  if (show_block[block_id]) {
+  }
+ }
+
+ function changeImgName(imgOld, imgNew) {
+   var aOld = imgOld.split("/");
+   aOld.pop();
+   aOld.push(imgNew);
+   return aOld.join("/");
+ }
+
+</script>
+</HEAD>
+<?php
+$str_iframe_body = ('F' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] || 'R' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe']) ? 'margin: 2px;' : '';
+ if (isset($_SESSION['nm_aba_bg_color']))
+ {
+     $this->Ini->cor_bg_grid = $_SESSION['nm_aba_bg_color'];
+     $this->Ini->img_fun_pag = $_SESSION['nm_aba_bg_img'];
+ }
+if ($GLOBALS["erro_incl"] == 1)
+{
+    $this->nmgp_opcao = "novo";
+    $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['opc_ant'] = "novo";
+    $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['recarga'] = "novo";
+}
+if (empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['recarga']))
+{
+    $opcao_botoes = $this->nmgp_opcao;
+}
+else
+{
+    $opcao_botoes = $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['recarga'];
+}
+?>
+<body class="scFormPage" style="<?php echo $str_iframe_body; ?>">
+<?php
+
+if (!isset($this->NM_ajax_info['param']['buffer_output']) || !$this->NM_ajax_info['param']['buffer_output'])
+{
+    echo $sOBContents;
+}
+
+?>
+<div id="idJSSpecChar" style="display: none;"></div>
+<script type="text/javascript">
+function NM_tp_critica(TP)
+{
+    if (TP == 0 || TP == 1 || TP == 2)
+    {
+        nmdg_tipo_crit = TP;
+    }
+}
+</script> 
+<?php
+ include_once("form_convocatoria_js0.php");
+?>
+<script type="text/javascript"> 
+ function setLocale(oSel)
+ {
+  var sLocale = "";
+  if (-1 < oSel.selectedIndex)
+  {
+   sLocale = oSel.options[oSel.selectedIndex].value;
+  }
+  document.F1.nmgp_idioma_novo.value = sLocale;
+ }
+ function setSchema(oSel)
+ {
+  var sLocale = "";
+  if (-1 < oSel.selectedIndex)
+  {
+   sLocale = oSel.options[oSel.selectedIndex].value;
+  }
+  document.F1.nmgp_schema_f.value = sLocale;
+ }
+ </script>
+<form  name="F1" method="post" 
+               action="./" 
+               target="_self">
+<input type="hidden" name="nmgp_url_saida" value="">
+<?php
+if ('novo' == $this->nmgp_opcao || 'incluir' == $this->nmgp_opcao)
+{
+    $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['insert_validation'] = md5(time() . rand(1, 99999));
+?>
+<input type="hidden" name="nmgp_ins_valid" value="<?php echo $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['insert_validation']; ?>">
+<?php
+}
+?>
+<input type="hidden" name="nm_form_submit" value="1">
+<input type="hidden" name="nmgp_idioma_novo" value="">
+<input type="hidden" name="nmgp_schema_f" value="">
+<input type="hidden" name="nmgp_opcao" value="">
+<input type="hidden" name="nmgp_ancora" value="">
+<input type="hidden" name="nmgp_num_form" value="<?php  echo $this->form_encode_input($nmgp_num_form); ?>">
+<input type="hidden" name="nmgp_parms" value="">
+<input type="hidden" name="script_case_init" value="<?php  echo $this->form_encode_input($this->Ini->sc_page); ?>">
+<input type="hidden" name="script_case_session" value="<?php  echo $this->form_encode_input(session_id()); ?>">
+<input type="hidden" name="NM_cancel_return_new" value="<?php echo $this->NM_cancel_return_new ?>">
+<input type="hidden" name="csrf_token" value="<?php echo $this->scCsrfGetToken() ?>" />
+<input type="hidden" name="_sc_force_mobile" id="sc-id-mobile-control" value="" />
+<?php
+$_SESSION['scriptcase']['error_span_title']['form_convocatoria'] = $this->Ini->Error_icon_span;
+$_SESSION['scriptcase']['error_icon_title']['form_convocatoria'] = '' != $this->Ini->Err_ico_title ? $this->Ini->path_icones . '/' . $this->Ini->Err_ico_title : '';
+?>
+<div style="display: none; position: absolute; z-index: 1000" id="id_error_display_table_frame">
+<table class="scFormErrorTable">
+<tr><?php if ($this->Ini->Error_icon_span && '' != $this->Ini->Err_ico_title) { ?><td style="padding: 0px" rowspan="2"><img src="<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Err_ico_title; ?>" style="border-width: 0px" align="top"></td><?php } ?><td class="scFormErrorTitle"><table style="border-collapse: collapse; border-width: 0px; width: 100%"><tr><td class="scFormErrorTitleFont" style="padding: 0px; vertical-align: top; width: 100%"><?php if (!$this->Ini->Error_icon_span && '' != $this->Ini->Err_ico_title) { ?><img src="<?php echo $this->Ini->path_icones; ?>/<?php echo $this->Ini->Err_ico_title; ?>" style="border-width: 0px" align="top">&nbsp;<?php } ?><?php echo $this->Ini->Nm_lang['lang_errm_errt'] ?></td><td style="padding: 0px; vertical-align: top"><?php echo nmButtonOutput($this->arr_buttons, "berrm_clse", "scAjaxHideErrorDisplay('table')", "scAjaxHideErrorDisplay('table')", "", "", "", "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "");?>
+</td></tr></table></td></tr>
+<tr><td class="scFormErrorMessage"><span id="id_error_display_table_text"></span></td></tr>
+</table>
+</div>
+<div style="display: none; position: absolute; z-index: 1000" id="id_message_display_frame">
+ <table class="scFormMessageTable" id="id_message_display_content" style="width: 100%">
+  <tr id="id_message_display_title_line">
+   <td class="scFormMessageTitle" style="height: 20px"><?php
+if ('' != $this->Ini->Msg_ico_title) {
+?>
+<img src="<?php echo $this->Ini->path_icones . '/' . $this->Ini->Msg_ico_title; ?>" style="border-width: 0px; vertical-align: middle">&nbsp;<?php
+}
+?>
+<?php echo nmButtonOutput($this->arr_buttons, "bmessageclose", "_scAjaxMessageBtnClose()", "_scAjaxMessageBtnClose()", "id_message_display_close_icon", "", "", "float: right", "", "", "", $this->Ini->path_botoes, "", "", "", "", "");?>
+<span id="id_message_display_title" style="vertical-align: middle"></span></td>
+  </tr>
+  <tr>
+   <td class="scFormMessageMessage"><?php
+if ('' != $this->Ini->Msg_ico_body) {
+?>
+<img id="id_message_display_body_icon" src="<?php echo $this->Ini->path_icones . '/' . $this->Ini->Msg_ico_body; ?>" style="border-width: 0px; vertical-align: middle">&nbsp;<?php
+}
+?>
+<span id="id_message_display_text"></span><div id="id_message_display_buttond" style="display: none; text-align: center"><br /><input id="id_message_display_buttone" type="button" class="scButton_default" value="Ok" onClick="_scAjaxMessageBtnClick()" ></div></td>
+  </tr>
+ </table>
+</div>
+<script type="text/javascript">
+var scMsgDefTitle = "<?php echo $this->Ini->Nm_lang['lang_usr_lang_othr_msgs_titl']; ?>";
+var scMsgDefButton = "Ok";
+var scMsgDefClick = "close";
+var scMsgDefScInit = "<?php echo $this->Ini->page; ?>";
+</script>
+<table id="main_table_form"  align="center" cellpadding=0 cellspacing=0 >
+ <tr>
+  <td>
+  <div class="scFormBorder">
+   <table width='100%' cellspacing=0 cellpadding=0>
+<?php
+  if (!$this->Embutida_call && (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['mostra_cab']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['mostra_cab'] != "N") && (!$_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard'] || !$_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['compact_mode'] || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['maximized']))
+  {
+?>
+<tr><td>
+<style>
+#lin1_col1 { padding-left:9px; padding-top:7px;  height:27px; overflow:hidden; text-align:left;}			 
+#lin1_col2 { padding-right:9px; padding-top:7px; height:27px; text-align:right; overflow:hidden;   font-size:12px; font-weight:normal;}
+</style>
+
+<div style="width: 100%">
+ <div class="scFormHeader" style="height:11px; display: block; border-width:0px; "></div>
+ <div style="height:37px; border-width:0px 0px 1px 0px;  border-style: dashed; border-color:#ddd; display: block">
+ 	<table style="width:100%; border-collapse:collapse; padding:0;">
+    	<tr>
+        	<td id="lin1_col1" class="scFormHeaderFont"><span><?php if ($this->nmgp_opcao == "novo") { echo "Crear convocatoria"; } else { echo "Actualización de convocatoria"; } ?></span></td>
+            <td id="lin1_col2" class="scFormHeaderFont"><span><?php echo date($this->dateDefaultFormat()); ?></span></td>
+        </tr>
+    </table>		 
+ </div>
+</div>
+</td></tr>
+<?php
+  }
+?>
+<tr><td>
+<?php
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "R")
+{
+?>
+    <table style="border-collapse: collapse; border-width: 0px; width: 100%"><tr><td class="scFormToolbar" style="padding: 0px; spacing: 0px">
+    <table style="border-collapse: collapse; border-width: 0px; width: 100%">
+    <tr> 
+     <td nowrap align="left" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php
+}
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "R")
+{
+    $NM_btn = false;
+      if ($this->nmgp_botoes['qsearch'] == "on" && $opcao_botoes != "novo")
+      {
+          $OPC_cmp = (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['fast_search'])) ? $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['fast_search'][0] : "";
+          $OPC_arg = (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['fast_search'])) ? $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['fast_search'][1] : "";
+          $OPC_dat = (isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['fast_search'])) ? $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['fast_search'][2] : "";
+?> 
+           <script type="text/javascript">var change_fast_t = "";</script>
+          <input type="hidden" name="nmgp_fast_search_t" value="SC_all_Cmp">
+          <input type="hidden" name="nmgp_cond_fast_search_t" value="qp">
+          <script type="text/javascript">var scQSInitVal = "<?php echo $OPC_dat ?>";</script>
+          <span id="quicksearchph_t">
+           <input type="text" id="SC_fast_search_t" class="scFormToolbarInput" style="vertical-align: middle" name="nmgp_arg_fast_search_t" value="<?php echo $this->form_encode_input($OPC_dat) ?>" size="10" onChange="change_fast_t = 'CH';" alt="{maxLength: 255}" placeholder="<?php echo $this->Ini->Nm_lang['lang_othr_qk_watermark'] ?>">
+           <img style="position: absolute; display: none; height: 16px; width: 16px" id="SC_fast_search_close_t" src="<?php echo $this->Ini->path_botoes ?>/<?php echo $this->Ini->Img_qs_clean; ?>" onclick="document.getElementById('SC_fast_search_t').value = '__Clear_Fast__'; nm_move('fast_search', 't');">
+           <img style="position: absolute; display: none; height: 16px; width: 16px" id="SC_fast_search_submit_t" src="<?php echo $this->Ini->path_botoes ?>/<?php echo $this->Ini->Img_qs_search; ?>" onclick="scQuickSearchSubmit_t();">
+          </span>
+<?php 
+      }
+?> 
+     </td> 
+     <td nowrap align="center" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php 
+    if ($opcao_botoes != "novo") {
+        $sCondStyle = ($this->nmgp_botoes['new'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bnovo", "nm_move ('novo');", "nm_move ('novo');", "sc_b_new_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-1", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if (($opcao_botoes == "novo") && (!$this->Embutida_call || $this->sc_evento == "novo" || $this->sc_evento == "insert" || $this->sc_evento == "incluir")) {
+        $sCondStyle = ($this->nmgp_botoes['insert'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bincluir", "nm_atualiza ('incluir');", "nm_atualiza ('incluir');", "sc_b_ins_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-2", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if (($opcao_botoes == "novo") && (!$this->Embutida_call || $this->sc_evento == "novo" || $this->sc_evento == "insert" || $this->sc_evento == "incluir")) {
+        $sCondStyle = ($this->nmgp_botoes['insert'] == "on" && $this->nmgp_botoes['cancel'] == "on") && ($this->nm_flag_saida_novo != "S" || $this->nmgp_botoes['exit'] != "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bcancelar", "" . $this->NM_cancel_insert_new . " document.F5.submit();", "" . $this->NM_cancel_insert_new . " document.F5.submit();", "sc_b_sai_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-3", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if ($opcao_botoes != "novo") {
+        $sCondStyle = ($this->nmgp_botoes['update'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "balterar", "nm_atualiza ('alterar');", "nm_atualiza ('alterar');", "sc_b_upd_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-4", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if ($opcao_botoes != "novo") {
+        $sCondStyle = ($this->nmgp_botoes['delete'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bexcluir", "nm_atualiza ('excluir');", "nm_atualiza ('excluir');", "sc_b_del_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-5", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+?> 
+     </td> 
+     <td nowrap align="right" valign="middle" width="33%" class="scFormToolbarPadding"> 
+<?php 
+    if ('' != $this->url_webhelp) {
+        $sCondStyle = '';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bhelp", "window.open('" . $this->url_webhelp. "', '', 'resizable, scrollbars'); ", "window.open('" . $this->url_webhelp. "', '', 'resizable, scrollbars'); ", "", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if (($opcao_botoes == "novo") && (isset($_SESSION['scriptcase']['nm_sc_retorno']) && !empty($_SESSION['scriptcase']['nm_sc_retorno']) && ($nm_apl_dependente != 1 || $this->nm_Start_new) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "R") && (!$this->Embutida_call) && ((!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard']))) {
+        $sCondStyle = (($this->nm_flag_saida_novo == "S" || ($this->nm_Start_new && !$this->aba_iframe)) && $this->nmgp_botoes['exit'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "document.F5.action='" . $nm_url_saida. "'; document.F5.submit();", "document.F5.action='" . $nm_url_saida. "'; document.F5.submit();", "sc_b_sai_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-6", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if (($opcao_botoes == "novo") && (!isset($_SESSION['scriptcase']['nm_sc_retorno']) || empty($_SESSION['scriptcase']['nm_sc_retorno']) || $nm_apl_dependente == 1 || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] == "R") && (!$this->Embutida_call) && ((!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard']))) {
+        $sCondStyle = ($this->nm_flag_saida_novo == "S" && $this->nmgp_botoes['exit'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "document.F5.action='" . $nm_url_saida. "'; document.F5.submit();", "document.F5.action='" . $nm_url_saida. "'; document.F5.submit();", "sc_b_sai_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-7", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if (($opcao_botoes != "novo") && (!$this->Embutida_call) && ((!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard'] || (isset($this->is_calendar_app) && $this->is_calendar_app)))) {
+        $sCondStyle = (isset($_SESSION['scriptcase']['nm_sc_retorno']) && !empty($_SESSION['scriptcase']['nm_sc_retorno']) && $nm_apl_dependente != 1 && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "R" && !$this->aba_iframe && $this->nmgp_botoes['exit'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bsair", "document.F6.action='" . $nm_url_saida. "'; document.F6.submit(); return false;", "document.F6.action='" . $nm_url_saida. "'; document.F6.submit(); return false;", "sc_b_sai_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-8", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if (($opcao_botoes != "novo") && (!$this->Embutida_call) && ((!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard'] || (isset($this->is_calendar_app) && $this->is_calendar_app)))) {
+        $sCondStyle = (!isset($_SESSION['scriptcase']['nm_sc_retorno']) || empty($_SESSION['scriptcase']['nm_sc_retorno']) || $nm_apl_dependente == 1 || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] == "R" || $this->aba_iframe || $this->nmgp_botoes['exit'] != "on") && ($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "R" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "F" && $this->nmgp_botoes['exit'] == "on") && ($nm_apl_dependente == 1 && $this->nmgp_botoes['exit'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bvoltar", "document.F6.action='" . $nm_url_saida. "'; document.F6.submit(); return false;", "document.F6.action='" . $nm_url_saida. "'; document.F6.submit(); return false;", "sc_b_sai_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-9", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+    if (($opcao_botoes != "novo") && (!$this->Embutida_call) && ((!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard']) || !$_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['dashboard_info']['under_dashboard'] || (isset($this->is_calendar_app) && $this->is_calendar_app)))) {
+        $sCondStyle = (!isset($_SESSION['scriptcase']['nm_sc_retorno']) || empty($_SESSION['scriptcase']['nm_sc_retorno']) || $nm_apl_dependente == 1 || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] == "F" || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] == "R" || $this->aba_iframe || $this->nmgp_botoes['exit'] != "on") && ($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "R" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "F" && $this->nmgp_botoes['exit'] == "on") && ($nm_apl_dependente != 1 || $this->nmgp_botoes['exit'] != "on") && ((!$this->aba_iframe || $this->is_calendar_app) && $this->nmgp_botoes['exit'] == "on") ? '' : 'display: none;';
+?>
+       <?php echo nmButtonOutput($this->arr_buttons, "bsair", "document.F6.action='" . $nm_url_saida. "'; document.F6.submit(); return false;", "document.F6.action='" . $nm_url_saida. "'; document.F6.submit(); return false;", "sc_b_sai_t", "", "", "" . $sCondStyle . "", "", "", "", $this->Ini->path_botoes, "", "", "sc-unique-btn-10", "", "");?>
+ 
+<?php
+        $NM_btn = true;
+    }
+}
+if (($this->Embutida_form || !$this->Embutida_call || $this->Grid_editavel || $this->Embutida_multi || ($this->Embutida_call && 'on' == $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['embutida_liga_form_btn_nav'])) && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "F" && $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['run_iframe'] != "R")
+{
+?>
+   </td></tr> 
+   </table> 
+   </td></tr></table> 
+<?php
+}
+?>
+<?php
+if (!$NM_btn && isset($NM_ult_sep))
+{
+    echo "    <script language=\"javascript\">";
+    echo "      document.getElementById('" .  $NM_ult_sep . "').style.display='none';";
+    echo "    </script>";
+}
+unset($NM_ult_sep);
+?>
+<?php if ('novo' != $this->nmgp_opcao || $this->Embutida_form) { ?><script>nav_atualiza(Nav_permite_ret, Nav_permite_ava, 't');</script><?php } ?>
+</td></tr> 
+<tr><td>
+<?php
+       echo "<div id=\"sc-ui-empty-form\" class=\"scFormPageText\" style=\"padding: 10px; text-align: center; font-weight: bold" . ($this->nmgp_form_empty ? '' : '; display: none') . "\">";
+       echo $this->Ini->Nm_lang['lang_errm_empt'];
+       echo "</div>";
+  if ($this->nmgp_form_empty)
+  {
+       if (!empty($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['where_filter']))
+       {
+           $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['empty_filter'] = true;
+       }
+  }
+  else
+  {
+?>
+<script type="text/javascript">
+var pag_ativa = "form_convocatoria_form0";
+</script>
+<ul class="scTabLine">
+<?php
+    $this->tabCssClass = array(
+        'form_convocatoria_form0' => array(
+            'title' => "DATOS GENERALES",
+            'class' => empty($nmgp_num_form) || $nmgp_num_form == "form_convocatoria_form0" ? "scTabActive" : "scTabInactive",
+        ),
+        'form_convocatoria_form1' => array(
+            'title' => "SUBIR DOCUMENTO",
+            'class' => $nmgp_num_form == "form_convocatoria_form1" ? "scTabActive" : "scTabInactive",
+        ),
+    );
+        if (!empty($this->Ini->nm_hidden_pages)) {
+                foreach ($this->Ini->nm_hidden_pages as $pageName => $pageStatus) {
+                        if ('DATOS GENERALES' == $pageName && 'off' == $pageStatus) {
+                                $this->tabCssClass['form_convocatoria_form0']['class'] = 'scTabInactive';
+                        }
+                        if ('SUBIR DOCUMENTO' == $pageName && 'off' == $pageStatus) {
+                                $this->tabCssClass['form_convocatoria_form1']['class'] = 'scTabInactive';
+                        }
+                }
+                $displayingPage = false;
+                foreach ($this->tabCssClass as $pageInfo) {
+                        if ('scTabActive' == $pageInfo['class']) {
+                                $displayingPage = true;
+                                break;
+                        }
+                }
+                if (!$displayingPage) {
+                        foreach ($this->tabCssClass as $pageForm => $pageInfo) {
+                                if (!isset($this->Ini->nm_hidden_pages[ $pageInfo['title'] ]) || 'off' != $this->Ini->nm_hidden_pages[ $pageInfo['title'] ]) {
+                                        $this->tabCssClass[$pageForm]['class'] = 'scTabActive';
+                                        break;
+                                }
+                        }
+                }
+        }
+?>
+<?php
+    $css_celula = $this->tabCssClass["form_convocatoria_form0"]['class'];
+?>
+   <li id="id_form_convocatoria_form0" class="<?php echo $css_celula; ?> sc-form-page">
+    <a href="javascript: sc_exib_ocult_pag ('form_convocatoria_form0')">
+     DATOS GENERALES
+    </a>
+   </li>
+<?php
+    $css_celula = $this->tabCssClass["form_convocatoria_form1"]['class'];
+?>
+   <li id="id_form_convocatoria_form1" class="<?php echo $css_celula; ?> sc-form-page">
+    <a href="javascript: sc_exib_ocult_pag ('form_convocatoria_form1')">
+     SUBIR DOCUMENTO
+    </a>
+   </li>
+</ul>
+<div style='clear:both'></div>
+</td></tr> 
+<tr><td style="padding: 0px">
+<div id="form_convocatoria_form0" style='display: none; width: 1px; height: 0px; overflow: scroll'>
+<?php $sc_hidden_no = 1; $sc_hidden_yes = 0; ?>
+   <a name="bloco_0"></a>
+   <table width="100%" height="100%" cellpadding="0" cellspacing=0><tr valign="top"><td width="100%" height="">
+<div id="div_hidden_bloco_0"><!-- bloco_c -->
+<?php
+   if (!isset($this->nmgp_cmp_hidden['estado']))
+   {
+       $this->nmgp_cmp_hidden['estado'] = 'off';
+   }
+?>
+<TABLE align="center" id="hidden_bloco_0" class="scFormTable" width="100%" style="height: 100%;"><?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['fecha_ini']))
+    {
+        $this->nm_new_label['fecha_ini'] = "Inicio inscripción";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $fecha_ini = $this->fecha_ini;
+   $sStyleHidden_fecha_ini = '';
+   if (isset($this->nmgp_cmp_hidden['fecha_ini']) && $this->nmgp_cmp_hidden['fecha_ini'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['fecha_ini']);
+       $sStyleHidden_fecha_ini = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_fecha_ini = 'display: none;';
+   $sStyleReadInp_fecha_ini = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['fecha_ini']) && $this->nmgp_cmp_readonly['fecha_ini'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['fecha_ini']);
+       $sStyleReadLab_fecha_ini = '';
+       $sStyleReadInp_fecha_ini = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['fecha_ini']) && $this->nmgp_cmp_hidden['fecha_ini'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="fecha_ini" value="<?php echo $this->form_encode_input($fecha_ini) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_fecha_ini_line" id="hidden_field_data_fecha_ini" style="<?php echo $sStyleHidden_fecha_ini; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_fecha_ini_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_fecha_ini_label"><span id="id_label_fecha_ini"><?php echo $this->nm_new_label['fecha_ini']; ?></span><?php if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['fecha_ini']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['fecha_ini'] == "on") { ?> <span class="scFormRequiredOdd">*</span> <?php }?></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["fecha_ini"]) &&  $this->nmgp_cmp_readonly["fecha_ini"] == "on") { 
+
+ ?>
+<input type="hidden" name="fecha_ini" value="<?php echo $this->form_encode_input($fecha_ini) . "\">" . $fecha_ini . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_fecha_ini" class="sc-ui-readonly-fecha_ini css_fecha_ini_line" style="<?php echo $sStyleReadLab_fecha_ini; ?>"><?php echo $this->form_encode_input($fecha_ini); ?></span><span id="id_read_off_fecha_ini" style="white-space: nowrap;<?php echo $sStyleReadInp_fecha_ini; ?>">
+ <input class="sc-js-input scFormObjectOdd css_fecha_ini_obj" style="" id="id_sc_field_fecha_ini" type=text name="fecha_ini" value="<?php echo $this->form_encode_input($fecha_ini) ?>"
+ size=10 alt="{datatype: 'date', dateSep: '<?php echo $this->field_config['fecha_ini']['date_sep']; ?>', dateFormat: '<?php echo $this->field_config['fecha_ini']['date_format']; ?>', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" ><?php
+$tmp_form_data = $this->field_config['fecha_ini']['date_format'];
+$tmp_form_data = str_replace('aaaa', 'yyyy', $tmp_form_data);
+$tmp_form_data = str_replace('dd'  , $this->Ini->Nm_lang['lang_othr_date_days'], $tmp_form_data);
+$tmp_form_data = str_replace('mm'  , $this->Ini->Nm_lang['lang_othr_date_mnth'], $tmp_form_data);
+$tmp_form_data = str_replace('yyyy', $this->Ini->Nm_lang['lang_othr_date_year'], $tmp_form_data);
+$tmp_form_data = str_replace('hh'  , $this->Ini->Nm_lang['lang_othr_date_hour'], $tmp_form_data);
+$tmp_form_data = str_replace('ii'  , $this->Ini->Nm_lang['lang_othr_date_mint'], $tmp_form_data);
+$tmp_form_data = str_replace('ss'  , $this->Ini->Nm_lang['lang_othr_date_scnd'], $tmp_form_data);
+$tmp_form_data = str_replace(';'   , ' '                                       , $tmp_form_data);
+?>
+&nbsp;<?php echo $tmp_form_data; ?></span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_fecha_ini_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_fecha_ini_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['fecha_fin']))
+    {
+        $this->nm_new_label['fecha_fin'] = "Cierre de inscripción";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $fecha_fin = $this->fecha_fin;
+   $sStyleHidden_fecha_fin = '';
+   if (isset($this->nmgp_cmp_hidden['fecha_fin']) && $this->nmgp_cmp_hidden['fecha_fin'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['fecha_fin']);
+       $sStyleHidden_fecha_fin = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_fecha_fin = 'display: none;';
+   $sStyleReadInp_fecha_fin = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['fecha_fin']) && $this->nmgp_cmp_readonly['fecha_fin'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['fecha_fin']);
+       $sStyleReadLab_fecha_fin = '';
+       $sStyleReadInp_fecha_fin = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['fecha_fin']) && $this->nmgp_cmp_hidden['fecha_fin'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="fecha_fin" value="<?php echo $this->form_encode_input($fecha_fin) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_fecha_fin_line" id="hidden_field_data_fecha_fin" style="<?php echo $sStyleHidden_fecha_fin; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_fecha_fin_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_fecha_fin_label"><span id="id_label_fecha_fin"><?php echo $this->nm_new_label['fecha_fin']; ?></span><?php if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['fecha_fin']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['fecha_fin'] == "on") { ?> <span class="scFormRequiredOdd">*</span> <?php }?></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["fecha_fin"]) &&  $this->nmgp_cmp_readonly["fecha_fin"] == "on") { 
+
+ ?>
+<input type="hidden" name="fecha_fin" value="<?php echo $this->form_encode_input($fecha_fin) . "\">" . $fecha_fin . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_fecha_fin" class="sc-ui-readonly-fecha_fin css_fecha_fin_line" style="<?php echo $sStyleReadLab_fecha_fin; ?>"><?php echo $this->form_encode_input($fecha_fin); ?></span><span id="id_read_off_fecha_fin" style="white-space: nowrap;<?php echo $sStyleReadInp_fecha_fin; ?>">
+ <input class="sc-js-input scFormObjectOdd css_fecha_fin_obj" style="" id="id_sc_field_fecha_fin" type=text name="fecha_fin" value="<?php echo $this->form_encode_input($fecha_fin) ?>"
+ size=10 alt="{datatype: 'date', dateSep: '<?php echo $this->field_config['fecha_fin']['date_sep']; ?>', dateFormat: '<?php echo $this->field_config['fecha_fin']['date_format']; ?>', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" ><?php
+$tmp_form_data = $this->field_config['fecha_fin']['date_format'];
+$tmp_form_data = str_replace('aaaa', 'yyyy', $tmp_form_data);
+$tmp_form_data = str_replace('dd'  , $this->Ini->Nm_lang['lang_othr_date_days'], $tmp_form_data);
+$tmp_form_data = str_replace('mm'  , $this->Ini->Nm_lang['lang_othr_date_mnth'], $tmp_form_data);
+$tmp_form_data = str_replace('yyyy', $this->Ini->Nm_lang['lang_othr_date_year'], $tmp_form_data);
+$tmp_form_data = str_replace('hh'  , $this->Ini->Nm_lang['lang_othr_date_hour'], $tmp_form_data);
+$tmp_form_data = str_replace('ii'  , $this->Ini->Nm_lang['lang_othr_date_mint'], $tmp_form_data);
+$tmp_form_data = str_replace('ss'  , $this->Ini->Nm_lang['lang_othr_date_scnd'], $tmp_form_data);
+$tmp_form_data = str_replace(';'   , ' '                                       , $tmp_form_data);
+?>
+&nbsp;<?php echo $tmp_form_data; ?></span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_fecha_fin_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_fecha_fin_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_fecha_ini_dumb = ('' == $sStyleHidden_fecha_ini) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_fecha_ini_dumb" style="<?php echo $sStyleHidden_fecha_ini_dumb; ?>"></TD>
+<?php $sStyleHidden_fecha_fin_dumb = ('' == $sStyleHidden_fecha_fin) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_fecha_fin_dumb" style="<?php echo $sStyleHidden_fecha_fin_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['periodo_ini']))
+    {
+        $this->nm_new_label['periodo_ini'] = "Fecha inicio del periodo";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $periodo_ini = $this->periodo_ini;
+   $sStyleHidden_periodo_ini = '';
+   if (isset($this->nmgp_cmp_hidden['periodo_ini']) && $this->nmgp_cmp_hidden['periodo_ini'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['periodo_ini']);
+       $sStyleHidden_periodo_ini = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_periodo_ini = 'display: none;';
+   $sStyleReadInp_periodo_ini = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['periodo_ini']) && $this->nmgp_cmp_readonly['periodo_ini'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['periodo_ini']);
+       $sStyleReadLab_periodo_ini = '';
+       $sStyleReadInp_periodo_ini = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['periodo_ini']) && $this->nmgp_cmp_hidden['periodo_ini'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="periodo_ini" value="<?php echo $this->form_encode_input($periodo_ini) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_periodo_ini_line" id="hidden_field_data_periodo_ini" style="<?php echo $sStyleHidden_periodo_ini; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_periodo_ini_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_periodo_ini_label"><span id="id_label_periodo_ini"><?php echo $this->nm_new_label['periodo_ini']; ?></span><?php if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['periodo_ini']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['periodo_ini'] == "on") { ?> <span class="scFormRequiredOdd">*</span> <?php }?></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["periodo_ini"]) &&  $this->nmgp_cmp_readonly["periodo_ini"] == "on") { 
+
+ ?>
+<input type="hidden" name="periodo_ini" value="<?php echo $this->form_encode_input($periodo_ini) . "\">" . $periodo_ini . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_periodo_ini" class="sc-ui-readonly-periodo_ini css_periodo_ini_line" style="<?php echo $sStyleReadLab_periodo_ini; ?>"><?php echo $this->form_encode_input($periodo_ini); ?></span><span id="id_read_off_periodo_ini" style="white-space: nowrap;<?php echo $sStyleReadInp_periodo_ini; ?>">
+ <input class="sc-js-input scFormObjectOdd css_periodo_ini_obj" style="" id="id_sc_field_periodo_ini" type=text name="periodo_ini" value="<?php echo $this->form_encode_input($periodo_ini) ?>"
+ size=10 alt="{datatype: 'date', dateSep: '<?php echo $this->field_config['periodo_ini']['date_sep']; ?>', dateFormat: '<?php echo $this->field_config['periodo_ini']['date_format']; ?>', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" ><?php
+$tmp_form_data = $this->field_config['periodo_ini']['date_format'];
+$tmp_form_data = str_replace('aaaa', 'yyyy', $tmp_form_data);
+$tmp_form_data = str_replace('dd'  , $this->Ini->Nm_lang['lang_othr_date_days'], $tmp_form_data);
+$tmp_form_data = str_replace('mm'  , $this->Ini->Nm_lang['lang_othr_date_mnth'], $tmp_form_data);
+$tmp_form_data = str_replace('yyyy', $this->Ini->Nm_lang['lang_othr_date_year'], $tmp_form_data);
+$tmp_form_data = str_replace('hh'  , $this->Ini->Nm_lang['lang_othr_date_hour'], $tmp_form_data);
+$tmp_form_data = str_replace('ii'  , $this->Ini->Nm_lang['lang_othr_date_mint'], $tmp_form_data);
+$tmp_form_data = str_replace('ss'  , $this->Ini->Nm_lang['lang_othr_date_scnd'], $tmp_form_data);
+$tmp_form_data = str_replace(';'   , ' '                                       , $tmp_form_data);
+?>
+&nbsp;<?php echo $tmp_form_data; ?></span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_periodo_ini_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_periodo_ini_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['periodo_fin']))
+    {
+        $this->nm_new_label['periodo_fin'] = "Fecha final del periodo";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $periodo_fin = $this->periodo_fin;
+   $sStyleHidden_periodo_fin = '';
+   if (isset($this->nmgp_cmp_hidden['periodo_fin']) && $this->nmgp_cmp_hidden['periodo_fin'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['periodo_fin']);
+       $sStyleHidden_periodo_fin = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_periodo_fin = 'display: none;';
+   $sStyleReadInp_periodo_fin = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['periodo_fin']) && $this->nmgp_cmp_readonly['periodo_fin'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['periodo_fin']);
+       $sStyleReadLab_periodo_fin = '';
+       $sStyleReadInp_periodo_fin = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['periodo_fin']) && $this->nmgp_cmp_hidden['periodo_fin'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="periodo_fin" value="<?php echo $this->form_encode_input($periodo_fin) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_periodo_fin_line" id="hidden_field_data_periodo_fin" style="<?php echo $sStyleHidden_periodo_fin; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_periodo_fin_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_periodo_fin_label"><span id="id_label_periodo_fin"><?php echo $this->nm_new_label['periodo_fin']; ?></span><?php if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['periodo_fin']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['periodo_fin'] == "on") { ?> <span class="scFormRequiredOdd">*</span> <?php }?></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["periodo_fin"]) &&  $this->nmgp_cmp_readonly["periodo_fin"] == "on") { 
+
+ ?>
+<input type="hidden" name="periodo_fin" value="<?php echo $this->form_encode_input($periodo_fin) . "\">" . $periodo_fin . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_periodo_fin" class="sc-ui-readonly-periodo_fin css_periodo_fin_line" style="<?php echo $sStyleReadLab_periodo_fin; ?>"><?php echo $this->form_encode_input($periodo_fin); ?></span><span id="id_read_off_periodo_fin" style="white-space: nowrap;<?php echo $sStyleReadInp_periodo_fin; ?>">
+ <input class="sc-js-input scFormObjectOdd css_periodo_fin_obj" style="" id="id_sc_field_periodo_fin" type=text name="periodo_fin" value="<?php echo $this->form_encode_input($periodo_fin) ?>"
+ size=10 alt="{datatype: 'date', dateSep: '<?php echo $this->field_config['periodo_fin']['date_sep']; ?>', dateFormat: '<?php echo $this->field_config['periodo_fin']['date_format']; ?>', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" ><?php
+$tmp_form_data = $this->field_config['periodo_fin']['date_format'];
+$tmp_form_data = str_replace('aaaa', 'yyyy', $tmp_form_data);
+$tmp_form_data = str_replace('dd'  , $this->Ini->Nm_lang['lang_othr_date_days'], $tmp_form_data);
+$tmp_form_data = str_replace('mm'  , $this->Ini->Nm_lang['lang_othr_date_mnth'], $tmp_form_data);
+$tmp_form_data = str_replace('yyyy', $this->Ini->Nm_lang['lang_othr_date_year'], $tmp_form_data);
+$tmp_form_data = str_replace('hh'  , $this->Ini->Nm_lang['lang_othr_date_hour'], $tmp_form_data);
+$tmp_form_data = str_replace('ii'  , $this->Ini->Nm_lang['lang_othr_date_mint'], $tmp_form_data);
+$tmp_form_data = str_replace('ss'  , $this->Ini->Nm_lang['lang_othr_date_scnd'], $tmp_form_data);
+$tmp_form_data = str_replace(';'   , ' '                                       , $tmp_form_data);
+?>
+&nbsp;<?php echo $tmp_form_data; ?></span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_periodo_fin_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_periodo_fin_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_periodo_ini_dumb = ('' == $sStyleHidden_periodo_ini) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_periodo_ini_dumb" style="<?php echo $sStyleHidden_periodo_ini_dumb; ?>"></TD>
+<?php $sStyleHidden_periodo_fin_dumb = ('' == $sStyleHidden_periodo_fin) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_periodo_fin_dumb" style="<?php echo $sStyleHidden_periodo_fin_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['fecha_vota_ini']))
+    {
+        $this->nm_new_label['fecha_vota_ini'] = "Inicio de votaciones";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $fecha_vota_ini = $this->fecha_vota_ini;
+   $sStyleHidden_fecha_vota_ini = '';
+   if (isset($this->nmgp_cmp_hidden['fecha_vota_ini']) && $this->nmgp_cmp_hidden['fecha_vota_ini'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['fecha_vota_ini']);
+       $sStyleHidden_fecha_vota_ini = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_fecha_vota_ini = 'display: none;';
+   $sStyleReadInp_fecha_vota_ini = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['fecha_vota_ini']) && $this->nmgp_cmp_readonly['fecha_vota_ini'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['fecha_vota_ini']);
+       $sStyleReadLab_fecha_vota_ini = '';
+       $sStyleReadInp_fecha_vota_ini = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['fecha_vota_ini']) && $this->nmgp_cmp_hidden['fecha_vota_ini'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="fecha_vota_ini" value="<?php echo $this->form_encode_input($fecha_vota_ini) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_fecha_vota_ini_line" id="hidden_field_data_fecha_vota_ini" style="<?php echo $sStyleHidden_fecha_vota_ini; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_fecha_vota_ini_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_fecha_vota_ini_label"><span id="id_label_fecha_vota_ini"><?php echo $this->nm_new_label['fecha_vota_ini']; ?></span><?php if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['fecha_vota_ini']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['fecha_vota_ini'] == "on") { ?> <span class="scFormRequiredOdd">*</span> <?php }?></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["fecha_vota_ini"]) &&  $this->nmgp_cmp_readonly["fecha_vota_ini"] == "on") { 
+
+ ?>
+<input type="hidden" name="fecha_vota_ini" value="<?php echo $this->form_encode_input($fecha_vota_ini) . "\">" . $fecha_vota_ini . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_fecha_vota_ini" class="sc-ui-readonly-fecha_vota_ini css_fecha_vota_ini_line" style="<?php echo $sStyleReadLab_fecha_vota_ini; ?>"><?php echo $this->form_encode_input($fecha_vota_ini); ?></span><span id="id_read_off_fecha_vota_ini" style="white-space: nowrap;<?php echo $sStyleReadInp_fecha_vota_ini; ?>">
+ <input class="sc-js-input scFormObjectOdd css_fecha_vota_ini_obj" style="" id="id_sc_field_fecha_vota_ini" type=text name="fecha_vota_ini" value="<?php echo $this->form_encode_input($fecha_vota_ini) ?>"
+ size=10 alt="{datatype: 'date', dateSep: '<?php echo $this->field_config['fecha_vota_ini']['date_sep']; ?>', dateFormat: '<?php echo $this->field_config['fecha_vota_ini']['date_format']; ?>', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" ><?php
+$tmp_form_data = $this->field_config['fecha_vota_ini']['date_format'];
+$tmp_form_data = str_replace('aaaa', 'yyyy', $tmp_form_data);
+$tmp_form_data = str_replace('dd'  , $this->Ini->Nm_lang['lang_othr_date_days'], $tmp_form_data);
+$tmp_form_data = str_replace('mm'  , $this->Ini->Nm_lang['lang_othr_date_mnth'], $tmp_form_data);
+$tmp_form_data = str_replace('yyyy', $this->Ini->Nm_lang['lang_othr_date_year'], $tmp_form_data);
+$tmp_form_data = str_replace('hh'  , $this->Ini->Nm_lang['lang_othr_date_hour'], $tmp_form_data);
+$tmp_form_data = str_replace('ii'  , $this->Ini->Nm_lang['lang_othr_date_mint'], $tmp_form_data);
+$tmp_form_data = str_replace('ss'  , $this->Ini->Nm_lang['lang_othr_date_scnd'], $tmp_form_data);
+$tmp_form_data = str_replace(';'   , ' '                                       , $tmp_form_data);
+?>
+&nbsp;<?php echo $tmp_form_data; ?></span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_fecha_vota_ini_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_fecha_vota_ini_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+   <?php
+    if (!isset($this->nm_new_label['fecha_vota_fin']))
+    {
+        $this->nm_new_label['fecha_vota_fin'] = "Cierre de votaciones";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $fecha_vota_fin = $this->fecha_vota_fin;
+   $sStyleHidden_fecha_vota_fin = '';
+   if (isset($this->nmgp_cmp_hidden['fecha_vota_fin']) && $this->nmgp_cmp_hidden['fecha_vota_fin'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['fecha_vota_fin']);
+       $sStyleHidden_fecha_vota_fin = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_fecha_vota_fin = 'display: none;';
+   $sStyleReadInp_fecha_vota_fin = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['fecha_vota_fin']) && $this->nmgp_cmp_readonly['fecha_vota_fin'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['fecha_vota_fin']);
+       $sStyleReadLab_fecha_vota_fin = '';
+       $sStyleReadInp_fecha_vota_fin = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['fecha_vota_fin']) && $this->nmgp_cmp_hidden['fecha_vota_fin'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="fecha_vota_fin" value="<?php echo $this->form_encode_input($fecha_vota_fin) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_fecha_vota_fin_line" id="hidden_field_data_fecha_vota_fin" style="<?php echo $sStyleHidden_fecha_vota_fin; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_fecha_vota_fin_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_fecha_vota_fin_label"><span id="id_label_fecha_vota_fin"><?php echo $this->nm_new_label['fecha_vota_fin']; ?></span><?php if (!isset($_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['fecha_vota_fin']) || $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['php_cmp_required']['fecha_vota_fin'] == "on") { ?> <span class="scFormRequiredOdd">*</span> <?php }?></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["fecha_vota_fin"]) &&  $this->nmgp_cmp_readonly["fecha_vota_fin"] == "on") { 
+
+ ?>
+<input type="hidden" name="fecha_vota_fin" value="<?php echo $this->form_encode_input($fecha_vota_fin) . "\">" . $fecha_vota_fin . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_fecha_vota_fin" class="sc-ui-readonly-fecha_vota_fin css_fecha_vota_fin_line" style="<?php echo $sStyleReadLab_fecha_vota_fin; ?>"><?php echo $this->form_encode_input($fecha_vota_fin); ?></span><span id="id_read_off_fecha_vota_fin" style="white-space: nowrap;<?php echo $sStyleReadInp_fecha_vota_fin; ?>">
+ <input class="sc-js-input scFormObjectOdd css_fecha_vota_fin_obj" style="" id="id_sc_field_fecha_vota_fin" type=text name="fecha_vota_fin" value="<?php echo $this->form_encode_input($fecha_vota_fin) ?>"
+ size=10 alt="{datatype: 'date', dateSep: '<?php echo $this->field_config['fecha_vota_fin']['date_sep']; ?>', dateFormat: '<?php echo $this->field_config['fecha_vota_fin']['date_format']; ?>', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" ><?php
+$tmp_form_data = $this->field_config['fecha_vota_fin']['date_format'];
+$tmp_form_data = str_replace('aaaa', 'yyyy', $tmp_form_data);
+$tmp_form_data = str_replace('dd'  , $this->Ini->Nm_lang['lang_othr_date_days'], $tmp_form_data);
+$tmp_form_data = str_replace('mm'  , $this->Ini->Nm_lang['lang_othr_date_mnth'], $tmp_form_data);
+$tmp_form_data = str_replace('yyyy', $this->Ini->Nm_lang['lang_othr_date_year'], $tmp_form_data);
+$tmp_form_data = str_replace('hh'  , $this->Ini->Nm_lang['lang_othr_date_hour'], $tmp_form_data);
+$tmp_form_data = str_replace('ii'  , $this->Ini->Nm_lang['lang_othr_date_mint'], $tmp_form_data);
+$tmp_form_data = str_replace('ss'  , $this->Ini->Nm_lang['lang_othr_date_scnd'], $tmp_form_data);
+$tmp_form_data = str_replace(';'   , ' '                                       , $tmp_form_data);
+?>
+&nbsp;<?php echo $tmp_form_data; ?></span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_fecha_vota_fin_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_fecha_vota_fin_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php $sStyleHidden_fecha_vota_ini_dumb = ('' == $sStyleHidden_fecha_vota_ini) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_fecha_vota_ini_dumb" style="<?php echo $sStyleHidden_fecha_vota_ini_dumb; ?>"></TD>
+<?php $sStyleHidden_fecha_vota_fin_dumb = ('' == $sStyleHidden_fecha_vota_fin) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_fecha_vota_fin_dumb" style="<?php echo $sStyleHidden_fecha_vota_fin_dumb; ?>"></TD>
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['responsable']))
+    {
+        $this->nm_new_label['responsable'] = "Responsable";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $responsable = $this->responsable;
+   $sStyleHidden_responsable = '';
+   if (isset($this->nmgp_cmp_hidden['responsable']) && $this->nmgp_cmp_hidden['responsable'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['responsable']);
+       $sStyleHidden_responsable = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_responsable = 'display: none;';
+   $sStyleReadInp_responsable = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['responsable']) && $this->nmgp_cmp_readonly['responsable'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['responsable']);
+       $sStyleReadLab_responsable = '';
+       $sStyleReadInp_responsable = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['responsable']) && $this->nmgp_cmp_hidden['responsable'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="responsable" value="<?php echo $this->form_encode_input($responsable) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_responsable_line" id="hidden_field_data_responsable" style="<?php echo $sStyleHidden_responsable; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_responsable_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_responsable_label"><span id="id_label_responsable"><?php echo $this->nm_new_label['responsable']; ?></span></span><br><input type="hidden" name="responsable" value="<?php echo $this->form_encode_input($responsable); ?>"><span id="id_ajax_label_responsable"><?php echo nl2br($responsable); ?></span>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_responsable_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_responsable_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+   <?php
+   if (!isset($this->nm_new_label['estado']))
+   {
+       $this->nm_new_label['estado'] = "Estado";
+   }
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $estado = $this->estado;
+   if (!isset($this->nmgp_cmp_hidden['estado']))
+   {
+       $this->nmgp_cmp_hidden['estado'] = 'off';
+   }
+   $sStyleHidden_estado = '';
+   if (isset($this->nmgp_cmp_hidden['estado']) && $this->nmgp_cmp_hidden['estado'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['estado']);
+       $sStyleHidden_estado = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_estado = 'display: none;';
+   $sStyleReadInp_estado = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['estado']) && $this->nmgp_cmp_readonly['estado'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['estado']);
+       $sStyleReadLab_estado = '';
+       $sStyleReadInp_estado = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['estado']) && $this->nmgp_cmp_hidden['estado'] == 'off') { $sc_hidden_yes++; ?>
+<input type=hidden name="estado" value="<?php echo $this->form_encode_input($this->estado) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_estado_line" id="hidden_field_data_estado" style="<?php echo $sStyleHidden_estado; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_estado_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_estado_label"><span id="id_label_estado"><?php echo $this->nm_new_label['estado']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["estado"]) &&  $this->nmgp_cmp_readonly["estado"] == "on") { 
+
+$estado_look = "";
+ if ($this->estado == "1") { $estado_look .= "ABIERTO" ;} 
+ if ($this->estado == "0") { $estado_look .= "CERRADO" ;} 
+ if (empty($estado_look)) { $estado_look = $this->estado; }
+?>
+<input type="hidden" name="estado" value="<?php echo $this->form_encode_input($estado) . "\">" . $estado_look . ""; ?>
+<?php } else { ?>
+<?php
+
+$estado_look = "";
+ if ($this->estado == "1") { $estado_look .= "ABIERTO" ;} 
+ if ($this->estado == "0") { $estado_look .= "CERRADO" ;} 
+ if (empty($estado_look)) { $estado_look = $this->estado; }
+?>
+<span id="id_read_on_estado" class="css_estado_line"  style="<?php echo $sStyleReadLab_estado; ?>"><?php echo $this->form_encode_input($estado_look); ?></span><span id="id_read_off_estado" style="<?php echo $sStyleReadInp_estado; ?>">
+ <span id="idAjaxSelect_estado"><select class="sc-js-input scFormObjectOdd css_estado_obj" style="" id="id_sc_field_estado" name="estado" size="1" alt="{type: 'select', enterTab: false}">
+ <option  value="1" <?php  if ($this->estado == "1") { echo " selected" ;} ?><?php  if (empty($this->estado)) { echo " selected" ;} ?>>ABIERTO</option>
+<?php $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['Lookup_estado'][] = '1'; ?>
+ <option  value="0" <?php  if ($this->estado == "0") { echo " selected" ;} ?>>CERRADO</option>
+<?php $_SESSION['sc_session'][$this->Ini->sc_page]['form_convocatoria']['Lookup_estado'][] = '0'; ?>
+ </select></span>
+</span><?php  }?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_estado_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_estado_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+
+
+
+
+
+
+<?php $sStyleHidden_responsable_dumb = ('' == $sStyleHidden_responsable) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_responsable_dumb" style="<?php echo $sStyleHidden_responsable_dumb; ?>"></TD>
+<?php $sStyleHidden_estado_dumb = ('' == $sStyleHidden_estado) ? 'display: none' : ''; ?>
+    <TD class="scFormDataOdd" id="hidden_field_data_estado_dumb" style="<?php echo $sStyleHidden_estado_dumb; ?>"></TD>
+   </tr>
+<?php $sc_hidden_no = 1; ?>
+</TABLE></div><!-- bloco_f -->
+   </td>
+   </tr></table>
+   <a name="bloco_1"></a>
+   <table width="100%" height="100%" cellpadding="0" cellspacing=0><tr valign="top"><td width="100%" height="">
+<div id="div_hidden_bloco_1"><!-- bloco_c -->
+<TABLE align="center" id="hidden_bloco_1" class="scFormTable" width="100%" style="height: 100%;"><?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['nombre']))
+    {
+        $this->nm_new_label['nombre'] = "Nombre de convocatoria";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $nombre = $this->nombre;
+   $sStyleHidden_nombre = '';
+   if (isset($this->nmgp_cmp_hidden['nombre']) && $this->nmgp_cmp_hidden['nombre'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['nombre']);
+       $sStyleHidden_nombre = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_nombre = 'display: none;';
+   $sStyleReadInp_nombre = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['nombre']) && $this->nmgp_cmp_readonly['nombre'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['nombre']);
+       $sStyleReadLab_nombre = '';
+       $sStyleReadInp_nombre = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['nombre']) && $this->nmgp_cmp_hidden['nombre'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="nombre" value="<?php echo $this->form_encode_input($nombre) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_nombre_line" id="hidden_field_data_nombre" style="<?php echo $sStyleHidden_nombre; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_nombre_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_nombre_label"><span id="id_label_nombre"><?php echo $this->nm_new_label['nombre']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["nombre"]) &&  $this->nmgp_cmp_readonly["nombre"] == "on") { 
+
+ ?>
+<input type="hidden" name="nombre" value="<?php echo $this->form_encode_input($nombre) . "\">" . $nombre . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_nombre" class="sc-ui-readonly-nombre css_nombre_line" style="<?php echo $sStyleReadLab_nombre; ?>"><?php echo $this->form_encode_input($this->nombre); ?></span><span id="id_read_off_nombre" style="white-space: nowrap;<?php echo $sStyleReadInp_nombre; ?>">
+ <input class="sc-js-input scFormObjectOdd css_nombre_obj" style="" id="id_sc_field_nombre" type=text name="nombre" value="<?php echo $this->form_encode_input($nombre) ?>"
+ size=100% maxlength=255 alt="{datatype: 'text', maxLength: 255, allowedChars: '<?php echo $this->allowedCharsCharset("") ?>', lettersCase: '', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" ></span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_nombre_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_nombre_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['descripcion']))
+    {
+        $this->nm_new_label['descripcion'] = "Descripción";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $descripcion = $this->descripcion;
+   $sStyleHidden_descripcion = '';
+   if (isset($this->nmgp_cmp_hidden['descripcion']) && $this->nmgp_cmp_hidden['descripcion'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['descripcion']);
+       $sStyleHidden_descripcion = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_descripcion = 'display: none;';
+   $sStyleReadInp_descripcion = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['descripcion']) && $this->nmgp_cmp_readonly['descripcion'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['descripcion']);
+       $sStyleReadLab_descripcion = '';
+       $sStyleReadInp_descripcion = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['descripcion']) && $this->nmgp_cmp_hidden['descripcion'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="descripcion" value="<?php echo $this->form_encode_input($descripcion) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_descripcion_line" id="hidden_field_data_descripcion" style="<?php echo $sStyleHidden_descripcion; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_descripcion_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_descripcion_label"><span id="id_label_descripcion"><?php echo $this->nm_new_label['descripcion']; ?></span></span><br>
+<?php
+$descripcion_val = str_replace('<br />', '__SC_BREAK_LINE__', nl2br($descripcion));
+
+?>
+
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["descripcion"]) &&  $this->nmgp_cmp_readonly["descripcion"] == "on") { 
+
+ ?>
+<input type="hidden" name="descripcion" value="<?php echo $this->form_encode_input($descripcion) . "\">" . $descripcion_val . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_descripcion" class="sc-ui-readonly-descripcion css_descripcion_line" style="<?php echo $sStyleReadLab_descripcion; ?>"><?php echo $this->form_encode_input($descripcion_val); ?></span><span id="id_read_off_descripcion" style="white-space: nowrap;<?php echo $sStyleReadInp_descripcion; ?>">
+ <textarea  class="sc-js-input scFormObjectOdd css_descripcion_obj" style="white-space: pre-wrap;" name="descripcion" id="id_sc_field_descripcion" rows="7" cols="100%"
+ alt="{datatype: 'text', maxLength: 32767, allowedChars: '<?php echo $this->allowedCharsCharset("") ?>', lettersCase: '', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" >
+<?php echo $descripcion; ?>
+</textarea>
+</span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_descripcion_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_descripcion_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+<?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['objeto']))
+    {
+        $this->nm_new_label['objeto'] = "Pregunta hacia los aspirantes";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $objeto = $this->objeto;
+   $sStyleHidden_objeto = '';
+   if (isset($this->nmgp_cmp_hidden['objeto']) && $this->nmgp_cmp_hidden['objeto'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['objeto']);
+       $sStyleHidden_objeto = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_objeto = 'display: none;';
+   $sStyleReadInp_objeto = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['objeto']) && $this->nmgp_cmp_readonly['objeto'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['objeto']);
+       $sStyleReadLab_objeto = '';
+       $sStyleReadInp_objeto = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['objeto']) && $this->nmgp_cmp_hidden['objeto'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="objeto" value="<?php echo $this->form_encode_input($objeto) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_objeto_line" id="hidden_field_data_objeto" style="<?php echo $sStyleHidden_objeto; ?>"> <table style="border-width: 0px; border-collapse: collapse; width: 100%"><tr><td  class="scFormDataFontOdd css_objeto_line" style="vertical-align: top;padding: 0px"><span class="scFormLabelOddFormat css_objeto_label"><span id="id_label_objeto"><?php echo $this->nm_new_label['objeto']; ?></span></span><br>
+<?php if ($bTestReadOnly && $this->nmgp_opcao != "novo" && isset($this->nmgp_cmp_readonly["objeto"]) &&  $this->nmgp_cmp_readonly["objeto"] == "on") { 
+
+ ?>
+<input type="hidden" name="objeto" value="<?php echo $this->form_encode_input($objeto) . "\">" . $objeto . ""; ?>
+<?php } else { ?>
+<span id="id_read_on_objeto" class="sc-ui-readonly-objeto css_objeto_line" style="<?php echo $sStyleReadLab_objeto; ?>"><?php echo $this->form_encode_input($this->objeto); ?></span><span id="id_read_off_objeto" style="white-space: nowrap;<?php echo $sStyleReadInp_objeto; ?>">
+ <input class="sc-js-input scFormObjectOdd css_objeto_obj" style="" id="id_sc_field_objeto" type=text name="objeto" value="<?php echo $this->form_encode_input($objeto) ?>"
+ size=100% maxlength=255 alt="{datatype: 'text', maxLength: 255, allowedChars: '<?php echo $this->allowedCharsCharset("") ?>', lettersCase: '', enterTab: false, enterSubmit: false, autoTab: false, selectOnFocus: true, watermark: '', watermarkClass: 'scFormObjectOddWm', maskChars: '(){}[].,;:-+/ '}" ></span><?php } ?>
+</td></tr><tr><td style="vertical-align: top; padding: 0"><table class="scFormFieldErrorTable" style="display: none" id="id_error_display_objeto_frame"><tr><td class="scFormFieldErrorMessage"><span id="id_error_display_objeto_text"></span></td></tr></table></td></tr></table> </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+
+
+
+
+
+
+<?php } ?>
+   </tr>
+</TABLE></div><!-- bloco_f -->
+   </td></tr></table>
+   </div>

@@ -1,0 +1,23 @@
+.css_fecha_facturap_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_facturap_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_limite_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_limite_grid_line {vertical-align: top;text-align: center;}
+.css_factura_proveedor_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_factura_proveedor_grid_line {vertical-align: top;text-align: right;}
+.css_identificacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_identificacion_grid_line {vertical-align: top;text-align: right;}
+.css_proveedor_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_proveedor_grid_line {vertical-align: top;text-align: right;}
+.css_anticipo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_anticipo_grid_line {vertical-align: top;text-align: right;}
+.css_saldo_credito_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_saldo_credito_grid_line {vertical-align: top;text-align: right;}
+.css_saldo_credito_tot_ger {text-align: right;}
+.css_subcentro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_causacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_causacion_grid_line {vertical-align: top;text-align: center;}
+.css_tipo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_grid_line {vertical-align: top;text-align: right;}

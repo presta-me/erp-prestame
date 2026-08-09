@@ -1,0 +1,24 @@
+.css_factura_label { }
+.css_factura_line { }
+.css_factura_obj {width:300px;}
+.css_proveedor_label { }
+.css_proveedor_line { }
+.css_proveedor_obj {text-align:left;width:600px;}
+.css_receptor_label { }
+.css_receptor_line { }
+.css_receptor_obj {text-align:left;width:600px;}
+.css_evento_a_enviar_label {font-weight:bold;}
+.css_evento_a_enviar_line { }
+.css_evento_a_enviar_obj { }
+.css_cufe_label { }
+.css_cufe_line { }
+.css_cufe_obj {width:600px;}
+.css_proveedor_email_label { }
+.css_proveedor_email_line { }
+.css_proveedor_email_obj {width:600px;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_observacion2_label { }
+.css_observacion2_line { }
+.css_observacion2_obj { }

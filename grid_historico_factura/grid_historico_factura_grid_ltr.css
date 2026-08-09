@@ -1,0 +1,21 @@
+.css_a_doc_factura_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_a_doc_factura_grid_line {vertical-align: top;text-align: left;}
+.css_a_fecha_fact_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_a_fecha_fact_grid_line {vertical-align: top;text-align: center;}
+.css_d_articulo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_d_articulo_grid_line {vertical-align: top;text-align: left;}
+.css_d_cant_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_d_cant_grid_line {vertical-align: top;text-align: right;}
+.css_d_cant_tot_ger {text-align: right;}
+.css_d_precio_venta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_d_precio_venta_grid_line {vertical-align: top;text-align: right;}
+.css_d_precio_venta_tot_ger {text-align: right;}
+.css_d_dscto_apli_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_d_dscto_apli_grid_line {vertical-align: top;text-align: right;}
+.css_d_dscto_apli_tot_ger {text-align: right;}
+.css_d_iva_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_d_iva_valor_grid_line {vertical-align: top;text-align: right;}
+.css_d_iva_valor_tot_ger {text-align: right;}
+.css_d_preciofinal_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_d_preciofinal_grid_line {vertical-align: top;text-align: right;}
+.css_d_preciofinal_tot_ger {text-align: right;}

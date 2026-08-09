@@ -1,0 +1,21 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: middle;text-align: center;}
+.css_motivo_consulta_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_motivo_consulta_grid_line {vertical-align: middle;text-align: left;}
+.css_enf_actual_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_enf_actual_grid_line {vertical-align: top;text-align: left;}
+.css_origen_enfermedad_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_origen_enfermedad_grid_line {vertical-align: middle;text-align: right;}
+.css_diagnostico_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_diagnostico_grid_line {vertical-align: middle;text-align: right;}
+.css_id_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_cita_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cita_grid_line {vertical-align: top;text-align: right;}
+.css_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_control_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_control_grid_line {vertical-align: top;text-align: right;}
+.css_departamento_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_departamento_grid_line {vertical-align: top;text-align: right;}
+.css_resumen_grid_line {text-align: center;}

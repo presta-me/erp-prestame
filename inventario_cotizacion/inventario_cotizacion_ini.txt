@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+inventario_cotizacion
+NAO
+cons
+inventario_cotizacion
+LigMd5

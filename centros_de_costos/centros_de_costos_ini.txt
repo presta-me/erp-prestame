@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+centros_de_costos
+SIM
+form
+centros_de_costos
+LigMd5

@@ -1,0 +1,14 @@
+.css_fecha_aprov_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_aprov_grid_line {vertical-align: middle;text-align: left;}
+.css_nemonico_documento_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nemonico_documento_grid_line {vertical-align: top;text-align: left;}
+.css_version_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_version_grid_line {vertical-align: top;text-align: right;}
+.css_nombre_doc_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nombre_doc_grid_line {vertical-align: top;text-align: left;}
+.css_vista_previa_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_vista_previa_grid_line {text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_tipo_grid_line {vertical-align: top;text-align: right;}

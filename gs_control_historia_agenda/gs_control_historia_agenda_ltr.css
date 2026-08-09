@@ -1,0 +1,36 @@
+.css_tipo_filtro_label { }
+.css_tipo_filtro_line { }
+.css_tipo_filtro_obj { }
+.css_fecha_ini_label { }
+.css_fecha_ini_line { }
+.css_fecha_ini_obj { }
+.css_fecha_fin_label { }
+.css_fecha_fin_line { }
+.css_fecha_fin_obj { }
+.css_especialista_label { }
+.css_especialista_line {width:300px;}
+.css_especialista_obj {width:300px;}
+.css_show_historia_label { }
+.css_show_historia_line {border-width:2px;border-color:#0099FF;border-style:solid;}
+.css_show_historia_obj { }
+.css_mail_paciente_label { }
+.css_mail_paciente_line {width:260px;}
+.css_mail_paciente_obj {width:260px;}
+.css_boton_mail_label { }
+.css_boton_mail_line { }
+.css_boton_mail_obj { }
+.css_boton_descargar_label { }
+.css_boton_descargar_line { }
+.css_boton_descargar_obj { }
+.css_boton_fechas_label { }
+.css_boton_fechas_line { }
+.css_boton_fechas_obj { }
+.css_fill1_label { }
+.css_fill1_line { }
+.css_fill1_obj { }
+.css_fill2_label { }
+.css_fill2_line { }
+.css_fill2_obj { }
+.css_boton_abrir_label { }
+.css_boton_abrir_line { }
+.css_boton_abrir_obj { }

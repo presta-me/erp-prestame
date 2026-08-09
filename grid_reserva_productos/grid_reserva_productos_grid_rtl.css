@@ -1,0 +1,20 @@
+.css_cod_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cod_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_reserva_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_reserva_grid_line {vertical-align: top;text-align: center;}
+.css_cliente_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cliente_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_entrega_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_entrega_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_devolucion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_devolucion_grid_line {vertical-align: top;text-align: center;}
+.css_tipo_reserva_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tipo_reserva_grid_line {vertical-align: top;text-align: center;}
+.css_estado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: center;}
+.css_documento_pdf_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_documento_pdf_grid_line {text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_abonos_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_abonos_grid_line {vertical-align: top;text-align: right;}

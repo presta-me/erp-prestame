@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+control_pos_autorizar
+SIM
+contr
+control_pos_autorizar
+LigMd5

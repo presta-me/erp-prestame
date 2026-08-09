@@ -1,0 +1,124 @@
+<div id="form_articulo_form9" style='<?php echo ($this->tabCssClass["form_articulo_form9"]['class'] == 'scTabInactive' ? 'display: none; width: 1px; height: 0px; overflow: scroll' : ''); ?>'>
+<?php $sc_hidden_no = 1; $sc_hidden_yes = 0; ?>
+   <a name="bloco_0"></a>
+   <table width="100%" height="100%" cellpadding="0" cellspacing=0><tr valign="top"><td width="100%" height="">
+<div id="div_hidden_bloco_18"><!-- bloco_c -->
+<?php
+   if (!isset($this->nmgp_cmp_hidden['centrocost']))
+   {
+       $this->nmgp_cmp_hidden['centrocost'] = 'off';
+   }
+?>
+<TABLE align="center" id="hidden_bloco_18" class="scFormTable<?php echo $this->classes_100perc_fields['table'] ?>" width="100%" style="height: 100%;"><?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['stock']))
+    {
+        $this->nm_new_label['stock'] = "";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $stock = $this->stock;
+   $sStyleHidden_stock = '';
+   if (isset($this->nmgp_cmp_hidden['stock']) && $this->nmgp_cmp_hidden['stock'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['stock']);
+       $sStyleHidden_stock = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_stock = 'display: none;';
+   $sStyleReadInp_stock = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['stock']) && $this->nmgp_cmp_readonly['stock'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['stock']);
+       $sStyleReadLab_stock = '';
+       $sStyleReadInp_stock = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['stock']) && $this->nmgp_cmp_hidden['stock'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="stock" value="<?php echo $this->form_encode_input($stock) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_stock_line" id="hidden_field_data_stock" style="<?php echo $sStyleHidden_stock; ?>vertical-align: top;"> <span class="scFormLabelOddFormat css_stock_label" style=""><span id="id_label_stock"><?php echo $this->nm_new_label['stock']; ?></span></span><br>
+<?php
+ if (isset($_SESSION['scriptcase']['dashboard_scinit'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['dashboard_app'] ][ $this->Ini->sc_lig_target['C_@scinf_stock'] ]) && '' != $_SESSION['scriptcase']['dashboard_scinit'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['dashboard_app'] ][ $this->Ini->sc_lig_target['C_@scinf_stock'] ]) {
+     $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] = $_SESSION['scriptcase']['dashboard_scinit'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['dashboard_app'] ][ $this->Ini->sc_lig_target['C_@scinf_stock'] ];
+ }
+ else {
+     $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] = $this->Ini->sc_page;
+ }
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_proc']  = false;
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_form']  = true;
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_call']  = true;
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_multi'] = false;
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_liga_form_insert'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_liga_form_update'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_liga_form_delete'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_liga_form_btn_nav'] = 'off';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_liga_grid_edit'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_liga_grid_edit_link'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_liga_qtd_reg'] = '10';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_liga_tp_pag'] = 'parcial';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['embutida_parms'] = "NM_btn_insert*scinS*scoutNM_btn_update*scinS*scoutNM_btn_delete*scinS*scoutNM_btn_navega*scinN*scout";
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['foreign_key']['id_art'] = $this->nmgp_dados_form['idarticulo'];
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['where_filter'] = "id_art = " . $this->nmgp_dados_form['idarticulo'] . "";
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['where_detal']  = "id_art = " . $this->nmgp_dados_form['idarticulo'] . "";
+ if ($_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo']['total'] < 0)
+ {
+     $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init'] ]['form_articulo_stock']['where_filter'] = "1 <> 1";
+ }
+ $sDetailSrc = ('novo' == $this->nmgp_opcao) ? 'form_articulo_empty.htm' : $this->Ini->link_form_articulo_stock_edit . '?script_case_init=' . $this->form_encode_input($this->Ini->sc_page) . '&script_case_detail=Y';
+if (isset($this->Ini->sc_lig_target['C_@scinf_stock']) && 'nmsc_iframe_liga_form_articulo_stock' != $this->Ini->sc_lig_target['C_@scinf_stock'])
+{
+    if ('novo' != $this->nmgp_opcao)
+    {
+        $sDetailSrc .= '&under_dashboard=1&dashboard_app=' . $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['dashboard_app'] . '&own_widget=' . $this->Ini->sc_lig_target['C_@scinf_stock'] . '&parent_widget=' . $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['own_widget'];
+        $sDetailSrc  = $this->addUrlParam($sDetailSrc, 'script_case_init', $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_stock_script_case_init']);
+    }
+?>
+<script type="text/javascript">
+$(function() {
+    scOpenMasterDetail("<?php echo $this->Ini->sc_lig_target['C_@scinf_stock'] ?>", "<?php echo $sDetailSrc; ?>");
+});
+</script>
+<?php
+}
+else
+{
+?>
+<iframe border="0" id="nmsc_iframe_liga_form_articulo_stock"  marginWidth="0" marginHeight="0" frameborder="0" valign="top" height="100" width="100%" name="nmsc_iframe_liga_form_articulo_stock"  scrolling="auto" src="<?php echo $sDetailSrc; ?>"></iframe>
+<?php
+}
+?>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+
+
+
+
+
+
+   </tr>
+</TABLE></div><!-- bloco_f -->
+   </td></tr></table>
+   </div>

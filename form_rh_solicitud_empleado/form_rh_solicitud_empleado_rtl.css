@@ -1,0 +1,81 @@
+.css_empleado_solicitante_label { }
+.css_empleado_solicitante_line {text-align:left;}
+.css_empleado_solicitante_obj {text-align:left;width:250px;}
+.css_cargo_empleado_solicitante_label { }
+.css_cargo_empleado_solicitante_line {text-align:left;}
+.css_cargo_empleado_solicitante_obj {text-align:left;width:250px;}
+.css_fecha_solicitud_label { }
+.css_fecha_solicitud_line { }
+.css_fecha_solicitud_obj {background-color:#DFDFDF;width:250px;}
+.css_fecha_vinculacion_label { }
+.css_fecha_vinculacion_line { }
+.css_fecha_vinculacion_obj {width:230px;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:250px;}
+.css_tipo_contrato_label { }
+.css_tipo_contrato_line { }
+.css_tipo_contrato_obj {width:300px;}
+.css_municipio_label { }
+.css_municipio_line {text-align:left;}
+.css_municipio_obj {text-align:left;width:270px;}
+.css_departamento_label { }
+.css_departamento_line {text-align:left;}
+.css_departamento_obj {text-align:left;width:270px;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj {width:300px;}
+.css_numero_solicitud_label { }
+.css_numero_solicitud_line { }
+.css_numero_solicitud_obj {background-color:#DFDFDF;width:250px;}
+.css_descripcion_obra_label { }
+.css_descripcion_obra_line { }
+.css_descripcion_obra_obj { }
+.css_duracion_meses_label { }
+.css_duracion_meses_line { }
+.css_duracion_meses_obj { }
+.css_aux_gastos_fam_label { }
+.css_aux_gastos_fam_line { }
+.css_aux_gastos_fam_obj { }
+.css_aux_transporte_label { }
+.css_aux_transporte_line { }
+.css_aux_transporte_obj { }
+.css_cargo_label { }
+.css_cargo_line { }
+.css_cargo_obj {width:200px;}
+.css_celular_label { }
+.css_celular_line { }
+.css_celular_obj { }
+.css_computador_label { }
+.css_computador_line { }
+.css_computador_obj { }
+.css_correo_corporativo_label { }
+.css_correo_corporativo_line { }
+.css_correo_corporativo_obj { }
+.css_detalle_label { }
+.css_detalle_line { }
+.css_detalle_obj { }
+.css_dotacion_label { }
+.css_dotacion_line { }
+.css_dotacion_obj { }
+.css_experiencia_label { }
+.css_experiencia_line { }
+.css_experiencia_obj {text-align:right;}
+.css_iden_label { }
+.css_iden_line { }
+.css_iden_obj {width:180px;}
+.css_insertar_label { }
+.css_insertar_line { }
+.css_insertar_obj { }
+.css_motivo_label { }
+.css_motivo_line { }
+.css_motivo_obj {width:200px;}
+.css_nom_label { }
+.css_nom_line { }
+.css_nom_obj {width:250px;}
+.css_salario_label { }
+.css_salario_line { }
+.css_salario_obj {text-align:right;width:180px;}
+.css_obs_label { }
+.css_obs_line { }
+.css_obs_obj {width:300px;}

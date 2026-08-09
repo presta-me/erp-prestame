@@ -1,0 +1,1196 @@
+
+function scJQGeneralAdd() {
+  scLoadScInput('input:text.sc-js-input');
+  scLoadScInput('input:password.sc-js-input');
+  scLoadScInput('input:checkbox.sc-js-input');
+  scLoadScInput('input:radio.sc-js-input');
+  scLoadScInput('select.sc-js-input');
+  scLoadScInput('textarea.sc-js-input');
+
+} // scJQGeneralAdd
+
+function scFocusField(sField) {
+  var $oField = $('#id_sc_field_' + sField);
+
+  if (0 == $oField.length) {
+    $oField = $('input[name=' + sField + ']');
+  }
+
+  if (0 == $oField.length && document.F1.elements[sField]) {
+    $oField = $(document.F1.elements[sField]);
+  }
+
+  if ($oField.length > 0) {
+    switch ($oField[0].name) {
+      case 'empleado_id':
+      case 'fecha_inicio':
+      case 'fecha_fin':
+      case 'empleador_id':
+      case 'departamento_id':
+      case 'ciudad_id':
+      case 'cliente_id':
+      case 'tipo_contrato_id':
+      case 'titulo':
+      case 'contenido':
+        sc_exib_ocult_pag('form_rh_contrato_laboral_empleado_mob_form0');
+        break;
+      case 'dt_terminacion':
+        sc_exib_ocult_pag('form_rh_contrato_laboral_empleado_mob_form1');
+        break;
+      case 'dt_prorroga':
+        sc_exib_ocult_pag('form_rh_contrato_laboral_empleado_mob_form2');
+        break;
+      case 'dt_otro_si':
+        sc_exib_ocult_pag('form_rh_contrato_laboral_empleado_mob_form3');
+        break;
+    }
+  }
+
+  if ($("#id_ac_" + sField).length > 0) {
+    if ($oField.hasClass("select2-hidden-accessible")) {
+      if (false == scSetFocusOnField($oField)) {
+        setTimeout(function() { scSetFocusOnField($oField); }, 500);
+      }
+    }
+    else {
+      if (false == scSetFocusOnField($oField)) {
+        if (false == scSetFocusOnField($("#id_ac_" + sField))) {
+          setTimeout(function() { scSetFocusOnField($("#id_ac_" + sField)); }, 500);
+        }
+      }
+      else {
+        setTimeout(function() { scSetFocusOnField($oField); }, 500);
+      }
+    }
+  }
+  else {
+    setTimeout(function() { scSetFocusOnField($oField); }, 500);
+  }
+} // scFocusField
+
+function scSetFocusOnField($oField) {
+  if ($oField.length > 0 && $oField[0].offsetHeight > 0 && $oField[0].offsetWidth > 0 && !$oField[0].disabled) {
+    $oField[0].focus();
+    return true;
+  }
+  return false;
+} // scSetFocusOnField
+
+function scEventControl_init(iSeqRow) {
+  scEventControl_data["empleado_id" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["fecha_inicio" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["fecha_fin" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["empleador_id" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["departamento_id" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["ciudad_id" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["cliente_id" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["tipo_contrato_id" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["titulo" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["contenido" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["dt_terminacion" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["dt_prorroga" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+  scEventControl_data["dt_otro_si" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": "", "calculated": ""};
+}
+
+function scEventControl_active(iSeqRow) {
+  if (scEventControl_data["empleado_id" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["empleado_id" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["fecha_inicio" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["fecha_inicio" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["fecha_fin" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["fecha_fin" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["empleador_id" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["empleador_id" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["departamento_id" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["departamento_id" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["ciudad_id" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["ciudad_id" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["cliente_id" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["cliente_id" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["tipo_contrato_id" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["tipo_contrato_id" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["titulo" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["titulo" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["contenido" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["contenido" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["dt_terminacion" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["dt_terminacion" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["dt_prorroga" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["dt_prorroga" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["dt_otro_si" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["dt_otro_si" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["empleado_id" + iSeqRow]["autocomp"]) {
+    return true;
+  }
+  if (scEventControl_data["empleador_id" + iSeqRow]["autocomp"]) {
+    return true;
+  }
+  if (scEventControl_data["cliente_id" + iSeqRow]["autocomp"]) {
+    return true;
+  }
+  return false;
+} // scEventControl_active
+
+function scEventControl_onFocus(oField, iSeq) {
+  var fieldId, fieldName;
+  fieldId = $(oField).attr("id");
+  fieldName = fieldId.substr(12);
+  scEventControl_data[fieldName]["blur"] = true;
+  if ("departamento_id" + iSeq == fieldName) {
+    scEventControl_data[fieldName]["blur"] = false;
+  }
+  if ("ciudad_id" + iSeq == fieldName) {
+    scEventControl_data[fieldName]["blur"] = false;
+  }
+  if ("tipo_contrato_id" + iSeq == fieldName) {
+    scEventControl_data[fieldName]["blur"] = false;
+  }
+  if ("fecha_fin" + iSeq == fieldName) {
+    scEventControl_data[fieldName]["change"]   = true;
+    scEventControl_data[fieldName]["original"] = $(oField).val();
+    scEventControl_data[fieldName]["calculated"] = $(oField).val();
+    return;
+  }
+  if ("tipo_contrato_id" + iSeq == fieldName) {
+    scEventControl_data[fieldName]["change"]   = true;
+    scEventControl_data[fieldName]["original"] = $(oField).val();
+    scEventControl_data[fieldName]["calculated"] = $(oField).val();
+    return;
+  }
+  scEventControl_data[fieldName]["change"] = false;
+} // scEventControl_onFocus
+
+function scEventControl_onBlur(sFieldName) {
+  scEventControl_data[sFieldName]["blur"] = false;
+  if (scEventControl_data[sFieldName]["change"]) {
+        if (scEventControl_data[sFieldName]["original"] == $("#id_sc_field_" + sFieldName).val() || scEventControl_data[sFieldName]["calculated"] == $("#id_sc_field_" + sFieldName).val()) {
+          scEventControl_data[sFieldName]["change"] = false;
+        }
+  }
+} // scEventControl_onBlur
+
+function scEventControl_onChange(sFieldName) {
+  scEventControl_data[sFieldName]["change"] = false;
+} // scEventControl_onChange
+
+function scEventControl_onAutocomp(sFieldName) {
+  scEventControl_data[sFieldName]["autocomp"] = false;
+} // scEventControl_onChange
+
+var scEventControl_data = {};
+
+function scJQEventsAdd(iSeqRow) {
+  $('#id_sc_field_empleado_id' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_empleado_id_onblur(this, iSeqRow) })
+                                         .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_empleado_id_onfocus(this, iSeqRow) });
+  $('#id_sc_field_tipo_contrato_id' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_tipo_contrato_id_onblur(this, iSeqRow) })
+                                              .bind('change', function() { sc_form_rh_contrato_laboral_empleado_tipo_contrato_id_onchange(this, iSeqRow) })
+                                              .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_tipo_contrato_id_onfocus(this, iSeqRow) });
+  $('#id_sc_field_titulo' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_titulo_onblur(this, iSeqRow) })
+                                    .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_titulo_onfocus(this, iSeqRow) });
+  $('#id_sc_field_contenido' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_contenido_onblur(this, iSeqRow) })
+                                       .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_contenido_onfocus(this, iSeqRow) });
+  $('#id_sc_field_fecha_inicio' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_fecha_inicio_onblur(this, iSeqRow) })
+                                          .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_fecha_inicio_onfocus(this, iSeqRow) });
+  $('#id_sc_field_fecha_fin' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_fecha_fin_onblur(this, iSeqRow) })
+                                       .bind('change', function() { sc_form_rh_contrato_laboral_empleado_fecha_fin_onchange(this, iSeqRow) })
+                                       .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_fecha_fin_onfocus(this, iSeqRow) });
+  $('#id_sc_field_empleador_id' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_empleador_id_onblur(this, iSeqRow) })
+                                          .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_empleador_id_onfocus(this, iSeqRow) });
+  $('#id_sc_field_departamento_id' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_departamento_id_onblur(this, iSeqRow) })
+                                             .bind('change', function() { sc_form_rh_contrato_laboral_empleado_departamento_id_onchange(this, iSeqRow) })
+                                             .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_departamento_id_onfocus(this, iSeqRow) });
+  $('#id_sc_field_ciudad_id' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_ciudad_id_onblur(this, iSeqRow) })
+                                       .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_ciudad_id_onfocus(this, iSeqRow) });
+  $('#id_sc_field_cliente_id' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_cliente_id_onblur(this, iSeqRow) })
+                                        .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_cliente_id_onfocus(this, iSeqRow) });
+  $('#id_sc_field_dt_prorroga' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_dt_prorroga_onblur(this, iSeqRow) })
+                                         .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_dt_prorroga_onfocus(this, iSeqRow) });
+  $('#id_sc_field_dt_terminacion' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_dt_terminacion_onblur(this, iSeqRow) })
+                                            .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_dt_terminacion_onfocus(this, iSeqRow) });
+  $('#id_sc_field_dt_otro_si' + iSeqRow).bind('blur', function() { sc_form_rh_contrato_laboral_empleado_dt_otro_si_onblur(this, iSeqRow) })
+                                        .bind('focus', function() { sc_form_rh_contrato_laboral_empleado_dt_otro_si_onfocus(this, iSeqRow) });
+} // scJQEventsAdd
+
+function sc_form_rh_contrato_laboral_empleado_empleado_id_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_empleado_id();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_empleado_id_onfocus(oThis, iSeqRow) {
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_tipo_contrato_id_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_tipo_contrato_id();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_tipo_contrato_id_onchange(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_event_tipo_contrato_id_onchange();
+}
+
+function sc_form_rh_contrato_laboral_empleado_tipo_contrato_id_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_titulo_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_titulo();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_titulo_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_contenido_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_contenido();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_contenido_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_fecha_inicio_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_fecha_inicio();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_fecha_inicio_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_fecha_fin_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_fecha_fin();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_fecha_fin_onchange(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_event_fecha_fin_onchange();
+}
+
+function sc_form_rh_contrato_laboral_empleado_fecha_fin_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_empleador_id_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_empleador_id();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_empleador_id_onfocus(oThis, iSeqRow) {
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_departamento_id_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_departamento_id();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_departamento_id_onchange(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_refresh_departamento_id();
+}
+
+function sc_form_rh_contrato_laboral_empleado_departamento_id_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_ciudad_id_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_ciudad_id();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_ciudad_id_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_cliente_id_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_cliente_id();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_cliente_id_onfocus(oThis, iSeqRow) {
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_dt_prorroga_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_dt_prorroga();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_dt_prorroga_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_dt_terminacion_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_dt_terminacion();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_dt_terminacion_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_dt_otro_si_onblur(oThis, iSeqRow) {
+  do_ajax_form_rh_contrato_laboral_empleado_mob_validate_dt_otro_si();
+  scCssBlur(oThis);
+}
+
+function sc_form_rh_contrato_laboral_empleado_dt_otro_si_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function displayChange_page(page, status) {
+	if ("0" == page) {
+		displayChange_page_0(status);
+	}
+	if ("1" == page) {
+		displayChange_page_1(status);
+	}
+	if ("2" == page) {
+		displayChange_page_2(status);
+	}
+	if ("3" == page) {
+		displayChange_page_3(status);
+	}
+}
+
+function displayChange_page_0(status) {
+	displayChange_block("0", status);
+	displayChange_block("1", status);
+}
+
+function displayChange_page_1(status) {
+	displayChange_block("2", status);
+}
+
+function displayChange_page_2(status) {
+	displayChange_block("3", status);
+}
+
+function displayChange_page_3(status) {
+	displayChange_block("4", status);
+}
+
+function displayChange_block(block, status) {
+	if ("0" == block) {
+		displayChange_block_0(status);
+	}
+	if ("1" == block) {
+		displayChange_block_1(status);
+	}
+	if ("2" == block) {
+		displayChange_block_2(status);
+	}
+	if ("3" == block) {
+		displayChange_block_3(status);
+	}
+	if ("4" == block) {
+		displayChange_block_4(status);
+	}
+}
+
+function displayChange_block_0(status) {
+	displayChange_field("empleado_id", "", status);
+	displayChange_field("fecha_inicio", "", status);
+	displayChange_field("fecha_fin", "", status);
+	displayChange_field("empleador_id", "", status);
+	displayChange_field("departamento_id", "", status);
+	displayChange_field("ciudad_id", "", status);
+	displayChange_field("cliente_id", "", status);
+}
+
+function displayChange_block_1(status) {
+	displayChange_field("tipo_contrato_id", "", status);
+	displayChange_field("titulo", "", status);
+	displayChange_field("contenido", "", status);
+}
+
+function displayChange_block_2(status) {
+	displayChange_field("dt_terminacion", "", status);
+}
+
+function displayChange_block_3(status) {
+	displayChange_field("dt_prorroga", "", status);
+}
+
+function displayChange_block_4(status) {
+	displayChange_field("dt_otro_si", "", status);
+}
+
+function displayChange_row(row, status) {
+	displayChange_field_empleado_id(row, status);
+	displayChange_field_fecha_inicio(row, status);
+	displayChange_field_fecha_fin(row, status);
+	displayChange_field_empleador_id(row, status);
+	displayChange_field_departamento_id(row, status);
+	displayChange_field_ciudad_id(row, status);
+	displayChange_field_cliente_id(row, status);
+	displayChange_field_tipo_contrato_id(row, status);
+	displayChange_field_titulo(row, status);
+	displayChange_field_contenido(row, status);
+	displayChange_field_dt_terminacion(row, status);
+	displayChange_field_dt_prorroga(row, status);
+	displayChange_field_dt_otro_si(row, status);
+}
+
+function displayChange_field(field, row, status) {
+	if ("empleado_id" == field) {
+		displayChange_field_empleado_id(row, status);
+	}
+	if ("fecha_inicio" == field) {
+		displayChange_field_fecha_inicio(row, status);
+	}
+	if ("fecha_fin" == field) {
+		displayChange_field_fecha_fin(row, status);
+	}
+	if ("empleador_id" == field) {
+		displayChange_field_empleador_id(row, status);
+	}
+	if ("departamento_id" == field) {
+		displayChange_field_departamento_id(row, status);
+	}
+	if ("ciudad_id" == field) {
+		displayChange_field_ciudad_id(row, status);
+	}
+	if ("cliente_id" == field) {
+		displayChange_field_cliente_id(row, status);
+	}
+	if ("tipo_contrato_id" == field) {
+		displayChange_field_tipo_contrato_id(row, status);
+	}
+	if ("titulo" == field) {
+		displayChange_field_titulo(row, status);
+	}
+	if ("contenido" == field) {
+		displayChange_field_contenido(row, status);
+	}
+	if ("dt_terminacion" == field) {
+		displayChange_field_dt_terminacion(row, status);
+	}
+	if ("dt_prorroga" == field) {
+		displayChange_field_dt_prorroga(row, status);
+	}
+	if ("dt_otro_si" == field) {
+		displayChange_field_dt_otro_si(row, status);
+	}
+}
+
+function displayChange_field_empleado_id(row, status) {
+}
+
+function displayChange_field_fecha_inicio(row, status) {
+}
+
+function displayChange_field_fecha_fin(row, status) {
+}
+
+function displayChange_field_empleador_id(row, status) {
+}
+
+function displayChange_field_departamento_id(row, status) {
+	if ("on" == status) {
+		if ("all" == row) {
+			var fieldList = $(".css_departamento_id__obj");
+			for (var i = 0; i < fieldList.length; i++) {
+				$($(fieldList[i]).attr("id")).select2("destroy");
+			}
+		}
+		else {
+			$("#id_sc_field_departamento_id" + row).select2("destroy");
+		}
+		scJQSelect2Add(row, "departamento_id");
+	}
+}
+
+function displayChange_field_ciudad_id(row, status) {
+	if ("on" == status) {
+		if ("all" == row) {
+			var fieldList = $(".css_ciudad_id__obj");
+			for (var i = 0; i < fieldList.length; i++) {
+				$($(fieldList[i]).attr("id")).select2("destroy");
+			}
+		}
+		else {
+			$("#id_sc_field_ciudad_id" + row).select2("destroy");
+		}
+		scJQSelect2Add(row, "ciudad_id");
+	}
+}
+
+function displayChange_field_cliente_id(row, status) {
+}
+
+function displayChange_field_tipo_contrato_id(row, status) {
+	if ("on" == status) {
+		if ("all" == row) {
+			var fieldList = $(".css_tipo_contrato_id__obj");
+			for (var i = 0; i < fieldList.length; i++) {
+				$($(fieldList[i]).attr("id")).select2("destroy");
+			}
+		}
+		else {
+			$("#id_sc_field_tipo_contrato_id" + row).select2("destroy");
+		}
+		scJQSelect2Add(row, "tipo_contrato_id");
+	}
+}
+
+function displayChange_field_titulo(row, status) {
+}
+
+function displayChange_field_contenido(row, status) {
+}
+
+function displayChange_field_dt_terminacion(row, status) {
+	if ("on" == status && typeof $("#nmsc_iframe_liga_grid_rh_contrato_laboral_terminacion")[0].contentWindow.scRecreateSelect2 === "function") {
+		$("#nmsc_iframe_liga_grid_rh_contrato_laboral_terminacion")[0].contentWindow.scRecreateSelect2();
+	}
+}
+
+function displayChange_field_dt_prorroga(row, status) {
+	if ("on" == status && typeof $("#nmsc_iframe_liga_grid_rh_contrato_laboral_prorrogas")[0].contentWindow.scRecreateSelect2 === "function") {
+		$("#nmsc_iframe_liga_grid_rh_contrato_laboral_prorrogas")[0].contentWindow.scRecreateSelect2();
+	}
+}
+
+function displayChange_field_dt_otro_si(row, status) {
+	if ("on" == status && typeof $("#nmsc_iframe_liga_grid_rh_contrato_laboral_empleado_otro_si")[0].contentWindow.scRecreateSelect2 === "function") {
+		$("#nmsc_iframe_liga_grid_rh_contrato_laboral_empleado_otro_si")[0].contentWindow.scRecreateSelect2();
+	}
+}
+
+function scRecreateSelect2() {
+	displayChange_field_departamento_id("all", "on");
+	displayChange_field_ciudad_id("all", "on");
+	displayChange_field_tipo_contrato_id("all", "on");
+}
+function scResetPagesDisplay() {
+	$(".sc-form-page").show();
+}
+
+function scHidePage(pageNo) {
+	$("#id_form_rh_contrato_laboral_empleado_mob_form" + pageNo).hide();
+}
+
+function scCheckNoPageSelected() {
+	if (!$(".sc-form-page").filter(".scTabActive").filter(":visible").length) {
+		var inactiveTabs = $(".sc-form-page").filter(".scTabInactive").filter(":visible");
+		if (inactiveTabs.length) {
+			var tabNo = $(inactiveTabs[0]).attr("id").substr(45);
+		}
+	}
+}
+var sc_jq_calendar_value = {};
+
+function scJQCalendarAdd(iSeqRow) {
+  $("#id_sc_field_fecha_inicio" + iSeqRow).datepicker({
+    beforeShow: function(input, inst) {
+      var $oField = $(this),
+          aParts  = $oField.val().split(" "),
+          sTime   = "";
+      sc_jq_calendar_value["#id_sc_field_fecha_inicio" + iSeqRow] = $oField.val();
+    },
+    onClose: function(dateText, inst) {
+      setTimeout(function() { do_ajax_form_rh_contrato_laboral_empleado_mob_validate_fecha_inicio(iSeqRow); }, 200);
+    },
+    showWeek: true,
+    numberOfMonths: 1,
+    changeMonth: true,
+    changeYear: true,
+    yearRange: 'c-5:c+5',
+    dayNames: ["<?php        echo html_entity_decode($this->Ini->Nm_lang['lang_days_sund'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_mond'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_tued'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_wend'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_thud'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_frid'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_satd'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>"],
+    dayNamesMin: ["<?php     echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_sund'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_mond'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_tued'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_wend'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_thud'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_frid'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_satd'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>"],
+    monthNames: ["<?php      echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_janu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_febr"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_marc"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_apri"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_mayy"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_june"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_july"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_augu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_sept"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_octo"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_nove"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_dece"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>"],
+    monthNamesShort: ["<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_janu'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_febr'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_marc'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_apri'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_mayy'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_june'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_july'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_augu'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_sept'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_octo'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_nove'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_dece'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>"],
+    weekHeader: "<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_days_sem'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>",
+    firstDay: <?php echo $this->jqueryCalendarWeekInit("" . $_SESSION['scriptcase']['reg_conf']['date_week_ini'] . ""); ?>,
+    dateFormat: "<?php echo $this->jqueryCalendarDtFormat("" . str_replace(array('/', 'aaaa', $_SESSION['scriptcase']['reg_conf']['date_sep']), array('', 'yyyy', ''), $this->field_config['fecha_inicio']['date_format']) . "", "" . $_SESSION['scriptcase']['reg_conf']['date_sep'] . ""); ?>",
+    showOtherMonths: true,
+    showOn: "button",
+<?php
+$miniCalendarIcon   = $this->jqueryIconFile('calendar');
+$miniCalendarFA     = $this->jqueryFAFile('calendar');
+$miniCalendarButton = $this->jqueryButtonText('calendar');
+if ('' != $miniCalendarIcon) {
+?>
+    buttonImage: "<?php echo $miniCalendarIcon; ?>",
+    buttonImageOnly: true,
+<?php
+}
+elseif ('' != $miniCalendarFA) {
+?>
+    buttonText: "<?php echo $miniCalendarFA; ?>",
+<?php
+}
+elseif ('' != $miniCalendarButton[0]) {
+?>
+    buttonText: "<?php echo $miniCalendarButton[0]; ?>",
+<?php
+}
+?>
+    currentText: "<?php  echo html_entity_decode($this->Ini->Nm_lang["lang_per_today"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);       ?>",
+    closeText: "<?php  echo html_entity_decode($this->Ini->Nm_lang["lang_btns_mess_clse"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);       ?>",
+  });
+  $("#id_sc_field_fecha_fin" + iSeqRow).datepicker({
+    beforeShow: function(input, inst) {
+      var $oField = $(this),
+          aParts  = $oField.val().split(" "),
+          sTime   = "";
+      sc_jq_calendar_value["#id_sc_field_fecha_fin" + iSeqRow] = $oField.val();
+    },
+    onClose: function(dateText, inst) {
+      do_ajax_form_rh_contrato_laboral_empleado_mob_validate_fecha_fin(iSeqRow);
+    },
+    showWeek: true,
+    numberOfMonths: 1,
+    changeMonth: true,
+    changeYear: true,
+    yearRange: 'c-5:c+5',
+    dayNames: ["<?php        echo html_entity_decode($this->Ini->Nm_lang['lang_days_sund'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_mond'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_tued'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_wend'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_thud'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_frid'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_satd'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>"],
+    dayNamesMin: ["<?php     echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_sund'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_mond'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_tued'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_wend'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_thud'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_frid'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_satd'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>"],
+    monthNames: ["<?php      echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_janu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_febr"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_marc"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_apri"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_mayy"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_june"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_july"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_augu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_sept"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_octo"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_nove"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_dece"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>"],
+    monthNamesShort: ["<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_janu'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_febr'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_marc'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_apri'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_mayy'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_june'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_july'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_augu'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_sept'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_octo'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_nove'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_dece'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>"],
+    weekHeader: "<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_days_sem'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>",
+    firstDay: <?php echo $this->jqueryCalendarWeekInit("" . $_SESSION['scriptcase']['reg_conf']['date_week_ini'] . ""); ?>,
+    dateFormat: "<?php echo $this->jqueryCalendarDtFormat("" . str_replace(array('/', 'aaaa', $_SESSION['scriptcase']['reg_conf']['date_sep']), array('', 'yyyy', ''), $this->field_config['fecha_fin']['date_format']) . "", "" . $_SESSION['scriptcase']['reg_conf']['date_sep'] . ""); ?>",
+    showOtherMonths: true,
+    showOn: "button",
+<?php
+$miniCalendarIcon   = $this->jqueryIconFile('calendar');
+$miniCalendarFA     = $this->jqueryFAFile('calendar');
+$miniCalendarButton = $this->jqueryButtonText('calendar');
+if ('' != $miniCalendarIcon) {
+?>
+    buttonImage: "<?php echo $miniCalendarIcon; ?>",
+    buttonImageOnly: true,
+<?php
+}
+elseif ('' != $miniCalendarFA) {
+?>
+    buttonText: "<?php echo $miniCalendarFA; ?>",
+<?php
+}
+elseif ('' != $miniCalendarButton[0]) {
+?>
+    buttonText: "<?php echo $miniCalendarButton[0]; ?>",
+<?php
+}
+?>
+    currentText: "<?php  echo html_entity_decode($this->Ini->Nm_lang["lang_per_today"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);       ?>",
+    closeText: "<?php  echo html_entity_decode($this->Ini->Nm_lang["lang_btns_mess_clse"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);       ?>",
+  });
+  $("#id_sc_field_created_at" + iSeqRow).datepicker({
+    beforeShow: function(input, inst) {
+      var $oField = $(this),
+          aParts  = $oField.val().split(" "),
+          sTime   = "";
+      sc_jq_calendar_value["#id_sc_field_created_at" + iSeqRow] = $oField.val();
+      if (2 == aParts.length) {
+        sTime = " " + aParts[1];
+      }
+      if ('' == sTime || ' ' == sTime) {
+        sTime = ' <?php echo $this->jqueryCalendarTimeStart($this->field_config['created_at']['date_format']); ?>';
+      }
+      $oField.datepicker("option", "dateFormat", "<?php echo $this->jqueryCalendarDtFormat("" . str_replace(array('/', 'aaaa', 'hh', 'ii', 'ss', ':', ';', $_SESSION['scriptcase']['reg_conf']['date_sep'], $_SESSION['scriptcase']['reg_conf']['time_sep']), array('', 'yyyy', '','','', '', '', '', ''), $this->field_config['created_at']['date_format']) . "", "" . $_SESSION['scriptcase']['reg_conf']['date_sep'] . ""); ?>" + sTime);
+    },
+    onClose: function(dateText, inst) {
+      do_ajax_form_rh_contrato_laboral_empleado_mob_validate_created_at(iSeqRow);
+    },
+    showWeek: true,
+    numberOfMonths: 1,
+    changeMonth: true,
+    changeYear: true,
+    yearRange: 'c-5:c+5',
+    dayNames: ["<?php        echo html_entity_decode($this->Ini->Nm_lang['lang_days_sund'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_mond'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_tued'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_wend'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_thud'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_frid'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_days_satd'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);        ?>"],
+    dayNamesMin: ["<?php     echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_sund'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_mond'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_tued'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_wend'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_thud'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_frid'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_substr_days_satd'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>"],
+    monthNames: ["<?php      echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_janu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_febr"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_marc"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_apri"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_mayy"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_june"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_july"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_augu"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_sept"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_octo"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_nove"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>","<?php echo html_entity_decode($this->Ini->Nm_lang["lang_mnth_dece"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);      ?>"],
+    monthNamesShort: ["<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_janu'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_febr'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_marc'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_apri'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_mayy'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_june'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_july'], ENT_COMPAT, $_SESSION['scriptcase']['charset']);   ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_augu'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_sept'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_octo'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_nove'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>","<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_mnth_dece'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>"],
+    weekHeader: "<?php echo html_entity_decode($this->Ini->Nm_lang['lang_shrt_days_sem'], ENT_COMPAT, $_SESSION['scriptcase']['charset']); ?>",
+    firstDay: <?php echo $this->jqueryCalendarWeekInit("" . $_SESSION['scriptcase']['reg_conf']['date_week_ini'] . ""); ?>,
+    dateFormat: "<?php echo $this->jqueryCalendarDtFormat("" . str_replace(array('/', 'aaaa', 'hh', 'ii', 'ss', ':', ';', $_SESSION['scriptcase']['reg_conf']['date_sep'], $_SESSION['scriptcase']['reg_conf']['time_sep']), array('', 'yyyy', '','','', '', '', '', ''), $this->field_config['created_at']['date_format']) . "", "" . $_SESSION['scriptcase']['reg_conf']['date_sep'] . ""); ?>",
+    showOtherMonths: true,
+    showOn: "button",
+<?php
+$miniCalendarIcon   = $this->jqueryIconFile('calendar');
+$miniCalendarFA     = $this->jqueryFAFile('calendar');
+$miniCalendarButton = $this->jqueryButtonText('calendar');
+if ('' != $miniCalendarIcon) {
+?>
+    buttonImage: "<?php echo $miniCalendarIcon; ?>",
+    buttonImageOnly: true,
+<?php
+}
+elseif ('' != $miniCalendarFA) {
+?>
+    buttonText: "<?php echo $miniCalendarFA; ?>",
+<?php
+}
+elseif ('' != $miniCalendarButton[0]) {
+?>
+    buttonText: "<?php echo $miniCalendarButton[0]; ?>",
+<?php
+}
+?>
+    currentText: "<?php  echo html_entity_decode($this->Ini->Nm_lang["lang_per_today"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);       ?>",
+    closeText: "<?php  echo html_entity_decode($this->Ini->Nm_lang["lang_btns_mess_clse"], ENT_COMPAT, $_SESSION["scriptcase"]["charset"]);       ?>",
+  });
+} // scJQCalendarAdd
+
+function scJQPopupAdd(iSeqRow) {
+  $('.scFormPopupBubble' + iSeqRow).each(function() {
+    var distance = 10;
+    var time = 250;
+    var hideDelay = 500;
+    var hideDelayTimer = null;
+    var beingShown = false;
+    var shown = false;
+    var trigger = $('.scFormPopupTrigger', this);
+    var info = $('.scFormPopup', this).css('opacity', 0);
+    $([trigger.get(0), info.get(0)]).mouseover(function() {
+      if (hideDelayTimer) clearTimeout(hideDelayTimer);
+      if (beingShown || shown) {
+        // don't trigger the animation again
+        return;
+      } else {
+        // reset position of info box
+        beingShown = true;
+        info.css({
+          top: trigger.offset().top - (info.height() - trigger.height()),
+          left: trigger.offset().left - ((info.width() - trigger.width()) / 2),
+          display: 'block'
+        }).animate({
+          top: '-=' + distance + 'px',
+          opacity: 1
+        }, time, 'swing', function() {
+          beingShown = false;
+          shown = true;
+        });
+      }
+      return false;
+      }).mouseout(function() {
+      if (hideDelayTimer) clearTimeout(hideDelayTimer);
+      hideDelayTimer = setTimeout(function() {
+        hideDelayTimer = null;
+        info.animate({
+          top: '-=' + distance + 'px',
+          opacity: 0
+        }, time, 'swing', function() {
+          shown = false;
+          info.css('display', 'none');
+        });
+      }, hideDelay);
+      return false;
+    });
+  });
+} // scJQPopupAdd
+
+                var scJQHtmlEditorData = (function() {
+                    var data = {};
+                    function scJQHtmlEditorData(a, b) {
+                        if (a) {
+                            if (typeof(a) === typeof({})) {
+                                for (var d in a) {
+                                    if (a.hasOwnProperty(d)) {
+                                        data[d] = a[d];
+                                    }
+                                }
+                            } else if ((typeof(a) === typeof('')) || (typeof(a) === typeof(1))) {
+                                if (b) {
+                                    data[a] = b;
+                                } else {
+                                    if (typeof(a) === typeof('')) {
+                                        var v = data;
+                                        a = a.split('.');
+                                        a.forEach(function (r) {
+                                            v = v[r];
+                                        });
+                                        return v;
+                                    }
+                                    return data[a];
+                                }
+                            }
+                        }
+                        return data;
+                    }
+                    return scJQHtmlEditorData;
+                }());
+ function scJQHtmlEditorAdd(iSeqRow) {
+<?php
+$sLangTest = '';
+if(is_file('../_lib/lang/arr_langs_tinymce.php'))
+{
+    include('../_lib/lang/arr_langs_tinymce.php');
+    if(isset($Nm_arr_lang_tinymce[ $this->Ini->str_lang ]))
+    {
+        $sLangTest = $Nm_arr_lang_tinymce[ $this->Ini->str_lang ];
+    }
+}
+if(empty($sLangTest))
+{
+    $sLangTest = 'en_GB';
+}
+?>
+ var baseData = {
+  mode: "textareas",
+  theme: "modern",
+  browser_spellcheck : true,
+  paste_data_images : true,
+<?php
+if ('novo' != $this->nmgp_opcao && isset($this->nmgp_cmp_readonly['contenido']) && $this->nmgp_cmp_readonly['contenido'] == 'on')
+{
+    unset($this->nmgp_cmp_readonly['contenido']);
+?>
+   readonly: "true",
+<?php
+}
+else 
+{
+?>
+   readonly: "",
+<?php
+}
+?>
+<?php
+if ('yyyymmdd' == $_SESSION['scriptcase']['reg_conf']['date_format']) {
+    $tinymceDateFormat = "%Y{$_SESSION['scriptcase']['reg_conf']['date_sep']}%m{$_SESSION['scriptcase']['reg_conf']['date_sep']}%d";
+}
+elseif ('mmddyyyy' == $_SESSION['scriptcase']['reg_conf']['date_format']) {
+    $tinymceDateFormat = "%m{$_SESSION['scriptcase']['reg_conf']['date_sep']}%d{$_SESSION['scriptcase']['reg_conf']['date_sep']}%Y";
+}
+elseif ('ddmmyyyy' == $_SESSION['scriptcase']['reg_conf']['date_format']) {
+    $tinymceDateFormat = "%d{$_SESSION['scriptcase']['reg_conf']['date_sep']}%m{$_SESSION['scriptcase']['reg_conf']['date_sep']}%Y";
+}
+else {
+    $tinymceDateFormat = "%D";
+}
+?>
+  insertdatetime_formats: ["%H:%M:%S", "%Y-%m-%d", "%I:%M:%S %p", "<?php echo $tinymceDateFormat ?>"],
+  relative_urls : false,
+  remove_script_host : false,
+  convert_urls  : true,
+  language : '<?php echo $sLangTest; ?>',
+  plugins : 'advlist,autolink,link,image,lists,charmap,print,preview,hr,anchor,pagebreak,searchreplace,wordcount,visualblocks,visualchars,code,fullscreen,insertdatetime,media,nonbreaking,table,directionality,emoticons,template,textcolor,paste,textcolor,colorpicker,textpattern,contextmenu',
+  toolbar1: "undo,redo,separator,formatselect,separator,bold,italic,separator,alignleft,aligncenter,alignright,alignjustify,separator,bullist,numlist,outdent,indent,separator,link,image",
+  statusbar : false,
+  menubar : 'file edit insert view format table tools',
+  toolbar_items_size: 'small',
+  content_style: ".mce-container-body {text-align: center !important}",
+  editor_selector: "mceEditor_contenido" + iSeqRow,
+  setup: function(ed) {
+    ed.on("init", function (e) {
+      if ($('textarea[name="contenido' + iSeqRow + '"]').prop('disabled') == true) {
+        ed.setMode("readonly");
+      }
+    });
+  }
+ };
+ var data = 'function' === typeof Object.assign ? Object.assign({}, scJQHtmlEditorData(baseData)) : baseData;
+ tinyMCE.init(data);
+} // scJQHtmlEditorAdd
+
+function scJQUploadAdd(iSeqRow) {
+} // scJQUploadAdd
+
+var api_cache_requests = [];
+function ajax_check_file(img_name, field  ,t, p, p_cache, iSeqRow, hasRun, img_before){
+    setTimeout(function(){
+        if(img_name == '') return;
+        iSeqRow= iSeqRow !== undefined && iSeqRow !== null ? iSeqRow : '';
+        var hasVar = p.indexOf('_@NM@_') > -1 || p_cache.indexOf('_@NM@_') > -1 ? true : false;
+
+        p = p.split('_@NM@_');
+        $.each(p, function(i,v){
+            try{
+                p[i] = $('[name='+v+iSeqRow+']').val();
+            }
+            catch(err){
+                p[i] = v;
+            }
+        });
+        p = p.join('');
+
+        p_cache = p_cache.split('_@NM@_');
+        $.each(p_cache, function(i,v){
+            try{
+                p_cache[i] = $('[name='+v+iSeqRow+']').val();
+            }
+            catch(err){
+                p_cache[i] = v;
+            }
+        });
+        p_cache = p_cache.join('');
+
+        img_before = img_before !== undefined ? img_before : $(t).attr('src');
+        var str_key_cache = '<?php echo $this->Ini->sc_page; ?>' + img_name+field+p+p_cache;
+        if(api_cache_requests[ str_key_cache ] !== undefined && api_cache_requests[ str_key_cache ] !== null){
+            if(api_cache_requests[ str_key_cache ] != false){
+                do_ajax_check_file(api_cache_requests[ str_key_cache ], field  ,t, iSeqRow);
+            }
+            return;
+        }
+        //scAjaxProcOn();
+        $(t).attr('src', '<?php echo $this->Ini->path_icones ?>/scriptcase__NM__ajax_load.gif');
+        api_cache_requests[ str_key_cache ] = false;
+        var rs =$.ajax({
+                    type: "POST",
+                    url: 'index.php?script_case_init=<?php echo $this->Ini->sc_page; ?>',
+                    async: true,
+                    data:'nmgp_opcao=ajax_check_file&AjaxCheckImg=' + encodeURI(img_name) +'&rsargs='+ field + '&p=' + p + '&p_cache=' + p_cache,
+                    success: function (rs) {
+                        if(rs.indexOf('</span>') != -1){
+                            rs = rs.substr(rs.indexOf('</span>') + 7);
+                        }
+                        if(rs.indexOf('/') != -1 && rs.indexOf('/') != 0){
+                            rs = rs.substr(rs.indexOf('/'));
+                        }
+                        rs = sc_trim(rs);
+
+                        // if(rs == 0 && hasVar && hasRun === undefined){
+                        //     delete window.api_cache_requests[ str_key_cache ];
+                        //     ajax_check_file(img_name, field  ,t, p, p_cache, iSeqRow, 1, img_before);
+                        //     return;
+                        // }
+                        window.api_cache_requests[ str_key_cache ] = rs;
+                        do_ajax_check_file(rs, field  ,t, iSeqRow)
+                        if(rs == 0){
+                            delete window.api_cache_requests[ str_key_cache ];
+
+                           // $(t).attr('src',img_before);
+                            do_ajax_check_file(img_before+'_@@NM@@_' + img_before, field  ,t, iSeqRow)
+
+                        }
+
+
+                    }
+        });
+    },100);
+}
+
+function do_ajax_check_file(rs, field  ,t, iSeqRow){
+    if (rs != 0) {
+        rs_split = rs.split('_@@NM@@_');
+        rs_orig = rs_split[0];
+        rs2 = rs_split[1];
+        try{
+            if(!$(t).is('img')){
+
+                if($('#id_read_on_'+field+iSeqRow).length > 0 ){
+                                    var usa_read_only = false;
+
+                switch(field){
+
+                }
+                     if(usa_read_only && $('a',$('#id_read_on_'+field+iSeqRow)).length == 0){
+                         $(t).html("<a href=\"javascript:nm_mostra_doc('0', '"+rs2+"', 'form_rh_contrato_laboral_empleado_mob')\">"+$('#id_read_on_'+field+iSeqRow).text()+"</a>");
+                     }
+                }
+                if($('#id_ajax_doc_'+field+iSeqRow+' a').length > 0){
+                    var target = $('#id_ajax_doc_'+field+iSeqRow+' a').attr('href').split(',');
+                    target[1] = "'"+rs2+"'";
+                    $('#id_ajax_doc_'+field+iSeqRow+' a').attr('href', target.join(','));
+                }else{
+                    var target = $(t).attr('href').split(',');
+                     target[1] = "'"+rs2+"'";
+                     $(t).attr('href', target.join(','));
+                }
+            }else{
+                $(t).attr('src', rs2);
+                $(t).css('display', '');
+                if($('#id_ajax_doc_'+field+iSeqRow+' a').length > 0){
+                    var target = $('#id_ajax_doc_'+field+iSeqRow+' a').attr('href').split(',');
+                    target[1] = "'"+rs2+"'";
+                    $(t).attr('href', target.join(','));
+                }else{
+                     var t_link = $(t).parent('a');
+                     var target = $(t_link).attr('href').split(',');
+                     target[0] = "javascript:nm_mostra_img('"+rs_orig+"'";
+                     $(t_link).attr('href', target.join(','));
+                }
+
+            }
+            eval("window.var_ajax_img_"+field+iSeqRow+" = '"+rs_orig+"';");
+
+        } catch(err){
+                        eval("window.var_ajax_img_"+field+iSeqRow+" = '"+rs_orig+"';");
+
+        }
+    }
+   /* hasFalseCacheRequest = false;
+    $.each(api_cache_requests, function(i,v){
+        if(v == false){
+            hasFalseCacheRequest = true;
+        }
+    });
+    if(hasFalseCacheRequest == false){
+        scAjaxProcOff();
+    }*/
+}
+
+$(document).ready(function(){
+});function scJQSelect2Add(seqRow, specificField) {
+  if (null == specificField || "departamento_id" == specificField) {
+    scJQSelect2Add_departamento_id(seqRow);
+  }
+  if (null == specificField || "ciudad_id" == specificField) {
+    scJQSelect2Add_ciudad_id(seqRow);
+  }
+  if (null == specificField || "tipo_contrato_id" == specificField) {
+    scJQSelect2Add_tipo_contrato_id(seqRow);
+  }
+} // scJQSelect2Add
+
+function scJQSelect2Add_departamento_id(seqRow) {
+  var elemSelector = "all" == seqRow ? ".css_departamento_id_obj" : "#id_sc_field_departamento_id" + seqRow;
+  $(elemSelector).select2(
+    {
+      containerCssClass: 'css_departamento_id_obj',
+      dropdownCssClass: 'css_departamento_id_obj',
+      language: {
+        noResults: function() {
+          return "<?php echo $this->Ini->Nm_lang['lang_autocomp_notfound'] ?>";
+        },
+        searching: function() {
+          return "<?php echo $this->Ini->Nm_lang['lang_autocomp_searching'] ?>";
+        }
+      }
+    }
+  );
+} // scJQSelect2Add
+
+function scJQSelect2Add_ciudad_id(seqRow) {
+  var elemSelector = "all" == seqRow ? ".css_ciudad_id_obj" : "#id_sc_field_ciudad_id" + seqRow;
+  $(elemSelector).select2(
+    {
+      containerCssClass: 'css_ciudad_id_obj',
+      dropdownCssClass: 'css_ciudad_id_obj',
+      language: {
+        noResults: function() {
+          return "<?php echo $this->Ini->Nm_lang['lang_autocomp_notfound'] ?>";
+        },
+        searching: function() {
+          return "<?php echo $this->Ini->Nm_lang['lang_autocomp_searching'] ?>";
+        }
+      }
+    }
+  );
+} // scJQSelect2Add
+
+function scJQSelect2Add_tipo_contrato_id(seqRow) {
+  var elemSelector = "all" == seqRow ? ".css_tipo_contrato_id_obj" : "#id_sc_field_tipo_contrato_id" + seqRow;
+  $(elemSelector).select2(
+    {
+      containerCssClass: 'css_tipo_contrato_id_obj',
+      dropdownCssClass: 'css_tipo_contrato_id_obj',
+      language: {
+        noResults: function() {
+          return "<?php echo $this->Ini->Nm_lang['lang_autocomp_notfound'] ?>";
+        },
+        searching: function() {
+          return "<?php echo $this->Ini->Nm_lang['lang_autocomp_searching'] ?>";
+        }
+      }
+    }
+  );
+} // scJQSelect2Add
+
+
+function scJQElementsAdd(iLine) {
+  scJQEventsAdd(iLine);
+  scEventControl_init(iLine);
+  scJQCalendarAdd(iLine);
+  scJQPopupAdd(iLine);
+  scJQHtmlEditorAdd(iLine);
+  scJQUploadAdd(iLine);
+  scJQSelect2Add(iLine);
+  setTimeout(function () { if ('function' == typeof displayChange_field_departamento_id) { displayChange_field_departamento_id(iLine, "on"); } }, 150);
+  setTimeout(function () { if ('function' == typeof displayChange_field_ciudad_id) { displayChange_field_ciudad_id(iLine, "on"); } }, 150);
+  setTimeout(function () { if ('function' == typeof displayChange_field_tipo_contrato_id) { displayChange_field_tipo_contrato_id(iLine, "on"); } }, 150);
+} // scJQElementsAdd
+
+function scGetFileExtension(fileName)
+{
+    fileNameParts = fileName.split(".");
+
+    if (1 === fileNameParts.length || (2 === fileNameParts.length && "" == fileNameParts[0])) {
+        return "";
+    }
+
+    return fileNameParts.pop().toLowerCase();
+}
+
+function scFormatExtensionSizeErrorMsg(errorMsg)
+{
+    var msgInfo = errorMsg.split("||"), returnMsg = "";
+
+    if ("err_size" == msgInfo[0]) {
+        returnMsg = "<?php echo $this->Ini->Nm_lang['lang_errm_file_size'] ?>. <?php echo $this->Ini->Nm_lang['lang_errm_file_size_extension'] ?>".replace("{SC_EXTENSION}", msgInfo[1]).replace("{SC_LIMIT}", msgInfo[2]);
+    } else if ("err_extension" == msgInfo[0]) {
+        returnMsg = "<?php echo $this->Ini->Nm_lang['lang_errm_file_invl'] ?>";
+    }
+
+    return returnMsg;
+}
+

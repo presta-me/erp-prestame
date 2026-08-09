@@ -1,0 +1,27 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_centro_costo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_tercero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tercero_grid_line {vertical-align: top;text-align: right;}
+.css_num_cuenta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_num_cuenta_grid_line {vertical-align: top;text-align: right;}
+.css_serial_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_serial_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_tot_ger {text-align: right;}
+.css_detalle_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_detalle_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_adjunto_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_adjunto_grid_line {vertical-align: top;text-align: right;}
+.css_doc_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_doc_grid_line {text-align: center;}
+.css_anular_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anular_grid_line {text-align: right;}
+.css_imprimir_ticket_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_imprimir_ticket_grid_line {text-align: right;}
+.css_id_banco_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_banco_grid_line {vertical-align: top;text-align: right;}

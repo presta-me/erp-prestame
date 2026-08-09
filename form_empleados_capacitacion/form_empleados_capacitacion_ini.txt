@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+form_empleados_capacitacion
+SIM
+form
+form_empleados_capacitacion
+LigMd5

@@ -1,0 +1,24 @@
+.css_empleado_label { }
+.css_empleado_line { }
+.css_empleado_obj { }
+.css_cargo_label { }
+.css_cargo_line {text-align:left;}
+.css_cargo_obj {text-align:left;}
+.css_identificacion_riesgo_label { }
+.css_identificacion_riesgo_line { }
+.css_identificacion_riesgo_obj { }
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj {width:600px;}
+.css_solucion_label { }
+.css_solucion_line { }
+.css_solucion_obj {width:600px;}
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_evidencia_label { }
+.css_evidencia_line { }
+.css_evidencia_obj { }

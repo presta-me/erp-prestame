@@ -1,0 +1,120 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {width:300px;}
+.css_edad_label { }
+.css_edad_line { }
+.css_edad_obj {width:300px;}
+.css_motivo_consulta_label { }
+.css_motivo_consulta_line { }
+.css_motivo_consulta_obj {width:300px;}
+.css_enf_actual_label { }
+.css_enf_actual_line { }
+.css_enf_actual_obj {width:300px;}
+.css_origen_enfermedad_label { }
+.css_origen_enfermedad_line {text-align:left;}
+.css_origen_enfermedad_obj {text-align:left;}
+.css_temperatura_label { }
+.css_temperatura_line {text-align:left;}
+.css_temperatura_obj {text-align:left;width:300px;}
+.css_presion_sistolica_label { }
+.css_presion_sistolica_line {text-align:left;}
+.css_presion_sistolica_obj {text-align:left;width:300px;}
+.css_presion_diastolica_label { }
+.css_presion_diastolica_line {text-align:left;}
+.css_presion_diastolica_obj {text-align:left;width:300px;}
+.css_saturometria_label { }
+.css_saturometria_line {text-align:left;}
+.css_saturometria_obj {text-align:left;width:300px;}
+.css_frec_respiratoria_label { }
+.css_frec_respiratoria_line {text-align:left;}
+.css_frec_respiratoria_obj {text-align:left;width:300px;}
+.css_frec_cardiaca_label { }
+.css_frec_cardiaca_line {text-align:left;}
+.css_frec_cardiaca_obj {text-align:left;width:300px;}
+.css_talla_label { }
+.css_talla_line {text-align:left;}
+.css_talla_obj {text-align:left;width:300px;}
+.css_peso_label { }
+.css_peso_line {text-align:left;}
+.css_peso_obj {text-align:left;width:300px;}
+.css_imc_label { }
+.css_imc_line {text-align:left;}
+.css_imc_obj {text-align:left;width:300px;}
+.css_hallazgos_label { }
+.css_hallazgos_line { }
+.css_hallazgos_obj {width:300px;}
+.css_sist_osteo_label { }
+.css_sist_osteo_line { }
+.css_sist_osteo_obj {width:300px;}
+.css_sist_neuro_label { }
+.css_sist_neuro_line { }
+.css_sist_neuro_obj {width:300px;}
+.css_sist_respiratorio_label { }
+.css_sist_respiratorio_line { }
+.css_sist_respiratorio_obj {width:300px;}
+.css_sist_gastro_label { }
+.css_sist_gastro_line { }
+.css_sist_gastro_obj {width:300px;}
+.css_sist_cardio_label { }
+.css_sist_cardio_line { }
+.css_sist_cardio_obj {width:300px;}
+.css_sist_endo_label { }
+.css_sist_endo_line { }
+.css_sist_endo_obj {width:300px;}
+.css_sist_hema_label { }
+.css_sist_hema_line { }
+.css_sist_hema_obj {width:300px;}
+.css_sist_renal_label { }
+.css_sist_renal_line { }
+.css_sist_renal_obj {width:300px;}
+.css_sist_otros_label { }
+.css_sist_otros_line { }
+.css_sist_otros_obj {width:300px;}
+.css_analisis_label { }
+.css_analisis_line { }
+.css_analisis_obj {width:300px;}
+.css_np_inicio_curso_label { }
+.css_np_inicio_curso_line { }
+.css_np_inicio_curso_obj { }
+.css_np_episodios_label { }
+.css_np_episodios_line { }
+.css_np_episodios_obj { }
+.css_np_factores_label { }
+.css_np_factores_line { }
+.css_np_factores_obj { }
+.css_np_personalidad_label { }
+.css_np_personalidad_line { }
+.css_np_personalidad_obj { }
+.css_np_filosofia_label { }
+.css_np_filosofia_line { }
+.css_np_filosofia_obj { }
+.css_bot_terapps_label { }
+.css_bot_terapps_line { }
+.css_bot_terapps_obj { }
+.css_cod_cie10_label { }
+.css_cod_cie10_line { }
+.css_cod_cie10_obj {width:100px;}
+.css_comentarios_label { }
+.css_comentarios_line { }
+.css_comentarios_obj {width:100px;}
+.css_copia_diagnostico_label { }
+.css_copia_diagnostico_line { }
+.css_copia_diagnostico_obj { }
+.css_copia_motivo_label { }
+.css_copia_motivo_line { }
+.css_copia_motivo_obj { }
+.css_copia_origen_label { }
+.css_copia_origen_line { }
+.css_copia_origen_obj { }
+.css_detalle_diag_label { }
+.css_detalle_diag_line { }
+.css_detalle_diag_obj { }
+.css_enf_cie10_label { }
+.css_enf_cie10_line { }
+.css_enf_cie10_obj { }
+.css_plantilla_label { }
+.css_plantilla_line { }
+.css_plantilla_obj { }
+.css_tipo_diagnostico_label { }
+.css_tipo_diagnostico_line { }
+.css_tipo_diagnostico_obj { }

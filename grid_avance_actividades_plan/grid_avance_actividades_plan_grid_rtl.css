@@ -1,0 +1,14 @@
+.css_fecha_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_usuario_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_avance_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_avance_grid_line {vertical-align: top;text-align: right;}
+.css_porcentaje_avance_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_porcentaje_avance_grid_line {vertical-align: top;text-align: right;}
+.css_reg_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_reg_grid_line {text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_idactividad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_idactividad_grid_line {vertical-align: top;text-align: right;}

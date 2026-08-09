@@ -1,0 +1,60 @@
+.css_proceso_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_proceso_grid_line {vertical-align: top;text-align: left;}
+.css_area_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_area_grid_line {vertical-align: top;text-align: left;}
+.css_funcion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_funcion_grid_line {vertical-align: top;text-align: left;}
+.css_rutina_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_rutina_grid_line {vertical-align: top;text-align: left;}
+.css_descripcion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_descripcion_grid_line {vertical-align: top;text-align: left;}
+.css_tipo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_tipo_grid_line {vertical-align: top;text-align: left;}
+.css_efectos_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_efectos_grid_line {vertical-align: top;text-align: left;}
+.css_control_fuente_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_control_fuente_grid_line {vertical-align: top;text-align: left;}
+.css_control_medio_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_control_medio_grid_line {vertical-align: top;text-align: left;}
+.css_control_persona_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_control_persona_grid_line {vertical-align: top;text-align: left;}
+.css_nivel_deficiencia_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_nivel_deficiencia_grid_line {vertical-align: top;text-align: right;}
+.css_nivel_exposicion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_nivel_exposicion_grid_line {vertical-align: top;text-align: right;}
+.css_nivel_probabilidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_nivel_probabilidad_grid_line {vertical-align: top;text-align: right;}
+.css_probabilidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_probabilidad_grid_line {vertical-align: top;text-align: right;}
+.css_nivel_consecuencia_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_nivel_consecuencia_grid_line {vertical-align: top;text-align: right;}
+.css_nivel_riesgo_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_nivel_riesgo_grid_line {vertical-align: top;text-align: right;}
+.css_valoracion_riesgo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_valoracion_riesgo_grid_line {vertical-align: top;text-align: left;}
+.css_clasificacion_tarea_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_clasificacion_tarea_grid_line {vertical-align: top;text-align: left;}
+.css_num_expuestos_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_num_expuestos_grid_line {vertical-align: top;text-align: right;}
+.css_peor_consec_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_peor_consec_grid_line {vertical-align: top;text-align: left;}
+.css_existencia_legal_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_existencia_legal_grid_line {vertical-align: top;text-align: right;}
+.css_ctrl_elim_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_ctrl_elim_grid_line {text-align: center;}
+.css_ctrl_susti_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_ctrl_susti_grid_line {text-align: center;}
+.css_ctrl_inge_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_ctrl_inge_grid_line {text-align: center;}
+.css_ctrl_sena_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_ctrl_sena_grid_line {text-align: center;}
+.css_ctrl_admtvo_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_ctrl_admtvo_grid_line {text-align: center;}
+.css_ctrl_epp_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_ctrl_epp_grid_line {text-align: center;}
+.css_idanalisis_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_idanalisis_grid_line {vertical-align: top;text-align: right;}
+.css_idcargo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_idcargo_grid_line {vertical-align: top;text-align: left;}
+.css_clase_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_clase_grid_line {vertical-align: top;text-align: left;}

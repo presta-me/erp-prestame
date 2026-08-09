@@ -1,0 +1,30 @@
+.css_enlace_agenda_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_enlace_agenda_grid_line {vertical-align: middle;text-align: center;}
+.css_start_date_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_start_date_grid_line {font-size:10px;vertical-align: middle;text-align: center;}
+.css_hora_cita_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_hora_cita_grid_line {vertical-align: middle;text-align: center;}
+.css_tipo_servicio_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_servicio_grid_line {vertical-align: middle;text-align: center;}
+.css_name_medico_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_name_medico_grid_line {vertical-align: middle;text-align: right;}
+.css_name_paciente_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_name_paciente_grid_line {vertical-align: middle;text-align: right;}
+.css_mail_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_mail_grid_line {vertical-align: middle;text-align: center;}
+.css_enviar_mail_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_enviar_mail_grid_line {vertical-align: middle;text-align: center;}
+.css_firma_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_firma_grid_line {vertical-align: middle;text-align: center;}
+.css_hora_label_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_hora_label_grid_line {vertical-align: middle;text-align: center;}
+.css_info_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_info_grid_line {vertical-align: middle;text-align: center;}
+.css_estado_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_estado_grid_line {font-size:10px;vertical-align: middle;text-align: center;}
+.css_historia_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_historia_grid_line {vertical-align: middle;text-align: center;}
+.css_ordenes_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_ordenes_grid_line {vertical-align: middle;text-align: center;}
+.css_certificado_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_certificado_grid_line {vertical-align: middle;text-align: center;}

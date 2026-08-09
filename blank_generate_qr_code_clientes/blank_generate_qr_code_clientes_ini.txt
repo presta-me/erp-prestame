@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+blank_generate_qr_code_clientes
+NAO
+blank
+blank_generate_qr_code_clientes
+LigMd5

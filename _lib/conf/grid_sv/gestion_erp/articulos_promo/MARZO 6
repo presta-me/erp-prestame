@@ -1,0 +1,14 @@
+str@NMF@SC_Save_Name@NMF@MARZO 6@NMF@
+str@NMF@SC_Ind_Groupby@NMF@sc_free_total@NMF@
+arr@NMF@field_order@NMF@a:5:{i:0;s:6:"nombre";i:1;s:5:"marca";i:2;s:10:"idarticulo";i:3;s:6:"estado";i:4;s:5:"grupo";}@NMF@
+arr@NMF@usr_cmp_sel@NMF@a:3:{s:10:"idarticulo";s:3:"off";s:6:"estado";s:3:"off";s:5:"grupo";s:3:"off";}@NMF@
+arr@NMF@ordem_select@NMF@a:0:{}@NMF@
+arr@NMF@ordem_quebra@NMF@a:0:{}@NMF@
+str@NMF@where_pesq_filtro@NMF@@NMF@
+str@NMF@where_pesq@NMF@ where  idarticulo = 2325 @NMF@
+str@NMF@cond_pesq@NMF@@NMF@
+str@NMF@ordem_grid@NMF@@NMF@
+str@NMF@ordem_ant@NMF@@NMF@
+str@NMF@ordem_desc@NMF@@NMF@
+str@NMF@ordem_cmp@NMF@@NMF@
+arr@NMF@tot_geral@NMF@a:2:{i:0;s:15:"Total Acumulado";i:1;s:1:"1";}@NMF@

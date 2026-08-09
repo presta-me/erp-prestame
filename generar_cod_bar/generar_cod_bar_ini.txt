@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+generar_cod_bar
+NAO
+cons
+generar_cod_bar
+LigMd5

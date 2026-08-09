@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+cod_barra_transfomado
+SIM
+blank
+cod_barra_transfomado
+LigMd5

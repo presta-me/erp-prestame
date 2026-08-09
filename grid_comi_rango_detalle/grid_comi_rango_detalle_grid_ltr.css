@@ -1,0 +1,10 @@
+.css_minimo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_minimo_grid_line {vertical-align: top;text-align: left;}
+.css_maximo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_maximo_grid_line {vertical-align: top;text-align: left;}
+.css_porcentaje_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_porcentaje_grid_line {vertical-align: top;text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_rango_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_rango_id_grid_line {vertical-align: top;text-align: right;}

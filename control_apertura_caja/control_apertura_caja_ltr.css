@@ -1,0 +1,15 @@
+.css_usuario_label { }
+.css_usuario_line {font-size:20px;font-weight:bold;}
+.css_usuario_obj { }
+.css_centro_label { }
+.css_centro_line {font-size:20px;font-weight:bold;}
+.css_centro_obj {font-size:20px;font-weight:bold;text-align:right;}
+.css_monto_label { }
+.css_monto_line {font-size:20px;color:#33CC66;font-weight:bold;}
+.css_monto_obj {text-align:right;}
+.css_fecha_label { }
+.css_fecha_line {font-size:20px;font-weight:bold;}
+.css_fecha_obj {font-size:20px;font-weight:bold;}
+.css_clave_label {font-weight:bold;}
+.css_clave_line { }
+.css_clave_obj { }

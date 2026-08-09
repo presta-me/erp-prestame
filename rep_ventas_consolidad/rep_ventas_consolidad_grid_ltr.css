@@ -1,0 +1,32 @@
+.css_cliente_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cliente_grid_line {vertical-align: top;text-align: left;}
+.css_identificacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_identificacion_grid_line {vertical-align: top;text-align: left;}
+.css_tipp_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipp_grid_line {vertical-align: top;text-align: left;}
+.css_doc_factura_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_doc_factura_grid_line {vertical-align: top;text-align: left;}
+.css_neto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_neto_grid_line {vertical-align: top;text-align: right;}
+.css_neto_tot_ger {text-align: right;}
+.css_propina_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_propina_grid_line {vertical-align: top;text-align: right;}
+.css_propina_sub_tot {text-align: right;}
+.css_propina_tot_ger {text-align: right;}
+.css_saldo_credito_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_saldo_credito_grid_line {vertical-align: top;text-align: right;}
+.css_saldo_credito_tot_ger {text-align: right;}
+.css_centrocost_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centrocost_grid_line {vertical-align: top;text-align: left;}
+.css_subcentro_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_venta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_venta_grid_line {vertical-align: top;text-align: left;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: left;}
+.css_ver_fact_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_ver_fact_grid_line {text-align: center;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: left;}
+.css_id_t_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_t_grid_line {vertical-align: top;text-align: right;}

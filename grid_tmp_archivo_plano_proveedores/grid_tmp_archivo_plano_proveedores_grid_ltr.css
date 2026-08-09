@@ -1,0 +1,22 @@
+.css_tipoidentificacion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_tipoidentificacion_grid_line {vertical-align: middle;text-align: left;}
+.css_identificacion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_identificacion_grid_line {vertical-align: middle;text-align: right;}
+.css_digito_verifica_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_digito_verifica_grid_line {vertical-align: middle;text-align: left;}
+.css_primer_nombre_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_primer_nombre_grid_line {vertical-align: top;text-align: left;}
+.css_primer_apellido_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_primer_apellido_grid_line {vertical-align: top;text-align: left;}
+.css_razon_social_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_razon_social_grid_line {vertical-align: top;text-align: left;}
+.css_nom_comercial_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nom_comercial_grid_line {vertical-align: top;text-align: left;}
+.css_regimen_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_regimen_grid_line {vertical-align: middle;text-align: left;}
+.css_direccion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_direccion_grid_line {vertical-align: middle;text-align: left;}
+.css_telefono_empresa_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_telefono_empresa_grid_line {vertical-align: top;text-align: left;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

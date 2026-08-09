@@ -1,0 +1,42 @@
+.css_fecha_label {font-weight:bold;text-align:center;}
+.css_fecha_line {height:28px;}
+.css_fecha_obj {height:28px;}
+.css_atras_label { }
+.css_atras_line { }
+.css_atras_obj { }
+.css_hoy_label { }
+.css_hoy_line { }
+.css_hoy_obj { }
+.css_adelante_label { }
+.css_adelante_line { }
+.css_adelante_obj { }
+.css_agenda_label {font-weight:bold;text-align:center;}
+.css_agenda_line { }
+.css_agenda_obj { }
+.css_especialista_label {font-weight:bold;text-align:center;}
+.css_especialista_line {text-align:left;}
+.css_especialista_obj {text-align:left;}
+.css_fecha_actual_label {text-align:right;}
+.css_fecha_actual_line {font-size:16px;text-align:right;}
+.css_fecha_actual_obj {font-size:16px;text-align:right;}
+.css_buscar_label { }
+.css_buscar_line {background-color:#FFFFFF;}
+.css_buscar_obj {color:#000000;background-color:#FFFFFF;width:283px;border-style:solid;}
+.css_btn_lupa_label {width:20px;}
+.css_btn_lupa_line {width:20px;}
+.css_btn_lupa_obj {width:20px;}
+.css_btn_equis_label {width:20px;}
+.css_btn_equis_line {color:#FF0000;width:20px;}
+.css_btn_equis_obj {color:#FF0000;width:20px;}
+.css_void_fill_label { }
+.css_void_fill_line { }
+.css_void_fill_obj { }
+.css_btn_cargar_xls_label {text-align:right;}
+.css_btn_cargar_xls_line {text-align:right;}
+.css_btn_cargar_xls_obj {text-align:right;}
+.css_btn_configuracion_label {text-align:right;}
+.css_btn_configuracion_line {text-align:right;}
+.css_btn_configuracion_obj {text-align:right;}
+.css_btn_recargar_label {text-align:right;}
+.css_btn_recargar_line {text-align:right;}
+.css_btn_recargar_obj {text-align:right;}

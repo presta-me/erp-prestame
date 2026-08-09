@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+subgrupo_maestro_detalle
+SIM
+form
+subgrupo_maestro_detalle
+LigMd5

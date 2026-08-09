@@ -1,0 +1,7 @@
+control_reporte_planillas_mob.php
+gestion_erp
+control_reporte_planillas_mob
+NAO
+contr
+control_reporte_planillas
+LigMd5

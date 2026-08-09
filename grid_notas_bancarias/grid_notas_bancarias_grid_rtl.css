@@ -1,0 +1,24 @@
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_tipo_libro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_libro_grid_line {vertical-align: top;text-align: right;}
+.css_serial_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_serial_grid_line {vertical-align: top;text-align: right;}
+.css_terceros_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_terceros_grid_line {vertical-align: top;text-align: right;}
+.css_valor_nota_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_nota_grid_line {vertical-align: top;text-align: right;}
+.css_observacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_anulacion_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anulacion_grid_line {text-align: center;}
+.css_documento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_documento_grid_line {text-align: center;}
+.css_fuente_cont_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fuente_cont_grid_line {vertical-align: top;text-align: right;}

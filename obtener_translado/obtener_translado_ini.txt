@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+obtener_translado
+SIM
+blank
+obtener_translado
+LigMd5

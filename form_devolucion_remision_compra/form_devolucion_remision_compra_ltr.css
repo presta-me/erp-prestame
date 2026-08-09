@@ -1,0 +1,42 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {width:280px;}
+.css_factura_label { }
+.css_factura_line { }
+.css_factura_obj {background-color:#DFDFDF;width:280px;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_proveedor_label { }
+.css_proveedor_line {text-align:left;}
+.css_proveedor_obj {text-align:left;width:300px;}
+.css_valor_nota_label { }
+.css_valor_nota_line {text-align:left;}
+.css_valor_nota_obj {font-size:16px;background-color:#DFDFDF;font-weight:bold;text-align:right;width:200px;}
+.css_centrocosto_label { }
+.css_centrocosto_line {text-align:left;}
+.css_centrocosto_obj {text-align:left;}
+.css_cantitems_label { }
+.css_cantitems_line {text-align:left;}
+.css_cantitems_obj {background-color:#DFDFDF;text-align:left;width:280px;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj { }
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj { }
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_documento_factura_label { }
+.css_documento_factura_line {text-align:left;}
+.css_documento_factura_obj {text-align:left;width:200px;}
+.css_detalle_label { }
+.css_detalle_line { }
+.css_detalle_obj { }

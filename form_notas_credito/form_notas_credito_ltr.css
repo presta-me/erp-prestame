@@ -1,0 +1,63 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {width:150px;}
+.css_tercero_label { }
+.css_tercero_line {text-align:left;}
+.css_tercero_obj {text-align:left;width:320px;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj {width:320px;}
+.css_factura_fuente_label { }
+.css_factura_fuente_line {text-align:left;}
+.css_factura_fuente_obj {text-align:left;width:150px;}
+.css_valor_label { }
+.css_valor_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_valor_obj {text-align:left;}
+.css_saldo_label { }
+.css_saldo_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_saldo_obj {text-align:left;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line {text-align:left;}
+.css_mov_dinamico_obj {text-align:left;}
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj { }
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj {background-color:#DFDFDF;width:320px;}
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_id_factura_label { }
+.css_id_factura_line {text-align:left;}
+.css_id_factura_obj {text-align:left;}
+.css_mov_cli_label { }
+.css_mov_cli_line {text-align:left;}
+.css_mov_cli_obj {text-align:left;}
+.css_cta_cont_nota_label { }
+.css_cta_cont_nota_line {text-align:left;}
+.css_cta_cont_nota_obj {text-align:left;width:320px;}
+.css_afecta_factura_label { }
+.css_afecta_factura_line {text-align:left;}
+.css_afecta_factura_obj {text-align:left;}
+.css_tot_debito_label { }
+.css_tot_debito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_tot_debito_obj {text-align:left;}
+.css_tot_cre_label { }
+.css_tot_cre_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_tot_cre_obj {text-align:left;}
+.css_concepto_dian_label { }
+.css_concepto_dian_line {text-align:left;}
+.css_concepto_dian_obj {text-align:left;width:300px;}
+.css_det_label { }
+.css_det_line { }
+.css_det_obj { }
+.css_reg_label { }
+.css_reg_line { }
+.css_reg_obj { }

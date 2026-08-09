@@ -1,0 +1,13 @@
+.css_concepto_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_concepto_grid_line {vertical-align: top;text-align: left;}
+.css_valor_programado_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_programado_grid_line {vertical-align: top;text-align: right;}
+.css_valor_programado_tot_ger {text-align: right;}
+.css_descuento_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_descuento_grid_line {vertical-align: top;text-align: right;}
+.css_descuento_tot_ger {text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_total_tot_ger {text-align: right;}
+.css_detallle_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_detallle_grid_line {text-align: center;}

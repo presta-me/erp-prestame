@@ -1,0 +1,20 @@
+str@NMF@SC_Save_Name@NMF@2346@NMF@
+str@NMF@SC_Ind_Groupby@NMF@_NM_SC_@NMF@
+arr@NMF@SC_Gb_Free_cmp@NMF@a:6:{s:13:"fecha_asiento";s:13:"fecha_asiento";s:6:"cuenta";s:6:"cuenta";s:15:"fuente_contable";s:15:"fuente_contable";s:12:"centro_costo";s:12:"centro_costo";s:9:"subcentro";s:9:"subcentro";s:7:"tercero";s:7:"tercero";}@NMF@
+arr@NMF@SC_Gb_Free_sql@NMF@a:6:{s:13:"fecha_asiento";a:1:{s:13:"fecha_asiento";s:3:"asc";}s:6:"cuenta";a:1:{s:6:"cuenta";s:3:"asc";}s:15:"fuente_contable";a:1:{s:15:"fuente_contable";s:3:"asc";}s:12:"centro_costo";a:1:{s:12:"centro_costo";s:3:"asc";}s:9:"subcentro";a:1:{s:9:"subcentro";s:3:"asc";}s:7:"tercero";a:1:{s:7:"tercero";s:3:"asc";}}@NMF@
+arr@NMF@field_order@NMF@a:18:{i:0;s:8:"observas";i:1;s:13:"fecha_asiento";i:2;s:6:"cuenta";i:3;s:11:"desc_cuenta";i:4;s:11:"observacion";i:5;s:6:"debito";i:6;s:7:"credito";i:7;s:7:"tercero";i:8;s:10:"identifica";i:9;s:12:"centro_costo";i:10;s:9:"subcentro";i:11;s:15:"tipo_movimiento";i:12;s:20:"consecutivo_tipo_mov";i:13;s:15:"fuente_contable";i:14;s:8:"tipo_puc";i:15;s:7:"usuario";i:16;s:9:"anulacion";i:17;s:9:"idasiento";}@NMF@
+arr@NMF@usr_cmp_sel@NMF@a:1:{s:9:"idasiento";s:3:"off";}@NMF@
+arr@NMF@ordem_select@NMF@a:1:{s:13:"fecha_asiento";s:4:"DESC";}@NMF@
+arr@NMF@ordem_quebra@NMF@a:0:{}@NMF@
+str@NMF@where_pesq_filtro@NMF@ ( fecha_asiento between '2020-01-01' and '2020-08-13' and  Upper(consecutivo_tipo_mov) = '2346')@NMF@
+str@NMF@where_pesq@NMF@ where anulacion != 1 and tipo_movimiento != 25 and (  fecha_asiento between '2020-01-01' and '2020-08-13' and  Upper(consecutivo_tipo_mov) = '2346' ) @NMF@
+str@NMF@cond_pesq@NMF@Fecha Entre 01/01/2020 y 13/08/2020##*@@Consecutivo  Igual a 2346##*@@and@NMF@
+arr@NMF@campos_busca@NMF@a:31:{s:17:"fecha_asiento_dia";s:2:"01";s:17:"fecha_asiento_mes";s:2:"01";s:17:"fecha_asiento_ano";s:4:"2020";s:25:"fecha_asiento_input_2_dia";s:2:"13";s:25:"fecha_asiento_input_2_mes";s:2:"08";s:25:"fecha_asiento_input_2_ano";s:4:"2020";s:18:"fecha_asiento_cond";s:2:"bw";s:15:"tipo_movimiento";s:0:"";s:20:"tipo_movimiento_cond";s:2:"eq";s:15:"fuente_contable";s:0:"";s:20:"fuente_contable_cond";s:2:"eq";s:20:"consecutivo_tipo_mov";s:4:"2346";s:25:"consecutivo_tipo_mov_cond";s:2:"eq";s:8:"tipo_puc";s:0:"";s:13:"tipo_puc_cond";s:2:"eq";s:6:"cuenta";s:0:"";s:14:"cuenta_input_2";s:0:"";s:11:"cuenta_cond";s:2:"eq";s:7:"tercero";s:0:"";s:12:"tercero_cond";s:2:"eq";s:9:"subcentro";s:0:"";s:14:"subcentro_cond";s:2:"eq";s:12:"centro_costo";s:0:"";s:17:"centro_costo_cond";s:2:"eq";s:7:"usuario";s:0:"";s:12:"usuario_cond";s:2:"eq";s:9:"anulacion";a:0:{}s:14:"anulacion_cond";s:2:"eq";s:11:"NM_operador";s:3:"and";s:13:"fecha_asiento";s:10:"2020-01-01";s:21:"fecha_asiento_input_2";s:10:"2020-08-13";}@NMF@
+arr@NMF@dyn_search@NMF@a:0:{}@NMF@
+str@NMF@ordem_grid@NMF@@NMF@
+str@NMF@ordem_ant@NMF@@NMF@
+str@NMF@ordem_desc@NMF@@NMF@
+str@NMF@ordem_cmp@NMF@@NMF@
+arr@NMF@summarizing_fields_order@NMF@a:1:{s:16:"sc_free_group_by";a:2:{i:0;i:2;i:1;i:3;}}@NMF@
+arr@NMF@summarizing_fields_display@NMF@a:1:{s:16:"sc_free_group_by";a:2:{i:2;a:2:{s:5:"label";s:13:"Debito (Suma)";s:7:"display";b:1;}i:3;a:2:{s:5:"label";s:14:"Credito (Suma)";s:7:"display";b:1;}}}@NMF@
+arr@NMF@tot_geral@NMF@a:4:{i:0;s:15:"Total Acumulado";i:1;s:1:"4";i:2;s:11:"333333.3000";i:3;s:11:"333333.3000";}@NMF@

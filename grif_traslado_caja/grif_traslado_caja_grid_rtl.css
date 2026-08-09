@@ -1,0 +1,31 @@
+.css_fecha_mov_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_mov_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_documento_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_documento_grid_line {vertical-align: top;text-align: right;}
+.css_orig_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_orig_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_tot_ger {text-align: right;}
+.css_desti_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_desti_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:right;vertical-align:top;justify-content:right;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_img_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_img_grid_line {text-align: center;}
+.css_anular_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anular_grid_line {text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_subcentro_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_mov_dinamico_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mov_dinamico_grid_line {vertical-align: top;text-align: right;}
+.css_cuenta_origen_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cuenta_origen_grid_line {vertical-align: top;text-align: right;}
+.css_prefijo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_prefijo_grid_line {vertical-align: top;text-align: right;}

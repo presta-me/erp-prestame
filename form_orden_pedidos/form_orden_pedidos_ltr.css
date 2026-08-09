@@ -1,0 +1,39 @@
+.css_id_label { }
+.css_id_line {text-align:left;width:300px;}
+.css_id_obj {text-align:left;width:200px;}
+.css_cliente_id_label { }
+.css_cliente_id_line {text-align:left;}
+.css_cliente_id_obj {text-align:left;width:300px;}
+.css_empresa_subcentrocosto_id_label { }
+.css_empresa_subcentrocosto_id_line {text-align:left;}
+.css_empresa_subcentrocosto_id_obj {text-align:left;}
+.css_subtotal_label { }
+.css_subtotal_line {text-align:center;}
+.css_subtotal_obj {text-align:center;width:300px;}
+.css_descuento_label { }
+.css_descuento_line {text-align:center;}
+.css_descuento_obj {text-align:right;}
+.css_total_label { }
+.css_total_line {text-align:center;}
+.css_total_obj {text-align:center;width:300px;}
+.css_iva_label { }
+.css_iva_line {text-align:center;}
+.css_iva_obj {text-align:center;width:300px;}
+.css_articulo_id_label { }
+.css_articulo_id_line { }
+.css_articulo_id_obj { }
+.css_boton_agregar_detalle_label { }
+.css_boton_agregar_detalle_line { }
+.css_boton_agregar_detalle_obj { }
+.css_cantidades_label { }
+.css_cantidades_line {text-align:center;}
+.css_cantidades_obj {text-align:right;}
+.css_detalle_label { }
+.css_detalle_line { }
+.css_detalle_obj { }
+.css_valor_label { }
+.css_valor_line {text-align:center;}
+.css_valor_obj {text-align:right;}
+.css_vehiculo_label { }
+.css_vehiculo_line { }
+.css_vehiculo_obj {width:200px;}

@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+Inventario_real_articulo_1
+SIM
+cons
+Inventario_real_articulo_1
+LigMd5

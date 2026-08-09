@@ -1,0 +1,16 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_convenio_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_convenio_grid_line {vertical-align: top;text-align: right;}
+.css_paciente_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_paciente_grid_line {vertical-align: top;text-align: right;}
+.css_medico_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_medico_grid_line {vertical-align: top;text-align: right;}
+.css_id_portafolio_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_id_portafolio_grid_line {vertical-align: top;text-align: right;}
+.css_id_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_cita_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cita_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}

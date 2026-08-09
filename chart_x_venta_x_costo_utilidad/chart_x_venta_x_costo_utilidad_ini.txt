@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+chart_x_venta_x_costo_utilidad
+SIM
+cons
+chart_x_venta_x_costo_utilidad
+LigMd5

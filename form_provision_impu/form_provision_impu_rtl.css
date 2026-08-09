@@ -1,0 +1,66 @@
+.css_idt_label { }
+.css_idt_line {text-align:left;}
+.css_idt_obj {text-align:left;}
+.css_fecha_prov_label { }
+.css_fecha_prov_line { }
+.css_fecha_prov_obj { }
+.css_fecha_ini_label { }
+.css_fecha_ini_line { }
+.css_fecha_ini_obj {width:210px;}
+.css_fecha_fin_label { }
+.css_fecha_fin_line { }
+.css_fecha_fin_obj {width:210px;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;}
+.css_centro_label { }
+.css_centro_line {text-align:left;}
+.css_centro_obj {text-align:left;width:315px;}
+.css_tercero_label { }
+.css_tercero_line {text-align:left;}
+.css_tercero_obj {text-align:left;}
+.css_cta_tercero_label { }
+.css_cta_tercero_line {text-align:left;}
+.css_cta_tercero_obj {text-align:left;}
+.css_impuestos_label { }
+.css_impuestos_line { }
+.css_impuestos_obj { }
+.css_ctas_aplica_ica_label { }
+.css_ctas_aplica_ica_line { }
+.css_ctas_aplica_ica_obj { }
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_fuente_label { }
+.css_fuente_line {text-align:left;}
+.css_fuente_obj {text-align:left;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_ica_compras_label { }
+.css_ica_compras_line {text-align:left;}
+.css_ica_compras_obj {text-align:left;}
+.css_ica_ventas_label { }
+.css_ica_ventas_line {text-align:left;}
+.css_ica_ventas_obj {text-align:left;}
+.css_fecha_ini_c_label { }
+.css_fecha_ini_c_line { }
+.css_fecha_ini_c_obj { }
+.css_fecha_fin_c_label { }
+.css_fecha_fin_c_line { }
+.css_fecha_fin_c_obj { }
+.css_fecha_ini_v_label { }
+.css_fecha_ini_v_line { }
+.css_fecha_ini_v_obj { }
+.css_fecha_fin_v_label { }
+.css_fecha_fin_v_line { }
+.css_fecha_fin_v_obj { }
+.css_total_debito_label { }
+.css_total_debito_line {font-size:12px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_debito_obj {text-align:left;}
+.css_total_credito_label { }
+.css_total_credito_line {font-size:12px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_credito_obj {text-align:left;}
+.css_detalles_contables_label { }
+.css_detalles_contables_line { }
+.css_detalles_contables_obj { }

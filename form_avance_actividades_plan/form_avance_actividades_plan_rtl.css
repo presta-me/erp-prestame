@@ -1,0 +1,27 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_avance_label { }
+.css_avance_line { }
+.css_avance_obj {width:500px;}
+.css_porcentaje_avance_label { }
+.css_porcentaje_avance_line {text-align:left;}
+.css_porcentaje_avance_obj {text-align:left;}
+.css_idactividad_label { }
+.css_idactividad_line {text-align:left;}
+.css_idactividad_obj {text-align:left;}
+.css_valor_actividad_label { }
+.css_valor_actividad_line {text-align:left;}
+.css_valor_actividad_obj {text-align:left;}
+.css_act_label {color:#FF3300;font-weight:bold;}
+.css_act_line { }
+.css_act_obj {color:#3300CC;font-weight:bold;width:500px;}
+.css_archivos_label { }
+.css_archivos_line { }
+.css_archivos_obj { }
+.css_fotos_label { }
+.css_fotos_line { }
+.css_fotos_obj { }

@@ -1,0 +1,18 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_serial_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_serial_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_subcentro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_imp2_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_imp2_grid_line {text-align: right;}
+.css_excel_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_excel_grid_line {text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_parametro_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_parametro_grid_line {vertical-align: top;text-align: right;}

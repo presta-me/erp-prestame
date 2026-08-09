@@ -1,0 +1,18 @@
+.html{ height: 100%; }
+.body{ margin:0px; }
+#myDiagramDiv{ background-color: #FFFFFF; height: 100% }
+#divthemes{ position: absolute; float: left; top: 15px; left: 15px; z-index: 10; }
+.themebtn{ padding: 5px 20px; background-color: #0275D8; color: #FFFFFF; text-shadow: none; background-image: none; border-style: groove;}
+
+.header {position: fixed; height: 40px; background: #f5f5f5; top: 0; left: 0; width: 100%; box-sizing: border-box; padding: 4px; z-index: 99;}
+.dropdown, .dropdown * {box-sizing: border-box;}
+.dropdown {z-index: 99; position: relative; display: inline-block;}
+.dropdown span {font-weight: bold; font-family: Arial;	font-size: 12px; display: block; height: 30px; padding: 8px 14px; color: #444; cursor: pointer; position: relative; z-index: 300; border: 1px solid #ccc; border-radius: 1px;}  
+.dropdown span:after {content: "\25bc"; display: inline-block; color: #444; transform: scaleY(0.75); font-size: 10px; position: relative; left: 5px;}
+.dropdown ul {position: absolute; list-style: none; padding: 0; margin: 0; background: white; border: 1px solid #cbcbcb; left: 0px; top: 29px; min-width: 130px; display: none; z-index: 200; padding-top: 4px;}
+.dropdown ul li a {text-decoration: none; font-size: 13px; font-family: arial; display: block; padding: 5px 20px 5px 10px; color: black;}
+.dropdown ul li a img {margin: 0; padding: 0; float: left; position: relative; top: -4px; margin-right: 10px;}
+.dropdown.open span:after {transform: rotate(180deg) scaleY(0.75);}
+.dropdown.open span {background: white; border-bottom: 1px solid white;}
+.dropdown.open ul {display: block; }  
+.dropdown ul li a:hover {background: #f1f1f1;}

@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+detalle_solicitud
+SIM
+cons
+detalle_solicitud
+LigMd5

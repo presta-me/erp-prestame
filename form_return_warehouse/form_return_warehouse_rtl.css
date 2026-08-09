@@ -1,0 +1,45 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_tipo_mov_label { }
+.css_tipo_mov_line {text-align:left;}
+.css_tipo_mov_obj {text-align:left;}
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;width:300px;}
+.css_articulos_label { }
+.css_articulos_line {text-align:left;}
+.css_articulos_obj {text-align:left;width:300px;}
+.css_cantidad_label { }
+.css_cantidad_line {text-align:left;}
+.css_cantidad_obj {text-align:left;}
+.css_vr_unit_label { }
+.css_vr_unit_line {text-align:left;}
+.css_vr_unit_obj {text-align:left;}
+.css_vt_total_label { }
+.css_vt_total_line {text-align:left;}
+.css_vt_total_obj {text-align:left;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_idmov_label { }
+.css_idmov_line {text-align:left;}
+.css_idmov_obj {text-align:left;}
+.css_proveedor_label { }
+.css_proveedor_line {text-align:left;}
+.css_proveedor_obj {text-align:left;width:300px;}
+.css_factura_label { }
+.css_factura_line { }
+.css_factura_obj {width:300px;}
+.css_mala_calidad_label { }
+.css_mala_calidad_line {text-align:left;}
+.css_mala_calidad_obj {text-align:left;}
+.css_tipo_contabilidad_label { }
+.css_tipo_contabilidad_line {text-align:left;}
+.css_tipo_contabilidad_obj {text-align:left;}
+.css_obs_label { }
+.css_obs_line { }
+.css_obs_obj { }
+.css_sub_centro_label { }
+.css_sub_centro_line { }
+.css_sub_centro_obj {width:300px;}

@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css?family=Play');
+
+*{
+    font-family: 'Play', sans-serif;
+}
+
+.scGridBlockSpaceBg{
+	background: white !important;
+	border: none !important;
+}
+
+.scFormTable{
+	background: white !important;
+}

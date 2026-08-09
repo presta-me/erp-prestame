@@ -1,0 +1,29 @@
+.css_elimina_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_elimina_grid_line {text-align: center;}
+.css_editar_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_editar_grid_line {text-align: center;}
+.css_refant_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_refant_grid_line {text-align: center;}
+.css_producto_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_producto_grid_line {vertical-align: top;text-align: right;}
+.css_cantidad_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: center;}
+.css_cantidad_tot_ger {text-align: center;}
+.css_costopromedio_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_costopromedio_grid_line {vertical-align: top;text-align: right;}
+.css_preciototal_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_preciototal_grid_line {vertical-align: top;text-align: right;}
+.css_preciototal_tot_ger {text-align: right;}
+.css_apro_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_apro_grid_line {text-align: center;}
+.css_apro_tot_ger {text-align: center;}
+.css_bandera_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_bandera_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_idrequi_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_idrequi_grid_line {vertical-align: top;text-align: right;}
+.css_centrocosto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_centrocosto_grid_line {vertical-align: top;text-align: right;}
+.css_observacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: right;}

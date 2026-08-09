@@ -1,0 +1,7 @@
+control_reporte_articulos_atributos_mob.php
+gestion_erp
+control_reporte_articulos_atributos_mob
+NAO
+contr
+control_reporte_articulos_atributos
+LigMd5

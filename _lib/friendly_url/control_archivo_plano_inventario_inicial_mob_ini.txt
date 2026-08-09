@@ -1,0 +1,1 @@
+control_archivo_plano_inventario_inicial

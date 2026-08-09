@@ -1,0 +1,12 @@
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_descripcion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_descripcion_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_tipo_grid_line {vertical-align: top;text-align: right;}
+.css_hora_inicio_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_hora_inicio_grid_line {vertical-align: top;text-align: center;}
+.css_hora_fin_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_hora_fin_grid_line {vertical-align: top;text-align: center;}
+.css_valor_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}

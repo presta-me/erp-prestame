@@ -1,0 +1,336 @@
+
+function scJQGeneralAdd() {
+  scLoadScInput('input:text.sc-js-input');
+  scLoadScInput('input:password.sc-js-input');
+  scLoadScInput('input:checkbox.sc-js-input');
+  scLoadScInput('input:radio.sc-js-input');
+  scLoadScInput('select.sc-js-input');
+  scLoadScInput('textarea.sc-js-input');
+
+} // scJQGeneralAdd
+
+function scFocusField(sField) {
+  var $oField = $('#id_sc_field_' + sField);
+
+  if (0 == $oField.length) {
+    $oField = $('input[name=' + sField + ']');
+  }
+
+  if (0 == $oField.length && document.F1.elements[sField]) {
+    $oField = $(document.F1.elements[sField]);
+  }
+
+  if (false == scSetFocusOnField($oField) && $("#id_ac_" + sField).length > 0) {
+    if (false == scSetFocusOnField($("#id_ac_" + sField))) {
+      setTimeout(function() { scSetFocusOnField($("#id_ac_" + sField)); }, 500);
+    }
+  }
+  else {
+    setTimeout(function() { scSetFocusOnField($oField); }, 500);
+  }
+} // scFocusField
+
+function scSetFocusOnField($oField) {
+  if ($oField.length > 0 && $oField[0].offsetHeight > 0 && $oField[0].offsetWidth > 0 && !$oField[0].disabled) {
+    $oField[0].focus();
+    return true;
+  }
+  return false;
+} // scSetFocusOnField
+
+function scEventControl_init(iSeqRow) {
+  scEventControl_data["id_curso" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["autor" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["evalnum" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["pregunta_no" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["tipopregunta" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["texto" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["opcion_1" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["opcion_2" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["opcion_3" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["opcion_4" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+  scEventControl_data["respuesta" + iSeqRow] = {"blur": false, "change": false, "autocomp": false, "original": ""};
+}
+
+function scEventControl_active(iSeqRow) {
+  if (scEventControl_data["id_curso" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["id_curso" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["autor" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["autor" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["evalnum" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["evalnum" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["pregunta_no" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["pregunta_no" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["tipopregunta" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["tipopregunta" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["texto" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["texto" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["opcion_1" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["opcion_1" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["opcion_2" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["opcion_2" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["opcion_3" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["opcion_3" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["opcion_4" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["opcion_4" + iSeqRow]["change"]) {
+    return true;
+  }
+  if (scEventControl_data["respuesta" + iSeqRow]["blur"]) {
+    return true;
+  }
+  if (scEventControl_data["respuesta" + iSeqRow]["change"]) {
+    return true;
+  }
+  return false;
+} // scEventControl_active
+
+function scEventControl_onFocus(oField, iSeq) {
+  var fieldId, fieldName;
+  fieldId = $(oField).attr("id");
+  fieldName = fieldId.substr(12);
+  scEventControl_data[fieldName]["blur"] = true;
+  if ("tipopregunta" + iSeq == fieldName) {
+    scEventControl_data[fieldName]["blur"] = false;
+  }
+  if ("id_curso" + iSeq == fieldName) {
+    scEventControl_data[fieldName]["change"]   = true;
+    scEventControl_data[fieldName]["original"] = $(oField).val();
+    return;
+  }
+  if ("tipopregunta" + iSeq == fieldName) {
+    scEventControl_data[fieldName]["change"]   = true;
+    scEventControl_data[fieldName]["original"] = $(oField).val();
+    return;
+  }
+  scEventControl_data[fieldName]["change"] = false;
+} // scEventControl_onFocus
+
+function scEventControl_onBlur(sFieldName) {
+  scEventControl_data[sFieldName]["blur"] = false;
+  if (scEventControl_data[sFieldName]["change"]) {
+        if (scEventControl_data[sFieldName]["original"] == $("#id_sc_field_" + sFieldName).val()) {
+          scEventControl_data[sFieldName]["change"] = false;
+        }
+  }
+} // scEventControl_onBlur
+
+function scEventControl_onChange(sFieldName) {
+  scEventControl_data[sFieldName]["change"] = false;
+} // scEventControl_onChange
+
+function scEventControl_onAutocomp(sFieldName) {
+  scEventControl_data[sFieldName]["autocomp"] = false;
+} // scEventControl_onChange
+
+var scEventControl_data = {};
+
+function scJQEventsAdd(iSeqRow) {
+  $('#id_sc_field_id_curso' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_id_curso_onblur(this, iSeqRow) })
+                                      .bind('change', function() { sc_form_evaluacion_2_id_curso_onchange(this, iSeqRow) })
+                                      .bind('focus', function() { sc_form_evaluacion_2_id_curso_onfocus(this, iSeqRow) });
+  $('#id_sc_field_pregunta_no' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_pregunta_no_onblur(this, iSeqRow) })
+                                         .bind('focus', function() { sc_form_evaluacion_2_pregunta_no_onfocus(this, iSeqRow) });
+  $('#id_sc_field_texto' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_texto_onblur(this, iSeqRow) })
+                                   .bind('focus', function() { sc_form_evaluacion_2_texto_onfocus(this, iSeqRow) });
+  $('#id_sc_field_opcion_1' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_opcion_1_onblur(this, iSeqRow) })
+                                      .bind('focus', function() { sc_form_evaluacion_2_opcion_1_onfocus(this, iSeqRow) });
+  $('#id_sc_field_opcion_2' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_opcion_2_onblur(this, iSeqRow) })
+                                      .bind('focus', function() { sc_form_evaluacion_2_opcion_2_onfocus(this, iSeqRow) });
+  $('#id_sc_field_opcion_3' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_opcion_3_onblur(this, iSeqRow) })
+                                      .bind('focus', function() { sc_form_evaluacion_2_opcion_3_onfocus(this, iSeqRow) });
+  $('#id_sc_field_opcion_4' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_opcion_4_onblur(this, iSeqRow) })
+                                      .bind('focus', function() { sc_form_evaluacion_2_opcion_4_onfocus(this, iSeqRow) });
+  $('#id_sc_field_respuesta' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_respuesta_onblur(this, iSeqRow) })
+                                       .bind('focus', function() { sc_form_evaluacion_2_respuesta_onfocus(this, iSeqRow) });
+  $('#id_sc_field_tipopregunta' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_tipopregunta_onblur(this, iSeqRow) })
+                                          .bind('change', function() { sc_form_evaluacion_2_tipopregunta_onchange(this, iSeqRow) })
+                                          .bind('focus', function() { sc_form_evaluacion_2_tipopregunta_onfocus(this, iSeqRow) });
+  $('#id_sc_field_autor' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_autor_onblur(this, iSeqRow) })
+                                   .bind('focus', function() { sc_form_evaluacion_2_autor_onfocus(this, iSeqRow) });
+  $('#id_sc_field_evalnum' + iSeqRow).bind('blur', function() { sc_form_evaluacion_2_evalnum_onblur(this, iSeqRow) })
+                                     .bind('focus', function() { sc_form_evaluacion_2_evalnum_onfocus(this, iSeqRow) });
+} // scJQEventsAdd
+
+function sc_form_evaluacion_2_id_curso_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_id_curso();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_id_curso_onchange(oThis, iSeqRow) {
+  lookup_id_curso();
+  do_ajax_form_evaluacion_2_event_id_curso_onchange();
+}
+
+function sc_form_evaluacion_2_id_curso_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_pregunta_no_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_pregunta_no();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_pregunta_no_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_texto_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_texto();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_texto_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_opcion_1_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_opcion_1();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_opcion_1_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_opcion_2_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_opcion_2();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_opcion_2_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_opcion_3_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_opcion_3();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_opcion_3_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_opcion_4_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_opcion_4();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_opcion_4_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_respuesta_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_respuesta();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_respuesta_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_tipopregunta_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_tipopregunta();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_tipopregunta_onchange(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_event_tipopregunta_onchange();
+}
+
+function sc_form_evaluacion_2_tipopregunta_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_autor_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_autor();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_autor_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function sc_form_evaluacion_2_evalnum_onblur(oThis, iSeqRow) {
+  do_ajax_form_evaluacion_2_validate_evalnum();
+  scCssBlur(oThis);
+}
+
+function sc_form_evaluacion_2_evalnum_onfocus(oThis, iSeqRow) {
+  scEventControl_onFocus(oThis, iSeqRow);
+  scCssFocus(oThis);
+}
+
+function scResetPagesDisplay() {
+        $(".sc-form-page").show();
+}
+
+function scHidePage(pageNo) {
+        $("#id_form_evaluacion_2_form" + pageNo).hide();
+}
+
+function scCheckNoPageSelected() {
+        if (!$(".sc-form-page").filter(".scTabActive").filter(":visible").length) {
+                var inactiveTabs = $(".sc-form-page").filter(".scTabInactive").filter(":visible");
+                if (inactiveTabs.length) {
+                        var tabNo = $(inactiveTabs[0]).attr("id").substr(25);
+                }
+        }
+}
+function scJQUploadAdd(iSeqRow) {
+} // scJQUploadAdd
+
+
+function scJQElementsAdd(iLine) {
+  scJQEventsAdd(iLine);
+  scEventControl_init(iLine);
+  scJQUploadAdd(iLine);
+} // scJQElementsAdd
+

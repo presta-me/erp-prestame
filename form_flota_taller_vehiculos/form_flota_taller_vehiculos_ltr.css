@@ -1,0 +1,93 @@
+.css_tipo_equipo_label { }
+.css_tipo_equipo_line {text-align:left;}
+.css_tipo_equipo_obj {text-align:left;width:321px;}
+.css_placa_label { }
+.css_placa_line { }
+.css_placa_obj {width:300px;}
+.css_fecha_ingreso_label { }
+.css_fecha_ingreso_line { }
+.css_fecha_ingreso_obj {width:281px;}
+.css_ultimo_km_label { }
+.css_ultimo_km_line {text-align:left;}
+.css_ultimo_km_obj {text-align:left;width:300px;}
+.css_propietario_label { }
+.css_propietario_line {text-align:left;}
+.css_propietario_obj {text-align:left;}
+.css_conductor_label { }
+.css_conductor_line {text-align:left;}
+.css_conductor_obj {text-align:left;width:300px;}
+.css_modelo_label { }
+.css_modelo_line {text-align:left;}
+.css_modelo_obj {text-align:left;width:321px;}
+.css_motor_label { }
+.css_motor_line {text-align:left;}
+.css_motor_obj {text-align:left;width:300px;}
+.css_chasis_label { }
+.css_chasis_line {text-align:left;}
+.css_chasis_obj {text-align:left;width:300px;}
+.css_color_label { }
+.css_color_line {text-align:left;}
+.css_color_obj {text-align:left;width:266px;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj {width:300px;}
+.css_marca_label { }
+.css_marca_line {text-align:left;}
+.css_marca_obj {text-align:left;width:266px;}
+.css_latoneria_label { }
+.css_latoneria_line {text-align:left;}
+.css_latoneria_obj {text-align:left;}
+.css_pintura_label { }
+.css_pintura_line {text-align:left;}
+.css_pintura_obj {text-align:left;}
+.css_luces_label { }
+.css_luces_line {text-align:left;}
+.css_luces_obj {text-align:left;}
+.css_llantas_label { }
+.css_llantas_line {text-align:left;}
+.css_llantas_obj {text-align:left;}
+.css_llantas_repuesto_label { }
+.css_llantas_repuesto_line {text-align:left;}
+.css_llantas_repuesto_obj {text-align:left;}
+.css_vidrios_label { }
+.css_vidrios_line {text-align:left;}
+.css_vidrios_obj {text-align:left;}
+.css_espejos_label { }
+.css_espejos_line {text-align:left;}
+.css_espejos_obj {text-align:left;}
+.css_observacion_estado_label { }
+.css_observacion_estado_line { }
+.css_observacion_estado_obj { }
+.css_empleado_asignado_label { }
+.css_empleado_asignado_line {text-align:left;}
+.css_empleado_asignado_obj {text-align:left;width:321px;}
+.css_fecha_salida_label { }
+.css_fecha_salida_line { }
+.css_fecha_salida_obj {width:281px;}
+.css_articulo_label { }
+.css_articulo_line { }
+.css_articulo_obj {text-align:right;}
+.css_boton_insertar_label { }
+.css_boton_insertar_line { }
+.css_boton_insertar_obj {width:321px;}
+.css_boton_insertar_falla_label { }
+.css_boton_insertar_falla_line {text-align:left;}
+.css_boton_insertar_falla_obj {text-align:left;width:321px;}
+.css_cantid_label { }
+.css_cantid_line { }
+.css_cantid_obj {width:321px;}
+.css_diagnostico_fallas_label { }
+.css_diagnostico_fallas_line { }
+.css_diagnostico_fallas_obj { }
+.css_falla_label { }
+.css_falla_line { }
+.css_falla_obj {width:321px;}
+.css_labor_mant_id_label { }
+.css_labor_mant_id_line { }
+.css_labor_mant_id_obj {width:321px;}
+.css_servicios_articulos_label { }
+.css_servicios_articulos_line { }
+.css_servicios_articulos_obj { }
+.css_tipo_mant_label { }
+.css_tipo_mant_line { }
+.css_tipo_mant_obj {width:321px;}

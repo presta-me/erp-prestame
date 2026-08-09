@@ -1,0 +1,21 @@
+.css_nombre_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_total_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_total_grid_line {text-align: center;}
+.css_pdf_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_pdf_grid_line {text-align: center;}
+.css_votacion_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_votacion_grid_line {text-align: center;}
+.css_resultado_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_resultado_grid_line {text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_responsable_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_responsable_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_ini_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_ini_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_fin_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_fin_grid_line {vertical-align: top;text-align: center;}
+.css_aspirantes_grid_line {vertical-align: middle;text-align: center;}

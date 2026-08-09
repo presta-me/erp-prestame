@@ -1,0 +1,16 @@
+.css_fecha_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_empleado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_empleado_grid_line {vertical-align: top;text-align: right;}
+.css_cargo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_cargo_grid_line {vertical-align: top;text-align: right;}
+.css_identificacion_riesgo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_identificacion_riesgo_grid_line {vertical-align: top;text-align: right;}
+.css_descripcion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_descripcion_grid_line {vertical-align: top;text-align: right;}
+.css_solucion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_solucion_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

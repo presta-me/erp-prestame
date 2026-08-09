@@ -1,0 +1,50 @@
+.css_id_empleado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_id_empleado_grid_line {vertical-align: top;text-align: right;}
+.css_primer_nombre_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_primer_nombre_grid_line {font-weight:bold;vertical-align: top;text-align: right;}
+.css_segundo_nombre_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_segundo_nombre_grid_line {font-weight:bold;vertical-align: top;text-align: right;}
+.css_primer_apellido_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_primer_apellido_grid_line {font-weight:bold;vertical-align: top;text-align: right;}
+.css_segundo_apellido_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_segundo_apellido_grid_line {font-weight:bold;vertical-align: top;text-align: right;}
+.css_sexo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_sexo_grid_line {vertical-align: top;text-align: right;}
+.css_direccion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_direccion_grid_line {vertical-align: top;text-align: right;}
+.css_estadociv_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_estadociv_grid_line {vertical-align: top;text-align: right;}
+.css_telefono_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_telefono_grid_line {vertical-align: top;text-align: right;}
+.css_celular_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_celular_grid_line {vertical-align: top;text-align: right;}
+.css_mail_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_mail_grid_line {vertical-align: top;text-align: right;}
+.css_empresa_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_empresa_grid_line {vertical-align: top;text-align: right;}
+.css_cargo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_cargo_grid_line {vertical-align: top;text-align: right;}
+.css_salario_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_salario_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_ing_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_ing_grid_line {vertical-align: top;text-align: center;}
+.css_fechafin_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fechafin_grid_line {vertical-align: top;text-align: center;}
+.css_lugarnac_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_lugarnac_grid_line {vertical-align: top;text-align: right;}
+.css_fnacimiento_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fnacimiento_grid_line {vertical-align: top;text-align: center;}
+.css_ccost_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_ccost_grid_line {vertical-align: top;text-align: right;}
+.css_activo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_activo_grid_line {vertical-align: top;text-align: right;}
+.css_fecharetiro_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecharetiro_grid_line {vertical-align: top;text-align: center;}
+.css_motivoret_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_motivoret_grid_line {vertical-align: top;text-align: right;}
+.css_profesion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_profesion_grid_line {vertical-align: top;text-align: right;}
+.css_observacion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: right;}
+.css_foto_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_foto_grid_line {vertical-align: top;text-align: right;}

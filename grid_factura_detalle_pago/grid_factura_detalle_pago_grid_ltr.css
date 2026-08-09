@@ -1,0 +1,12 @@
+.css_medio_pago_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_medio_pago_grid_line {vertical-align: top;text-align: right;}
+.css_medio_pago_operador_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_medio_pago_operador_grid_line {vertical-align: top;text-align: right;}
+.css_numero_tarjeta_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_numero_tarjeta_grid_line {vertical-align: top;text-align: left;}
+.css_monto_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_monto_grid_line {vertical-align: top;text-align: right;}
+.css_id_detalle_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_detalle_grid_line {vertical-align: top;text-align: right;}
+.css_id_factura_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_factura_grid_line {vertical-align: top;text-align: right;}

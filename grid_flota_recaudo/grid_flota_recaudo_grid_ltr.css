@@ -1,0 +1,42 @@
+.css_programacion__label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_programacion__grid_line {vertical-align: top;text-align: left;}
+.css_tarifa_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_tarifa_grid_line {vertical-align: top;text-align: right;}
+.css_tarifa_sub_tot {text-align: right;}
+.css_tarifa_tot_ger {text-align: right;}
+.css_concepto_des_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_concepto_des_grid_line {vertical-align: top;text-align: right;}
+.css_valor_des_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_des_grid_line {vertical-align: top;text-align: right;}
+.css_valor_des_sub_tot {text-align: right;}
+.css_valor_des_tot_ger {text-align: right;}
+.css_valor_entregar_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_valor_entregar_grid_line {text-align: right;}
+.css_valor_entregar_sub_tot {text-align: right;}
+.css_valor_entregar_tot_ger {text-align: right;}
+.css_valor_rec_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_rec_grid_line {vertical-align: top;text-align: right;}
+.css_valor_rec_sub_tot {text-align: right;}
+.css_valor_rec_tot_ger {text-align: right;}
+.css_valor_deuda_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_valor_deuda_grid_line {text-align: center;}
+.css_valor_deuda_sub_tot {text-align: center;}
+.css_valor_deuda_tot_ger {text-align: center;}
+.css_extra_concepto_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_extra_concepto_grid_line {vertical-align: top;text-align: right;}
+.css_extra_valor_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_extra_valor_grid_line {vertical-align: top;text-align: right;}
+.css_extra_valor_sub_tot {text-align: right;}
+.css_extra_valor_tot_ger {text-align: right;}
+.css_abono_concepto_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_abono_concepto_grid_line {vertical-align: top;text-align: right;}
+.css_abono_deuda_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_abono_deuda_grid_line {vertical-align: top;text-align: right;}
+.css_abono_deuda_sub_tot {text-align: right;}
+.css_abono_deuda_tot_ger {text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: left;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_programacion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_programacion_grid_line {vertical-align: top;text-align: left;}

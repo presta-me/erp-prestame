@@ -1,0 +1,36 @@
+.css_fecha_rq_label { }
+.css_fecha_rq_line {width:400px;}
+.css_fecha_rq_obj { }
+.css_solicitante_label { }
+.css_solicitante_line {width:400px;}
+.css_solicitante_obj { }
+.css_cargo_solicitud_label { }
+.css_cargo_solicitud_line {text-align:left;width:900px;}
+.css_cargo_solicitud_obj {text-align:left;}
+.css_conocimientos_label { }
+.css_conocimientos_line {width:400px;height:100px;}
+.css_conocimientos_obj { }
+.css_habilidades_label { }
+.css_habilidades_line {width:400px;height:100px;}
+.css_habilidades_obj { }
+.css_edad_label { }
+.css_edad_line {width:300px;}
+.css_edad_obj { }
+.css_lugar_trabajo_sede_label { }
+.css_lugar_trabajo_sede_line {text-align:left;width:300px;}
+.css_lugar_trabajo_sede_obj {text-align:left;}
+.css_fecha_limite_necesidad_label { }
+.css_fecha_limite_necesidad_line {width:300px;}
+.css_fecha_limite_necesidad_obj { }
+.css_disponibilidad_label { }
+.css_disponibilidad_line {width:300px;}
+.css_disponibilidad_obj { }
+.css_tiempo_contrato_label { }
+.css_tiempo_contrato_line {text-align:left;width:300px;}
+.css_tiempo_contrato_obj {text-align:left;}
+.css_justificacion_label { }
+.css_justificacion_line {width:900px;height:100px;}
+.css_justificacion_obj { }
+.css_aprobada_label { }
+.css_aprobada_line {text-align:left;}
+.css_aprobada_obj {text-align:left;}

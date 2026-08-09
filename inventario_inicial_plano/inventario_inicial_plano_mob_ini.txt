@@ -1,0 +1,7 @@
+inventario_inicial_plano_mob.php
+gestion_erp
+inventario_inicial_plano_mob
+SIM
+contr
+inventario_inicial_plano
+LigMd5

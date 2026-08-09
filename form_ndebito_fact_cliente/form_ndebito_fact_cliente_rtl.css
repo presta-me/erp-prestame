@@ -1,0 +1,69 @@
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj { }
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {width:200px;}
+.css_fact_label { }
+.css_fact_line {text-align:left;}
+.css_fact_obj {text-align:left;}
+.css_cliente_label { }
+.css_cliente_line {text-align:left;}
+.css_cliente_obj {text-align:left;width:320px;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj {width:320px;}
+.css_saldo_label { }
+.css_saldo_line {font-size:18px;text-align:left;}
+.css_saldo_obj {text-align:left;}
+.css_documento_fact_label { }
+.css_documento_fact_line { }
+.css_documento_fact_obj {width:200px;}
+.css_tota_nota_label { }
+.css_tota_nota_line {font-size:18px;text-align:left;}
+.css_tota_nota_obj {text-align:left;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_vr_notaspend_label { }
+.css_vr_notaspend_line {font-size:18px;text-align:left;}
+.css_vr_notaspend_obj {text-align:left;}
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line {text-align:left;}
+.css_tipo_cuenta_obj {text-align:left;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line { }
+.css_mov_dinamico_obj { }
+.css_tot_debito_label { }
+.css_tot_debito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_tot_debito_obj {text-align:left;}
+.css_tot_cre_label { }
+.css_tot_cre_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_tot_cre_obj {text-align:left;}
+.css_afecta_factura_label { }
+.css_afecta_factura_line {text-align:left;}
+.css_afecta_factura_obj {text-align:left;}
+.css_cta_cont_nota_label { }
+.css_cta_cont_nota_line {text-align:left;}
+.css_cta_cont_nota_obj {text-align:left;width:320px;}
+.css_idform_label { }
+.css_idform_line {text-align:left;}
+.css_idform_obj {text-align:left;}
+.css_concepto_fel_label { }
+.css_concepto_fel_line {text-align:left;}
+.css_concepto_fel_obj {text-align:left;width:300px;}
+.css_nd_sin_factura_referencia_label { }
+.css_nd_sin_factura_referencia_line {text-align:left;}
+.css_nd_sin_factura_referencia_obj {text-align:left;}
+.css_det_label { }
+.css_det_line { }
+.css_det_obj { }
+.css_reg_label { }
+.css_reg_line { }
+.css_reg_obj { }

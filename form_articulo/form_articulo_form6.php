@@ -1,0 +1,124 @@
+<div id="form_articulo_form6" style='<?php echo ($this->tabCssClass["form_articulo_form6"]['class'] == 'scTabInactive' ? 'display: none; width: 1px; height: 0px; overflow: scroll' : ''); ?>'>
+<?php $sc_hidden_no = 1; $sc_hidden_yes = 0; ?>
+   <a name="bloco_0"></a>
+   <table width="100%" height="100%" cellpadding="0" cellspacing=0><tr valign="top"><td width="100%" height="">
+<div id="div_hidden_bloco_15"><!-- bloco_c -->
+<?php
+   if (!isset($this->nmgp_cmp_hidden['centrocost']))
+   {
+       $this->nmgp_cmp_hidden['centrocost'] = 'off';
+   }
+?>
+<TABLE align="center" id="hidden_bloco_15" class="scFormTable<?php echo $this->classes_100perc_fields['table'] ?>" width="100%" style="height: 100%;"><?php if ($sc_hidden_no > 0) { echo "<tr>"; }; 
+      $sc_hidden_yes = 0; $sc_hidden_no = 0; ?>
+
+
+   <?php
+    if (!isset($this->nm_new_label['presen']))
+    {
+        $this->nm_new_label['presen'] = "";
+    }
+?>
+<?php
+   $nm_cor_fun_cel  = ($nm_cor_fun_cel  == $this->Ini->cor_grid_impar ? $this->Ini->cor_grid_par : $this->Ini->cor_grid_impar);
+   $nm_img_fun_cel  = ($nm_img_fun_cel  == $this->Ini->img_fun_imp    ? $this->Ini->img_fun_par  : $this->Ini->img_fun_imp);
+   $presen = $this->presen;
+   $sStyleHidden_presen = '';
+   if (isset($this->nmgp_cmp_hidden['presen']) && $this->nmgp_cmp_hidden['presen'] == 'off')
+   {
+       unset($this->nmgp_cmp_hidden['presen']);
+       $sStyleHidden_presen = 'display: none;';
+   }
+   $bTestReadOnly = true;
+   $sStyleReadLab_presen = 'display: none;';
+   $sStyleReadInp_presen = '';
+   if (/*$this->nmgp_opcao != "novo" && */isset($this->nmgp_cmp_readonly['presen']) && $this->nmgp_cmp_readonly['presen'] == 'on')
+   {
+       $bTestReadOnly = false;
+       unset($this->nmgp_cmp_readonly['presen']);
+       $sStyleReadLab_presen = '';
+       $sStyleReadInp_presen = 'display: none;';
+   }
+?>
+<?php if (isset($this->nmgp_cmp_hidden['presen']) && $this->nmgp_cmp_hidden['presen'] == 'off') { $sc_hidden_yes++;  ?>
+<input type="hidden" name="presen" value="<?php echo $this->form_encode_input($presen) . "\">"; ?>
+<?php } else { $sc_hidden_no++; ?>
+
+    <TD class="scFormDataOdd css_presen_line" id="hidden_field_data_presen" style="<?php echo $sStyleHidden_presen; ?>vertical-align: top;"> <span class="scFormLabelOddFormat css_presen_label" style=""><span id="id_label_presen"><?php echo $this->nm_new_label['presen']; ?></span></span><br>
+<?php
+ if (isset($_SESSION['scriptcase']['dashboard_scinit'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['dashboard_app'] ][ $this->Ini->sc_lig_target['C_@scinf_presen'] ]) && '' != $_SESSION['scriptcase']['dashboard_scinit'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['dashboard_app'] ][ $this->Ini->sc_lig_target['C_@scinf_presen'] ]) {
+     $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] = $_SESSION['scriptcase']['dashboard_scinit'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['dashboard_app'] ][ $this->Ini->sc_lig_target['C_@scinf_presen'] ];
+ }
+ else {
+     $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] = $this->Ini->sc_page;
+ }
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_proc']  = false;
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_form']  = true;
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_call']  = true;
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_multi'] = false;
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_liga_form_insert'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_liga_form_update'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_liga_form_delete'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_liga_form_btn_nav'] = 'off';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_liga_grid_edit'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_liga_grid_edit_link'] = 'on';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_liga_qtd_reg'] = '10';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_liga_tp_pag'] = 'parcial';
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['embutida_parms'] = "NM_btn_insert*scinS*scoutNM_btn_update*scinS*scoutNM_btn_delete*scinS*scoutNM_btn_navega*scinN*scout";
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['foreign_key']['arti_id'] = $this->nmgp_dados_form['idarticulo'];
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['where_filter'] = "arti_id = " . $this->nmgp_dados_form['idarticulo'] . "";
+ $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['where_detal']  = "arti_id = " . $this->nmgp_dados_form['idarticulo'] . "";
+ if ($_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo']['total'] < 0)
+ {
+     $_SESSION['sc_session'][ $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init'] ]['form_articulo_presenta']['where_filter'] = "1 <> 1";
+ }
+ $sDetailSrc = ('novo' == $this->nmgp_opcao) ? 'form_articulo_empty.htm' : $this->Ini->link_form_articulo_presenta_edit . '?script_case_init=' . $this->form_encode_input($this->Ini->sc_page) . '&script_case_detail=Y&sc_ifr_height=500';
+if (isset($this->Ini->sc_lig_target['C_@scinf_presen']) && 'nmsc_iframe_liga_form_articulo_presenta' != $this->Ini->sc_lig_target['C_@scinf_presen'])
+{
+    if ('novo' != $this->nmgp_opcao)
+    {
+        $sDetailSrc .= '&under_dashboard=1&dashboard_app=' . $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['dashboard_app'] . '&own_widget=' . $this->Ini->sc_lig_target['C_@scinf_presen'] . '&parent_widget=' . $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['dashboard_info']['own_widget'];
+        $sDetailSrc  = $this->addUrlParam($sDetailSrc, 'script_case_init', $_SESSION['sc_session'][$this->Ini->sc_page]['form_articulo']['form_articulo_presenta_script_case_init']);
+    }
+?>
+<script type="text/javascript">
+$(function() {
+    scOpenMasterDetail("<?php echo $this->Ini->sc_lig_target['C_@scinf_presen'] ?>", "<?php echo $sDetailSrc; ?>");
+});
+</script>
+<?php
+}
+else
+{
+?>
+<iframe border="0" id="nmsc_iframe_liga_form_articulo_presenta"  marginWidth="0" marginHeight="0" frameborder="0" valign="top" height="500" width="100%" name="nmsc_iframe_liga_form_articulo_presenta"  scrolling="auto" src="<?php echo $sDetailSrc; ?>"></iframe>
+<?php
+}
+?>
+ </TD>
+   <?php }?>
+
+
+
+
+
+<?php if ($sc_hidden_yes > 0 && $sc_hidden_no > 0) { ?>
+
+
+    <TD class="scFormDataOdd" colspan="<?php echo $sc_hidden_yes * 1; ?>" >&nbsp;</TD>
+
+
+
+
+<?php } 
+?> 
+
+
+
+
+
+
+   </tr>
+</TABLE></div><!-- bloco_f -->
+   </td></tr></table>
+   </div>

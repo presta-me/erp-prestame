@@ -1,0 +1,90 @@
+.css_id_label { }
+.css_id_line {text-align:left;}
+.css_id_obj {text-align:left;}
+.css_ccostos_label { }
+.css_ccostos_line {text-align:left;}
+.css_ccostos_obj {text-align:left;}
+.css_pedido_label { }
+.css_pedido_line { }
+.css_pedido_obj {background-color:#DFDFDF;}
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {background-color:#DFDFDF;}
+.css_fecha_limite_label { }
+.css_fecha_limite_line { }
+.css_fecha_limite_obj { }
+.css_proveedorid_label { }
+.css_proveedorid_line {text-align:left;}
+.css_proveedorid_obj {text-align:left;width:400px;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_total_label { }
+.css_total_line {color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_obj {text-align:left;}
+.css_subtotal_label { }
+.css_subtotal_line {color:#0033FF;font-weight:bold;text-align:left;}
+.css_subtotal_obj {text-align:left;}
+.css_descuento_label { }
+.css_descuento_line {color:#0033FF;font-weight:bold;text-align:left;}
+.css_descuento_obj {text-align:left;}
+.css_iva_label { }
+.css_iva_line {color:#0033FF;font-weight:bold;text-align:left;}
+.css_iva_obj {text-align:left;}
+.css_cant_items_label { }
+.css_cant_items_line {color:#0033FF;font-weight:bold;}
+.css_cant_items_obj { }
+.css_correo_provee_label { }
+.css_correo_provee_line { }
+.css_correo_provee_obj { }
+.css_valor_con_iva_incluido_label { }
+.css_valor_con_iva_incluido_line {vertical-align:bottom;}
+.css_valor_con_iva_incluido_obj { }
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_direccion_label { }
+.css_direccion_line { }
+.css_direccion_obj { }
+.css_municipio_label { }
+.css_municipio_line {text-align:left;}
+.css_municipio_obj {text-align:left;width:300px;}
+.css_boton_insertar_label { }
+.css_boton_insertar_line { }
+.css_boton_insertar_obj { }
+.css_cantidades_label { }
+.css_cantidades_line { }
+.css_cantidades_obj { }
+.css_ciudad_label { }
+.css_ciudad_line { }
+.css_ciudad_obj { }
+.css_det_label { }
+.css_det_line { }
+.css_det_obj { }
+.css_dscto_v_label { }
+.css_dscto_v_line { }
+.css_dscto_v_obj {text-align:right;}
+.css_nit_label { }
+.css_nit_line { }
+.css_nit_obj { }
+.css_prod_label { }
+.css_prod_line { }
+.css_prod_obj { }
+.css_unidades_label { }
+.css_unidades_line {width:100px;}
+.css_unidades_obj {width:100px;}
+.css_vlr_label { }
+.css_vlr_line { }
+.css_vlr_obj {text-align:right;}
+.css_obser_label { }
+.css_obser_line { }
+.css_obser_obj {width:300px;}
+.css_oc_log_label { }
+.css_oc_log_line { }
+.css_oc_log_obj { }
+.css_exs_label { }
+.css_exs_line { }
+.css_exs_obj {color:#0033FF;background-color:#DFDFDF;font-weight:bold;text-align:right;}

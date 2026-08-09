@@ -1,0 +1,12 @@
+.css_id_detalle_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_detalle_grid_line {vertical-align: top;text-align: right;}
+.css_id_producto_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_producto_grid_line {vertical-align: top;text-align: right;}
+.css_descripcion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_descripcion_grid_line {vertical-align: top;text-align: left;}
+.css_unidad_medida_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_unidad_medida_grid_line {vertical-align: top;text-align: left;}
+.css_cantidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_ingreso_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_ingreso_grid_line {vertical-align: top;text-align: center;}

@@ -1,0 +1,20 @@
+.css_cursoid_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_cursoid_grid_line {text-align: center;}
+.css_curso_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_curso_grid_line {text-align: center;}
+.css_progreso_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_progreso_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: left;}
+.css_calificacion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_calificacion_grid_line {vertical-align: top;text-align: right;}
+.css_calif_red_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_calif_red_grid_line {vertical-align: top;text-align: right;}
+.css_calif_total_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_calif_total_grid_line {vertical-align: top;text-align: right;}
+.css_enlace2_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_enlace2_grid_line {text-align: center;}
+.css_comentario_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_comentario_grid_line {text-align: center;}
+.css_evalua_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_evalua_grid_line {text-align: center;}

@@ -1,0 +1,7 @@
+control_gen_etiquetas_compras_mob.php
+gestion_erp
+control_gen_etiquetas_compras_mob
+NAO
+contr
+control_gen_etiquetas_compras
+LigMd5

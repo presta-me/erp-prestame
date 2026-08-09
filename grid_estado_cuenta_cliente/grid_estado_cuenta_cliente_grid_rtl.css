@@ -1,0 +1,26 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_vence_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_vence_grid_line {vertical-align: top;text-align: center;}
+.css_dias_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_dias_grid_line {text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_sub_tot {text-align: right;}
+.css_valor_tot_ger {text-align: right;}
+.css_factura_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_factura_grid_line {vertical-align: top;text-align: right;}
+.css_doc_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_doc_grid_line {text-align: right;}
+.css_tipo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_grid_line {vertical-align: top;text-align: right;}
+.css_usu_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_usu_grid_line {text-align: right;}
+.css_anticipo_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anticipo_grid_line {text-align: right;}
+.css_nota_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_nota_grid_line {text-align: right;}
+.css_id_movcliente_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_movcliente_grid_line {vertical-align: top;text-align: right;}
+.css_cliente_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cliente_grid_line {vertical-align: top;text-align: right;}

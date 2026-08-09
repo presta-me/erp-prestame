@@ -1,0 +1,18 @@
+.css_lote_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_lote_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_producto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_producto_grid_line {vertical-align: top;text-align: right;}
+.css_unidad_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_unidad_grid_line {vertical-align: top;text-align: right;}
+.css_cantidad_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_merma_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_merma_grid_line {vertical-align: top;text-align: right;}
+.css_merma_sub_tot {text-align: right;}
+.css_merma_tot_ger {text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+control_verificar_inventario
+SIM
+contr
+control_verificar_inventario
+LigMd5

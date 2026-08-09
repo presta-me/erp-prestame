@@ -1,0 +1,34 @@
+.css_referencia_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_referencia_grid_line {vertical-align: top;text-align: right;}
+.css_part_numero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_part_numero_grid_line {vertical-align: top;text-align: right;}
+.css_codigo_bar_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_codigo_bar_grid_line {vertical-align: top;text-align: right;}
+.css_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;text-align: right;}
+.css_grupo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_grupo_grid_line {vertical-align: top;text-align: right;}
+.css_categoria_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_categoria_grid_line {vertical-align: top;text-align: right;}
+.css_subgrupo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subgrupo_grid_line {vertical-align: top;text-align: right;}
+.css_centrocost_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centrocost_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_articulo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_articulo_grid_line {vertical-align: top;text-align: right;}
+.css_inc_porcentaje_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_inc_porcentaje_grid_line {vertical-align: top;text-align: right;}
+.css_inc_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_inc_valor_grid_line {vertical-align: top;text-align: right;}
+.css_otros_imp_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_otros_imp_grid_line {vertical-align: top;text-align: right;}
+.css_unidad_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_unidad_grid_line {vertical-align: top;text-align: right;}
+.css_marca_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_marca_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_color_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_color_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

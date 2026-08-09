@@ -1,0 +1,48 @@
+.css_tipoidentificacion_label { }
+.css_tipoidentificacion_line { }
+.css_tipoidentificacion_obj { }
+.css_identificacion_label { }
+.css_identificacion_line { }
+.css_identificacion_obj { }
+.css_digito_verifica_label { }
+.css_digito_verifica_line {font-size:14px;font-weight:bold;text-align:left;width:100px;}
+.css_digito_verifica_obj {text-align:left;}
+.css_razon_social_label {text-align:left;}
+.css_razon_social_line {text-align:left;}
+.css_razon_social_obj {font-size:20px;color:#3300FF;font-weight:bold;text-align:left;}
+.css_pais_label { }
+.css_pais_line { }
+.css_pais_obj { }
+.css_departamento_label { }
+.css_departamento_line { }
+.css_departamento_obj { }
+.css_municipio_label { }
+.css_municipio_line { }
+.css_municipio_obj { }
+.css_telefono_empresa_label { }
+.css_telefono_empresa_line { }
+.css_telefono_empresa_obj { }
+.css_contacto_label { }
+.css_contacto_line { }
+.css_contacto_obj { }
+.css_cargo_contacto_label { }
+.css_cargo_contacto_line { }
+.css_cargo_contacto_obj { }
+.css_telefono_contacto_label { }
+.css_telefono_contacto_line { }
+.css_telefono_contacto_obj { }
+.css_correo_contacto_label { }
+.css_correo_contacto_line { }
+.css_correo_contacto_obj { }
+.css_pagina_web_label { }
+.css_pagina_web_line { }
+.css_pagina_web_obj { }
+.css_tipo_cuenta_compra_label { }
+.css_tipo_cuenta_compra_line {text-align:left;}
+.css_tipo_cuenta_compra_obj {text-align:left;}
+.css_cod_banco_label { }
+.css_cod_banco_line {text-align:left;width:320px;}
+.css_cod_banco_obj {text-align:left;width:320px;}
+.css_otras_label { }
+.css_otras_line { }
+.css_otras_obj { }

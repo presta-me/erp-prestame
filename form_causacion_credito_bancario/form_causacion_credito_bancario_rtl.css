@@ -1,0 +1,36 @@
+.css_serial_label { }
+.css_serial_line {text-align:left;}
+.css_serial_obj {text-align:left;}
+.css_fecha_doc_label { }
+.css_fecha_doc_line { }
+.css_fecha_doc_obj { }
+.css_banco_label { }
+.css_banco_line {text-align:left;}
+.css_banco_obj {text-align:left;}
+.css_fecha_factura_label { }
+.css_fecha_factura_line { }
+.css_fecha_factura_obj { }
+.css_credito_label { }
+.css_credito_line {text-align:left;}
+.css_credito_obj {text-align:left;width:300px;}
+.css_nfactura_label { }
+.css_nfactura_line {text-align:left;}
+.css_nfactura_obj {text-align:left;}
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line { }
+.css_tipo_cuenta_obj { }
+.css_sede_label { }
+.css_sede_line {text-align:left;}
+.css_sede_obj {text-align:left;}
+.css_sub_centro_label { }
+.css_sub_centro_line {text-align:left;}
+.css_sub_centro_obj {text-align:left;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_consecutivo_label { }
+.css_consecutivo_line { }
+.css_consecutivo_obj { }
+.css_detalle_credito_label { }
+.css_detalle_credito_line { }
+.css_detalle_credito_obj { }

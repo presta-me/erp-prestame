@@ -1,0 +1,12 @@
+.css_fecha_envio_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_envio_grid_line {vertical-align: top;text-align: center;}
+.css_transportadora_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_transportadora_grid_line {vertical-align: middle;text-align: right;}
+.css_guia_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_guia_grid_line {vertical-align: middle;text-align: center;}
+.css_num_cajas_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_num_cajas_grid_line {vertical-align: middle;text-align: center;}
+.css_idsoltraslado_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_idsoltraslado_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

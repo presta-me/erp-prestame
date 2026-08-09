@@ -1,0 +1,255 @@
+.css_id_empleado_label { }
+.css_id_empleado_line { }
+.css_id_empleado_obj {text-align:left;width:280px;}
+.css_primer_nombre_label { }
+.css_primer_nombre_line { }
+.css_primer_nombre_obj {width:280px;}
+.css_segundo_nombre_label { }
+.css_segundo_nombre_line { }
+.css_segundo_nombre_obj {width:280px;}
+.css_primer_apellido_label { }
+.css_primer_apellido_line { }
+.css_primer_apellido_obj {width:280px;}
+.css_segundo_apellido_label { }
+.css_segundo_apellido_line { }
+.css_segundo_apellido_obj {width:280px;}
+.css_sexo_label { }
+.css_sexo_line {width:300px;}
+.css_sexo_obj {width:300px;}
+.css_direccion_label { }
+.css_direccion_line { }
+.css_direccion_obj {width:280px;}
+.css_estadociv_label { }
+.css_estadociv_line {width:300px;}
+.css_estadociv_obj {width:300px;}
+.css_fnacimiento_label { }
+.css_fnacimiento_line { }
+.css_fnacimiento_obj { }
+.css_telefono_label { }
+.css_telefono_line { }
+.css_telefono_obj {width:280px;}
+.css_celular_label { }
+.css_celular_line { }
+.css_celular_obj {width:280px;}
+.css_mail_label { }
+.css_mail_line { }
+.css_mail_obj {width:280px;}
+.css_cargo_label { }
+.css_cargo_line { }
+.css_cargo_obj {width:280px;}
+.css_salario_label { }
+.css_salario_line { }
+.css_salario_obj {text-align:right;}
+.css_fecha_ing_label { }
+.css_fecha_ing_line { }
+.css_fecha_ing_obj {width:260px;}
+.css_fechafin_label { }
+.css_fechafin_line { }
+.css_fechafin_obj {width:260px;}
+.css_lugarnac_label { }
+.css_lugarnac_line { }
+.css_lugarnac_obj { }
+.css_tipocont_label { }
+.css_tipocont_line { }
+.css_tipocont_obj {width:280px;}
+.css_ccost_label { }
+.css_ccost_line { }
+.css_ccost_obj {width:280px;}
+.css_eps_label { }
+.css_eps_line { }
+.css_eps_obj {width:280px;}
+.css_fechaeps_label { }
+.css_fechaeps_line { }
+.css_fechaeps_obj { }
+.css_arl_label { }
+.css_arl_line { }
+.css_arl_obj {width:280px;}
+.css_fechaarl_label { }
+.css_fechaarl_line { }
+.css_fechaarl_obj { }
+.css_fpen_label { }
+.css_fpen_line { }
+.css_fpen_obj {width:280px;}
+.css_fechapen_label { }
+.css_fechapen_line { }
+.css_fechapen_obj { }
+.css_caja_label { }
+.css_caja_line { }
+.css_caja_obj {width:280px;}
+.css_fechacaja_label { }
+.css_fechacaja_line { }
+.css_fechacaja_obj { }
+.css_riesgo_label { }
+.css_riesgo_line { }
+.css_riesgo_obj {width:280px;}
+.css_activo_label { }
+.css_activo_line { }
+.css_activo_obj { }
+.css_formapago_label { }
+.css_formapago_line { }
+.css_formapago_obj { }
+.css_estrato_label { }
+.css_estrato_line {text-align:left;}
+.css_estrato_obj {text-align:left;}
+.css_escolaridad_label { }
+.css_escolaridad_line { }
+.css_escolaridad_obj { }
+.css_tipo_sangre_label { }
+.css_tipo_sangre_line { }
+.css_tipo_sangre_obj { }
+.css_motivoret_label { }
+.css_motivoret_line { }
+.css_motivoret_obj {width:300px;}
+.css_foto_label { }
+.css_foto_line {text-align:left;}
+.css_foto_obj {text-align:left;}
+.css_banco_label { }
+.css_banco_line { }
+.css_banco_obj { }
+.css_ncuenta_label { }
+.css_ncuenta_line { }
+.css_ncuenta_obj { }
+.css_tipocuenta_label { }
+.css_tipocuenta_line { }
+.css_tipocuenta_obj { }
+.css_nrocarnet_label { }
+.css_nrocarnet_line { }
+.css_nrocarnet_obj {width:300px;}
+.css_fexpcarnet_label { }
+.css_fexpcarnet_line { }
+.css_fexpcarnet_obj { }
+.css_fvencecarnet_label { }
+.css_fvencecarnet_line { }
+.css_fvencecarnet_obj { }
+.css_profesion_label { }
+.css_profesion_line { }
+.css_profesion_obj { }
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_empresa_label { }
+.css_empresa_line { }
+.css_empresa_obj {width:280px;}
+.css_fondocesan_label { }
+.css_fondocesan_line { }
+.css_fondocesan_obj {width:280px;}
+.css_fechafondocesa_label { }
+.css_fechafondocesa_line { }
+.css_fechafondocesa_obj { }
+.css_identificatipo_label { }
+.css_identificatipo_line {width:300px;}
+.css_identificatipo_obj {width:300px;}
+.css_rh_label { }
+.css_rh_line { }
+.css_rh_obj { }
+.css_casa_propia_label { }
+.css_casa_propia_line {text-align:left;}
+.css_casa_propia_obj {text-align:left;}
+.css_pratica_deporte_label { }
+.css_pratica_deporte_line {text-align:left;}
+.css_pratica_deporte_obj {text-align:left;width:300px;}
+.css_cual_deporte_label { }
+.css_cual_deporte_line { }
+.css_cual_deporte_obj {width:300px;}
+.css_alergico_label { }
+.css_alergico_line {text-align:left;}
+.css_alergico_obj {text-align:left;width:300px;}
+.css_nombre_alergia_label { }
+.css_nombre_alergia_line { }
+.css_nombre_alergia_obj {width:300px;}
+.css_personas_acargo_label { }
+.css_personas_acargo_line {text-align:left;}
+.css_personas_acargo_obj {text-align:left;}
+.css_num_hijos_label { }
+.css_num_hijos_line {text-align:left;}
+.css_num_hijos_obj {text-align:left;}
+.css_firma_digital_label { }
+.css_firma_digital_line { }
+.css_firma_digital_obj { }
+.css_tipo_parametro_label { }
+.css_tipo_parametro_line {text-align:left;}
+.css_tipo_parametro_obj {text-align:left;width:280px;}
+.css_immediate_boss_label { }
+.css_immediate_boss_line {text-align:left;width:280px;}
+.css_immediate_boss_obj {text-align:left;width:270px;}
+.css_termino_contrato_label { }
+.css_termino_contrato_line {text-align:left;}
+.css_termino_contrato_obj {text-align:left;width:280px;}
+.css_pago_auxilio_label { }
+.css_pago_auxilio_line {text-align:left;}
+.css_pago_auxilio_obj {text-align:left;}
+.css_quincena_auxilio_label { }
+.css_quincena_auxilio_line {text-align:left;}
+.css_quincena_auxilio_obj {text-align:left;}
+.css_metodo_pago_label { }
+.css_metodo_pago_line {text-align:left;}
+.css_metodo_pago_obj {text-align:left;}
+.css_pais_label { }
+.css_pais_line {text-align:left;width:300px;}
+.css_pais_obj {text-align:left;width:300px;}
+.css_departamento_label { }
+.css_departamento_line {text-align:left;width:300px;}
+.css_departamento_obj {text-align:left;width:300px;}
+.css_municipio_label { }
+.css_municipio_line {text-align:left;width:300px;}
+.css_municipio_obj {text-align:left;width:300px;}
+.css_digito_verificacion_label { }
+.css_digito_verificacion_line {text-align:left;}
+.css_digito_verificacion_obj {text-align:left;}
+.css_tipo_salario_label { }
+.css_tipo_salario_line {text-align:left;}
+.css_tipo_salario_obj {text-align:left;}
+.css_prima_minimo_label { }
+.css_prima_minimo_line { }
+.css_prima_minimo_obj { }
+.css_tipo_tra_minsalud_label { }
+.css_tipo_tra_minsalud_line {text-align:left;}
+.css_tipo_tra_minsalud_obj {text-align:left;width:280px;}
+.css_act_decreto_2090_label { }
+.css_act_decreto_2090_line {text-align:left;}
+.css_act_decreto_2090_obj {text-align:left;width:280px;}
+.css_subtipo_minsalud_label { }
+.css_subtipo_minsalud_line {text-align:left;}
+.css_subtipo_minsalud_obj {text-align:left;width:280px;}
+.css_codvendedor_label { }
+.css_codvendedor_line { }
+.css_codvendedor_obj { }
+.css_nom_contacto_label { }
+.css_nom_contacto_line { }
+.css_nom_contacto_obj {width:280px;}
+.css_tel_contacto_label { }
+.css_tel_contacto_line { }
+.css_tel_contacto_obj {width:280px;}
+.css_operador_pila_label { }
+.css_operador_pila_line {text-align:left;}
+.css_operador_pila_obj {text-align:left;width:280px;}
+.css_departamento_expedicion_identificacion_label { }
+.css_departamento_expedicion_identificacion_line {text-align:left;}
+.css_departamento_expedicion_identificacion_obj {text-align:left;width:300px;}
+.css_ciudad_expedicion_identificacion_label { }
+.css_ciudad_expedicion_identificacion_line {text-align:left;}
+.css_ciudad_expedicion_identificacion_obj {text-align:left;width:300px;}
+.css_aprobar_sol_empleado_label { }
+.css_aprobar_sol_empleado_line {text-align:left;}
+.css_aprobar_sol_empleado_obj {text-align:left;}
+.css_cap_label { }
+.css_cap_line { }
+.css_cap_obj { }
+.css_contract_label { }
+.css_contract_line { }
+.css_contract_obj { }
+.css_invisible_en_identificacion_label { }
+.css_invisible_en_identificacion_line { }
+.css_invisible_en_identificacion_obj { }
+.css_nov_fija_label { }
+.css_nov_fija_line { }
+.css_nov_fija_obj { }
+.css_presentacion_label { }
+.css_presentacion_line {font-family:Arial, sans-serif;font-size:28px;font-weight:bold;text-align:left;}
+.css_presentacion_obj { }
+.css_resultado_exam_label { }
+.css_resultado_exam_line { }
+.css_resultado_exam_obj { }
+.css_vacas_label { }
+.css_vacas_line { }
+.css_vacas_obj { }

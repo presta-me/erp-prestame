@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+	<!--SC_PAGE_CHARSET-->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Iniciar sesión | T-ONE ERP</title>
+	<link rel="shortcut icon" href="../_lib/img/scriptcase__NM__ico__NM__favicon.ico">
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css"
+		integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+		rel="stylesheet">
+	<style>
+		
+		
+		* {
+			margin: 0;
+			padding: 0;
+			text-decoration: none;
+			outline-color: #2F80ED;
+		}
+
+		body {
+			font-family: 'Inter', sans-serif;
+			background-color: #fff;
+		}
+
+		#id_error_display_fixed {
+			top: 50% !important;
+			left: 50% !important;
+			transform: translate(-50%, -50%) !important;
+			background-color: white;
+			padding: 19px;
+			box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+		}
+
+		#id-links-1 > a {
+			color: #2F80ED;
+		}
+
+		/*Clase para agregar al links-1 para que se deshabilite el click*/
+		.bloqlink {
+			pointer-events: none;
+			cursor: default;
+		}
+
+
+		#contenedor {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			height: 100vh;
+		}
+
+		#col1 {
+			/*background-color: #2F80ED;*/
+			background-attachment: fixed;
+			background-size: cover;
+			color: #fff;
+			position: relative;
+			width: 50%;
+
+		}
+
+		#col2 {
+			width: 50%;
+			background-color: #fff;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
+		}
+
+		h1 {
+			position: relative;
+			justify-content: center;
+			top: 25px;
+			color: #fff !important;
+			font-weight: 600;
+			font-size: 36px;
+			line-height: 44px;
+			display: flex;
+			align-items: center;
+
+			/* Gray 1 */
+
+			color: #333333;
+		}
+
+		h2 {
+			margin-bottom: 15px;
+		}
+
+		h3 {
+			margin-bottom: 3px;
+		}
+
+		div#col1 p {
+			text-align: justify;
+		}
+
+		div#col1 h2 {
+			text-align: left;
+		}
+
+		.login-content {
+			background-color: #fff;
+			align-self: center;
+			width: 400px;
+			height: 500px;
+		}
+
+		/* Full-width inputs */
+		input[type=text],
+		input[type=password] {
+			width: 100%;
+			padding: 12px 20px;
+			margin: 8px 0;
+			display: inline-block;
+			border: 1px solid #a5a5a5;/*#71A2EC;*/
+			border-radius: 5px;
+			box-sizing: border-box;
+			background-color: #fff;
+			font-size: 15px;
+			text-indent: 15px;
+			/*border-left: 10px solid #2F80ED;*/
+		}
+
+
+		/* Set a style for all buttons */
+		button {
+			height: 45px;
+			font-size: 15px;
+			background-color: #2F80ED;
+			color: white;
+			padding: 14px 20px;
+			border-radius: 5px;
+			cursor: pointer;
+			width: 100%;
+			border: 0px;
+			text-transform: uppercase;
+			font-weight: bold;
+		}
+
+		/* Add a hover effect for buttons */
+		button:hover {
+			opacity: 0.8;
+		}
+
+		.btn-pointer {
+			cursor: pointer;
+		}
+
+
+
+
+		/* Center the avatar image inside this container */
+		.imgcontainer {
+			text-align: center;
+			margin-bottom: 10px !important;
+			margin-top: 20px !important;
+		}
+
+		/* Avatar image */
+		img.avatar {
+			width: 92% !important;
+		}
+
+
+		.container-login {
+			padding: 15px 16px 0px;
+		}
+
+		.container-bottom {
+			padding: 16px 0px;
+		}
+
+		/* The "Forgot password" text */
+
+		.ocultar {
+			display: none !important;
+		}
+
+		.psw a:hover {
+			color: #337ab7;
+			text-decoration: underline;
+			cursor: pointer;
+		}
+
+
+		.inputWithIcon {
+			position: relative;
+		}
+
+		.inputWithIcon i {
+			position: absolute;
+			left: 85%;
+			top: 13px;
+			padding: 28px 15px;
+			color: #aaa;
+			transition: 0.3s;
+		}
+		.iconos {
+			position: relative;
+		}
+
+		.iconos i {
+			position: absolute;
+			left: 2px;
+			padding: 10px 10px;
+			color: #aaa;
+		}
+
+		#reset_clave {
+			text-align: center;
+		}
+
+		span.psw {
+			float: initial;
+			padding-top: 16px;
+		}
+
+
+		.lds-ellipsis {
+			top: -30px;
+			left: -22px;
+			display: inline-block;
+			position: relative;
+			width: 20px;
+			height: 15px;
+		}
+
+		.lds-ellipsis div {
+			position: absolute;
+			top: 33px;
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: #fff;
+			animation-timing-function: cubic-bezier(0, 1, 1, 0);
+		}
+
+		.lds-ellipsis div:nth-child(1) {
+			left: 8px;
+			animation: lds-ellipsis1 0.6s infinite;
+		}
+
+		.lds-ellipsis div:nth-child(2) {
+			left: 8px;
+			animation: lds-ellipsis2 0.6s infinite;
+		}
+
+
+		.lds-ellipsis div:nth-child(3) {
+			left: 32px;
+			animation: lds-ellipsis2 0.6s infinite;
+		}
+
+		.lds-ellipsis div:nth-child(4) {
+			left: 56px;
+			animation: lds-ellipsis3 0.6s infinite;
+		}
+
+		/*Keys del css del movimiento de carga del btn_ingresar*/
+		@keyframes lds-ellipsis1 {
+			0% {
+				transform: scale(0);
+			}
+
+			100% {
+				transform: scale(1);
+			}
+		}
+
+		@keyframes lds-ellipsis3 {
+			0% {
+				transform: scale(1);
+			}
+
+			100% {
+				transform: scale(0);
+			}
+		}
+
+		@keyframes lds-ellipsis2 {
+			0% {
+				transform: translate(0, 0);
+			}
+
+			100% {
+				transform: translate(24px, 0);
+			}
+		}
+
+
+		.fadex {
+			animation-name: fade;
+			animation-duration: 2.5s;
+		}
+
+		@keyframes fade {
+			from {
+				opacity: .4
+			}
+
+			to {
+				opacity: 1
+			}
+		}
+
+
+		/* Change styles for span and cancel button on extra small screens */
+		@media screen and (max-width: 300px) {
+			span.psw {
+				display: block;
+				float: none;
+				text-align: center;
+			}
+
+		}
+
+		/*Cuando la pantalla sea menor a 1320px
+		la col1 se ocultara y la col2 tomara el ancho de toda la pantalla - login
+		*/
+		@media screen and (max-width: 1080px) {
+
+			#col1 {
+				display: none;
+
+			}
+
+			#col2 {
+				width: 100%;
+			}
+
+			.login-content {
+				width: 380px;
+			}
+
+		}
+
+		/*Efectos css para las animaciones del lado de las  novedades*/
+
+
+		.dot {
+			cursor: pointer;
+			height: 15px;
+			width: 15px;
+			margin: 0 2px;
+			background-color: #bbb;
+			border-radius: 50%;
+			display: inline-block;
+			transition: background-color 0.6s ease;
+
+		}
+		
+		#listdot {
+			text-align: center;
+		}
+
+
+		.activex {
+			background-color: #fff;
+		}
+
+		.active,
+		.dot:hover {
+			background-color: #717171;
+		}
+
+		.slider {
+			height: 90%;
+			position: relative;
+			overflow: hidden;
+			display: -webkit-box;
+			display: -webkit-flex;
+			display: -ms-flexbox;
+			display: flex;
+			text-align: left;
+			-webkit-flex-flow: row nowrap;
+			-ms-flex-flow: row nowrap;
+			flex-flow: row nowrap;
+			-webkit-box-align: end;
+			-webkit-align-items: flex-end;
+			-ms-flex-align: end;
+			align-items: flex-end;
+			-webkit-box-pack: center;
+			-ms-flex-pack: center;
+			justify-content: center;
+		}
+
+		.slider__inner {
+			margin-left: 60px;
+			position: absolute;
+			top: 40px;
+			left: 0;
+			width: 400%;
+			-webkit-transition: left 0.4s;
+			transition: left 0.4s;
+			display: -webkit-box;
+			display: -webkit-flex;
+			display: -ms-flexbox;
+			display: flex;
+			-webkit-flex-flow: row nowrap;
+			-ms-flex-flow: row nowrap;
+			flex-flow: row nowrap;
+
+		}
+
+		.slider__contents {
+			height: 450px;
+			overflow-y: auto;
+			padding: 2rem;
+			display: -webkit-box;
+			display: -webkit-flex;
+			display: -ms-flexbox;
+			display: flex;
+			-webkit-box-flex: 1;
+			-webkit-flex: 1;
+			-ms-flex: 1;
+			flex: 1;
+			-webkit-flex-flow: column nowrap;
+			-ms-flex-flow: column nowrap;
+			flex-flow: column nowrap;
+			-webkit-box-align: center;
+			-ms-flex-align: center;
+			-webkit-box-pack: center;
+			-webkit-justify-content: center;
+			-ms-flex-pack: center;
+			justify-content: center;
+
+		}
+
+		.slider__image {
+			font-size: 2.5rem;
+			margin-bottom: 1rem;
+			color: #fff;
+		}
+
+		.slider__caption {
+			text-align: left;
+			margin: 1rem 0 1rem;
+			text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+			text-transform: uppercase;
+		}
+
+		.slider__txt {
+			width: 20%;
+		}
+
+	</style>
+
+</head>
+
+<body>
+
+	
+	<div id="contenedor" >
+
+		<div id="col1" style="background-image: url('{SC_LIB_CURRENT}login/img/background_login.svg') ";>
+
+			<h1>NOVEDADES</h1>
+			<div class="slider">
+				<div id="listdot"></div>
+				<div class="slider__inner" id="slider__inner"></div>
+			</div>
+
+		</div> 
+        
+		<div id="col2">
+				<div class="login-content">
+				<form action="" {SC_FORM_ATTR}>
+					<!--SC_FORM_HIDDEN-->
+
+					<div class="imgcontainer">
+						<img src="{SC_LIB_CURRENT}login/img/logo_t-one.png" alt="T-ONE" class="avatar">
+					</div>
+
+					<div class="container-login">
+
+						<div class="inputWithIcon">
+							<label for="nit"></label>
+							<div class="iconos"><i class="fas fa-building"></i></div><input type="password"
+								class="{SC_FIELD_CLASS}" {SC_FIELD_INFO_serial} name="serial" id="id_sc_field_serial"
+								required autofocus maxlength="40">
+							<i style="top: -5px" id="pass_nit" class="fas fa-eye fa-lg fa-fw btn-pointer" aria-hidden="true"></i>
+						</div>
+
+						<div class="inputWithIcon">
+							<label for="usuario"></label>
+							<div class="iconos"><i class="fas fa-user"></i></div><input type="text" id="usu"
+								name="login" class="{SC_FIELD_CLASS}" {SC_FIELD_INFO_login} required maxlength="40">
+						</div>
+
+						<div class="inputWithIcon">
+							<label for="contraseña"></label>
+							<div class="iconos"><i class="fas fa-lock"></i></div><input type="password" name="pswd"
+								id="pass" class="{SC_FIELD_CLASS}" {SC_FIELD_INFO_pswd} required maxlength="40">
+							<i style="top: -5px" id="show-password" class="fas fa-eye fa-lg fa-fw btn-pointer" aria-hidden="true"></i>
+						</div>
+
+
+						<div class="container-bottom">
+							<button type="submit" id="sub" {SC_FORM_SUBMIT_CALL}><span
+									id="btn-text-ingresar">Ingresar</span>
+								<div id="cargar" class="lds-ellipsis ocultar">
+									<div></div>
+									<div></div>
+									<div></div>
+									<div></div>
+								</div>
+							</button>
+
+						</div>
+						<div id="reset_clave">
+							<span class="psw">{SC_FIELD_INFO_Links}</span>
+						</div>
+
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+
+	<script>
+	
+		window.addEventListener("load", function () {
+			const showNit = document.querySelector("#pass_nit");
+			const showPassword = document.querySelector("#show-password");
+			const btn_ing = document.querySelector("#sub");
+
+
+			showNit.addEventListener("click", function () {
+				const nitInput = document.querySelector("#id_sc_field_serial");
+
+				if (nitInput.type === "text") {
+					nitInput.type = "password";
+					showNit.classList.remove("fa-eye-slash");
+				} else {
+					nitInput.type = "text";
+					showNit.classList.toggle("fa-eye-slash");
+				}
+			});
+
+			showPassword.addEventListener("click", function () {
+				const passwordInput = document.querySelector("#pass");
+
+				if (passwordInput.type === "text") {
+					passwordInput.type = "password";
+					showPassword.classList.remove("fa-eye-slash");
+				} else {
+					passwordInput.type = "text";
+					showPassword.classList.toggle("fa-eye-slash");
+				}
+			});
+
+
+
+			btn_ing.addEventListener("click", function () {
+
+				let nit = document.querySelector("#id_sc_field_serial").value;
+				let usuario = document.querySelector("#usu").value;
+				let pass = document.querySelector("#pass").value;
+				if (nit.trim() != '' && usuario.trim() != '' && pass.trim() != '') {
+					const cargar = document.querySelector("#cargar");
+					const btn_span = document.querySelector("#btn-text-ingresar");
+					cargar.classList.remove("ocultar");
+					btn_span.textContent = "";
+					const etiquetalink = document.querySelector("#id-links-1 a");
+					etiquetalink.classList.toggle(".bloqlink");
+				}
+				
+
+			});
+			
+
+			$("#slider__inner").empty();
+			$("#listdot").empty();
+
+			let slideContent = "";
+			let fil = 1;
+
+			erp_novedades.forEach(novedad => {
+
+				if (fil == 1) {
+					$("#listdot").append($("<span class='dot activex' onclick='currentSlide(" + fil + ")'></span>"));
+				} else {
+					$("#listdot").append($("<span class='dot' onclick='currentSlide(" + fil + ")'></span>"));
+				}
+				
+
+				let detalleItem = "";
+
+				novedad.detalles.forEach(detalle => {
+					detalleItem += '<h3 class="slider__caption">'+detalle.titulo+'</h3><p class="slider__txt">'+detalle.contenido+'</p>';
+				});
+
+				slideContent += '<div class="slider__contents fadex">'+'<i class="slider__image "></i>'+
+						'<h2>'+novedad.titulo+'</h2>'+detalleItem +'</div>';
+
+				fil++;
+			});
+
+			$("#slider__inner").append($(slideContent));
+			
+			
+		showSlides();
+
+
+		}); 
+	</script>
+
+	<!--Aqui referenciamos con macros-->
+	<script src="{SC_LIB_CURRENT}login/slider_carousel.js"></script>
+
+
+	<!--SC_JS_LIB-->
+	<script type="text/javascript" src="{SC_LIB_CURRENT}libs/js/error.js"></script>
+</body>
+
+</html>

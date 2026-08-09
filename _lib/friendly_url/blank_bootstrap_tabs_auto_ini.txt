@@ -1,0 +1,1 @@
+blank_bootstrap_tabs_auto

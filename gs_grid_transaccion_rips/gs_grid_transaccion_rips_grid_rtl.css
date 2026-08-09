@@ -1,0 +1,23 @@
+.css_cliente_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_cliente_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_fact_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_fact_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_nit_prestador_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_nit_prestador_grid_line {text-align: right;}
+.css_doc_factura_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_doc_factura_grid_line {background-color:#CCFF99;vertical-align: top;text-align: right;}
+.css_tipo_nota_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tipo_nota_grid_line {background-color:#CCFF99;text-align: right;}
+.css_num_nota_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_num_nota_grid_line {background-color:#CCFF99;text-align: right;}
+.css_genera_rips_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_genera_rips_grid_line {text-align: center;}
+.css_id_t_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_t_grid_line {vertical-align: top;text-align: right;}
+.css_identificacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_identificacion_grid_line {background-color:#CCFF99;vertical-align: top;text-align: right;}
+.css_centrocost_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_centrocost_grid_line {vertical-align: top;text-align: right;}
+.css_usuarios_grid_line {text-align: center;}

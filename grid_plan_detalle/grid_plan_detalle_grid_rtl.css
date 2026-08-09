@@ -1,0 +1,19 @@
+.css_objetivo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_objetivo_grid_line {vertical-align: top;text-align: right;}
+.css_responsable_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_responsable_grid_line {vertical-align: top;text-align: right;}
+.css_programa_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_programa_grid_line {vertical-align: top;text-align: right;}
+.css_actividad_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_actividad_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_ini_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_ini_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_fin_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_fin_grid_line {vertical-align: top;text-align: center;}
+.css_porcentaje_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_porcentaje_grid_line {vertical-align: top;text-align: right;}
+.css_avance_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_avance_grid_line {text-align: center;}
+.css_id_detalle_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_detalle_grid_line {vertical-align: top;text-align: right;}
+.css_avances_grid_line {text-align: center;}

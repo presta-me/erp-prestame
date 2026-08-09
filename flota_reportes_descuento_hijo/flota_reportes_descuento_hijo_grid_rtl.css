@@ -1,0 +1,15 @@
+.css_fecha_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_placa_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_placa_grid_line {vertical-align: top;text-align: right;}
+.css_conductor_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_conductor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_programado_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_programado_grid_line {vertical-align: top;text-align: right;}
+.css_valor_programado_tot_ger {text-align: right;}
+.css_descuento_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_descuento_grid_line {vertical-align: top;text-align: right;}
+.css_descuento_tot_ger {text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_total_tot_ger {text-align: right;}

@@ -1,0 +1,18 @@
+.css_tipo_incon_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_tipo_incon_grid_line {vertical-align: top;text-align: right;}
+.css_nombre_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;text-align: left;}
+.css_cantidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_arttrucado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_arttrucado_grid_line {vertical-align: top;text-align: left;}
+.css_observacion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: left;}
+.css_bandera_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_bandera_grid_line {vertical-align: top;text-align: left;}
+.css_id_incons_det_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_incons_det_grid_line {vertical-align: top;text-align: right;}
+.css_inconsistencia_maestro_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_inconsistencia_maestro_grid_line {vertical-align: top;text-align: right;}
+.css_articulo_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_articulo_grid_line {vertical-align: top;text-align: right;}

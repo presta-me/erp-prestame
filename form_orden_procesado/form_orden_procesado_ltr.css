@@ -1,0 +1,33 @@
+.css_nom_producto_label { }
+.css_nom_producto_line {text-align:left;}
+.css_nom_producto_obj {text-align:left;}
+.css_unidad_medida_label { }
+.css_unidad_medida_line {text-align:left;}
+.css_unidad_medida_obj {text-align:left;}
+.css_cantidad_label { }
+.css_cantidad_line {text-align:left;}
+.css_cantidad_obj {text-align:left;}
+.css_obs_label { }
+.css_obs_line { }
+.css_obs_obj { }
+.css_fecha_ingreso_label { }
+.css_fecha_ingreso_line { }
+.css_fecha_ingreso_obj { }
+.css_centrocost_label { }
+.css_centrocost_line {text-align:left;width:216px;}
+.css_centrocost_obj {text-align:left;width:216px;}
+.css_lote_label { }
+.css_lote_line {font-size:18px;color:#339900;font-weight:bold;text-align:left;}
+.css_lote_obj {text-align:left;}
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj { }
+.css_centrocosto2_label { }
+.css_centrocosto2_line { }
+.css_centrocosto2_obj { }
+.css_color_ensam_label { }
+.css_color_ensam_line {text-align:left;}
+.css_color_ensam_obj {text-align:left;}
+.css_det_label { }
+.css_det_line { }
+.css_det_obj { }

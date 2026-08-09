@@ -1,0 +1,39 @@
+.css_proveedor_label { }
+.css_proveedor_line {text-align:left;}
+.css_proveedor_obj {text-align:left;}
+.css_cliente_label { }
+.css_cliente_line {text-align:left;}
+.css_cliente_obj {text-align:left;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_fact_prov_label { }
+.css_fact_prov_line {font-size:18px;color:#0033FF;text-align:left;}
+.css_fact_prov_obj {text-align:left;}
+.css_ant_label { }
+.css_ant_line {font-size:18px;color:#FF0000;text-align:left;}
+.css_ant_obj {text-align:left;}
+.css_fact_cli_label { }
+.css_fact_cli_line {font-size:18px;color:#0033FF;text-align:left;}
+.css_fact_cli_obj {text-align:left;}
+.css_antc_label { }
+.css_antc_line {font-size:18px;color:#FF0000;text-align:left;}
+.css_antc_obj {text-align:left;}
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj { }
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_centro_label { }
+.css_centro_line {text-align:left;}
+.css_centro_obj {text-align:left;}
+.css_cli_label { }
+.css_cli_line { }
+.css_cli_obj { }
+.css_prov_label { }
+.css_prov_line { }
+.css_prov_obj { }

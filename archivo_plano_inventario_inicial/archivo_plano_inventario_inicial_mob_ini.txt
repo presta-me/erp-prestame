@@ -1,0 +1,7 @@
+archivo_plano_inventario_inicial_mob.php
+gestion_erp
+archivo_plano_inventario_inicial_mob
+NAO
+contr
+archivo_plano_inventario_inicial
+LigMd5

@@ -1,0 +1,76 @@
+.t-overlay {
+  z-index: 9999;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  transition: opacity 500ms;
+  display: block;
+
+}
+
+
+.t-popup {
+  margin-top: 22px !important;
+  z-index: 9999;
+  margin: 70px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 5px;
+  width: 40%;
+  position: relative;
+  transition: all 5s ease-in-out;
+}
+
+.t-popup h2 {
+  margin-bottom: 15px;
+  margin-top: 0;
+  color: #333;
+}
+
+
+.t-popup .t-content {
+  max-height: 70%;
+  /*overflow: auto;*/
+}
+
+.t-popup .t-content p {
+  margin-bottom: 15px;
+}
+.t-video {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+}
+
+.ocultar {
+  display: none;
+}
+
+.t-contenedor-boton {
+  display: flex;
+  justify-content: flex-end;
+  margin-right: 1px;
+}
+
+#btnCerrar {
+  background-color: #2F80ED;
+  margin-top: 8px;
+  cursor: pointer;
+  padding: 8px;
+  text-transform: uppercase;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  color: #fff;
+}
+
+@media (max-width: 767.98px){
+  .t-popup {
+    width: 75%;
+  }
+
+}

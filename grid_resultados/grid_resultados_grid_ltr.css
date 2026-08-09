@@ -1,0 +1,20 @@
+.css_curso_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_curso_grid_line {text-align: center;}
+.css_estado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: left;}
+.css_calificacion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_calificacion_grid_line {vertical-align: top;text-align: right;}
+.css_calif_red_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_calif_red_grid_line {vertical-align: top;text-align: right;}
+.css_calif_total_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_calif_total_grid_line {vertical-align: top;text-align: right;}
+.css_certificado_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_certificado_grid_line {text-align: center;}
+.css_id_registro_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_registro_grid_line {vertical-align: top;text-align: right;}
+.css_id_estudiante_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_estudiante_grid_line {vertical-align: top;text-align: right;}
+.css_id_programacion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_programacion_grid_line {vertical-align: top;text-align: right;}
+.css_progreso_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_progreso_grid_line {vertical-align: top;text-align: right;}

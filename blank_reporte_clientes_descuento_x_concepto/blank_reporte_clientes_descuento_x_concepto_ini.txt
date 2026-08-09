@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+blank_reporte_clientes_descuento_x_concepto
+NAO
+blank
+blank_reporte_clientes_descuento_x_concepto
+LigMd5

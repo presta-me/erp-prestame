@@ -1,0 +1,46 @@
+.css_numero_factura_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_factura_grid_line {text-align: right;}
+.css_codigo_pss_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_pss_grid_line {text-align: right;}
+.css_tipo_id_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_id_grid_line {text-align: right;}
+.css_numero_id_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_id_grid_line {text-align: right;}
+.css_gs_consulta_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_gs_consulta_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_gs_consulta_numero_autorizacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_gs_consulta_numero_autorizacion_grid_line {vertical-align: top;text-align: right;}
+.css_codigo_consulta_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_consulta_grid_line {text-align: right;}
+.css_finalidad_consulta_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_finalidad_consulta_grid_line {text-align: right;}
+.css_causa_externa_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_causa_externa_grid_line {text-align: right;}
+.css_diagnostico_principal_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnostico_principal_grid_line {text-align: right;}
+.css_diagnostico_relacionado_1_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnostico_relacionado_1_grid_line {text-align: right;}
+.css_diagnostico_relacionado_2_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnostico_relacionado_2_grid_line {text-align: right;}
+.css_diagnostico_relacionado_3_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnostico_relacionado_3_grid_line {text-align: right;}
+.css_tipo_diagnostico_ppal_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_diagnostico_ppal_grid_line {text-align: right;}
+.css_valor_consulta_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_consulta_grid_line {text-align: right;}
+.css_valor_cuota_moderadora_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_cuota_moderadora_grid_line {text-align: right;}
+.css_valor_neto_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_neto_grid_line {text-align: right;}
+.css_gs_agenda_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_gs_agenda_id_grid_line {vertical-align: top;text-align: right;}
+.css_gs_agenda_start_date_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_gs_agenda_start_date_grid_line {vertical-align: top;text-align: center;}
+.css_gs_agenda_id_paciente_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_gs_agenda_id_paciente_grid_line {vertical-align: top;text-align: right;}
+.css_gs_consulta_cita_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_gs_consulta_cita_grid_line {vertical-align: top;text-align: right;}
+.css_gs_consulta_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_gs_consulta_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_gs_consulta_control_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_gs_consulta_control_grid_line {vertical-align: top;text-align: right;}

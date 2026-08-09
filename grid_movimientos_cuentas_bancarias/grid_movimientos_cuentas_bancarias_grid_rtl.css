@@ -1,0 +1,34 @@
+.css_cuenta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cuenta_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_tercero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tercero_grid_line {vertical-align: top;text-align: right;}
+.css_identificacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_identificacion_grid_line {vertical-align: top;text-align: right;}
+.css_centro_costo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_medio_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_medio_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_mov_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_mov_grid_line {vertical-align: top;text-align: right;}
+.css_detalle_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_detalle_grid_line {vertical-align: top;text-align: right;}
+.css_cod_documento_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cod_documento_grid_line {vertical-align: top;text-align: right;}
+.css_factura_ref_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_factura_ref_grid_line {vertical-align: top;text-align: right;}
+.css_entrada_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_entrada_grid_line {text-align: right;}
+.css_entrada_sub_tot {text-align: right;}
+.css_entrada_tot_ger {text-align: right;}
+.css_salida_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_salida_grid_line {text-align: right;}
+.css_salida_sub_tot {text-align: right;}
+.css_salida_tot_ger {text-align: right;}
+.css_acum_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_acum_grid_line {text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

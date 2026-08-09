@@ -1,0 +1,36 @@
+.css_fecha_label {font-weight:bold;text-align:center;}
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_atras_label { }
+.css_atras_line { }
+.css_atras_obj { }
+.css_hoy_label { }
+.css_hoy_line { }
+.css_hoy_obj { }
+.css_adelante_label { }
+.css_adelante_line { }
+.css_adelante_obj { }
+.css_agenda_label {font-weight:bold;text-align:center;}
+.css_agenda_line { }
+.css_agenda_obj { }
+.css_especialista_label {font-weight:bold;text-align:center;}
+.css_especialista_line {text-align:right;}
+.css_especialista_obj { }
+.css_fecha_actual_label { }
+.css_fecha_actual_line {font-size:16px;}
+.css_fecha_actual_obj {font-size:16px;}
+.css_programadas_label { }
+.css_programadas_line {text-align:left;}
+.css_programadas_obj {text-align:left;}
+.css_canceladas_label { }
+.css_canceladas_line {text-align:left;}
+.css_canceladas_obj {text-align:left;}
+.css_realizadas_label { }
+.css_realizadas_line {text-align:left;}
+.css_realizadas_obj {text-align:left;}
+.css_pendientes_label { }
+.css_pendientes_line {text-align:left;}
+.css_pendientes_obj {text-align:left;}
+.css_ingresos_label { }
+.css_ingresos_line {text-align:left;}
+.css_ingresos_obj {text-align:left;}

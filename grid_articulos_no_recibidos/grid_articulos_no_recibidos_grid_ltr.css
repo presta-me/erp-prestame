@@ -1,0 +1,22 @@
+.css_fec_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fec_grid_line {vertical-align: top;text-align: center;}
+.css_prov_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_prov_grid_line {vertical-align: top;text-align: left;}
+.css_csol_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_csol_grid_line {vertical-align: top;text-align: right;}
+.css_ped_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_ped_grid_line {vertical-align: top;text-align: left;}
+.css_articulo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_articulo_grid_line {vertical-align: top;text-align: left;}
+.css_sol_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sol_grid_line {vertical-align: top;text-align: left;}
+.css_sol_sub_tot {text-align: left;}
+.css_sol_tot_ger {text-align: left;}
+.css_rec_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_rec_grid_line {vertical-align: top;text-align: left;}
+.css_rec_sub_tot {text-align: left;}
+.css_rec_tot_ger {text-align: left;}
+.css_dif_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_dif_grid_line {vertical-align: top;text-align: left;}
+.css_dif_sub_tot {text-align: left;}
+.css_dif_tot_ger {text-align: left;}

@@ -1,0 +1,20 @@
+.css_documento_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_documento_grid_line {vertical-align: top;text-align: left;}
+.css_empleado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_empleado_grid_line {vertical-align: top;text-align: left;}
+.css_fecha_ingreso_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_ingreso_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_terminacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_terminacion_grid_line {vertical-align: top;text-align: center;}
+.css_tipo_salario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_salario_grid_line {vertical-align: top;text-align: left;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: left;}
+.css_pdf_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_pdf_grid_line {text-align: center;}
+.css_anular_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anular_grid_line {text-align: center;}
+.css_id_liquidacion_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_liquidacion_grid_line {vertical-align: top;text-align: right;}
+.css_incluye_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_incluye_grid_line {vertical-align: top;text-align: left;}

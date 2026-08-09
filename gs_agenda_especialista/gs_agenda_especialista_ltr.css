@@ -1,0 +1,54 @@
+.css_title_label { }
+.css_title_line { }
+.css_title_obj { }
+.css_start_date_label { }
+.css_start_date_line { }
+.css_start_date_obj {width:300px;}
+.css_start_time_label { }
+.css_start_time_line { }
+.css_start_time_obj {width:300px;}
+.css_end_time_label { }
+.css_end_time_line { }
+.css_end_time_obj {width:300px;}
+.css_tipo_cita_label { }
+.css_tipo_cita_line {text-align:left;}
+.css_tipo_cita_obj {text-align:left;width:300px;}
+.css_id_medico_label { }
+.css_id_medico_line {text-align:left;}
+.css_id_medico_obj {text-align:left;width:300px;}
+.css_id_paciente_label { }
+.css_id_paciente_line {text-align:left;}
+.css_id_paciente_obj {text-align:left;width:300px;}
+.css_fecha_asign_req_label { }
+.css_fecha_asign_req_line { }
+.css_fecha_asign_req_obj {width:300px;}
+.css_category_label { }
+.css_category_line {text-align:left;}
+.css_category_obj {text-align:left;width:300px;}
+.css_remitido_por_label { }
+.css_remitido_por_line { }
+.css_remitido_por_obj {width:300px;}
+.css_tele_medicina_label { }
+.css_tele_medicina_line {text-align:left;}
+.css_tele_medicina_obj {text-align:left;}
+.css_tipo_consulta_label { }
+.css_tipo_consulta_line {text-align:left;}
+.css_tipo_consulta_obj {text-align:left;}
+.css_tipo_agenda_label { }
+.css_tipo_agenda_line {text-align:left;}
+.css_tipo_agenda_obj {text-align:left;}
+.css_primera_consulta_label { }
+.css_primera_consulta_line {text-align:left;}
+.css_primera_consulta_obj {text-align:left;}
+.css_enlace_meets_label { }
+.css_enlace_meets_line { }
+.css_enlace_meets_obj {width:300px;}
+.css_valor_consulta_label { }
+.css_valor_consulta_line {text-align:left;}
+.css_valor_consulta_obj {text-align:left;width:300px;}
+.css_medico_asistente_label { }
+.css_medico_asistente_line {text-align:left;}
+.css_medico_asistente_obj {text-align:left;width:300px;}
+.css_notificar_label { }
+.css_notificar_line { }
+.css_notificar_obj { }

@@ -1,0 +1,39 @@
+.css_id__label {text-align:right;}
+.css_id__line {text-align:left;}
+.css_id__obj {text-align:left;}
+.css_id_ordenc__label {text-align:right;}
+.css_id_ordenc__line {text-align:left;}
+.css_id_ordenc__obj {text-align:left;}
+.css_articulo__label {text-align:left;}
+.css_articulo__line {text-align:left;}
+.css_articulo__obj {text-align:left;}
+.css_cantidad__label {text-align:right;}
+.css_cantidad__line {text-align:right;}
+.css_cantidad__obj {text-align:right;}
+.css_valor__label {text-align:right;}
+.css_valor__line {text-align:right;}
+.css_valor__obj {text-align:right;}
+.css_iva__label {text-align:right;}
+.css_iva__line {text-align:right;}
+.css_iva__obj {text-align:right;}
+.css_dscto__label {text-align:right;}
+.css_dscto__line {text-align:right;}
+.css_dscto__obj {text-align:right;}
+.css_total__label {text-align:right;}
+.css_total__line {text-align:right;}
+.css_total__obj {text-align:right;}
+.css_observacion__label { }
+.css_observacion__line { }
+.css_observacion__obj {width:100px;}
+.css_consecutivotmp__label {text-align:right;}
+.css_consecutivotmp__line {text-align:left;}
+.css_consecutivotmp__obj {text-align:left;}
+.css_unidadmedida__label { }
+.css_unidadmedida__line {text-align:left;}
+.css_unidadmedida__obj {text-align:left;width:100px;}
+.css_cant_pendiente__label { }
+.css_cant_pendiente__line {text-align:left;}
+.css_cant_pendiente__obj {text-align:left;}
+.css_valor_con_iva__label {text-align:right;}
+.css_valor_con_iva__line {text-align:right;}
+.css_valor_con_iva__obj {text-align:right;}

@@ -1,0 +1,18 @@
+.css_empleado_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_empleado_id_grid_line {vertical-align: top;text-align: left;}
+.css_subcentro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: left;}
+.css_novedad_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_novedad_id_grid_line {vertical-align: top;text-align: left;}
+.css_fecha_inicio_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_inicio_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_fin_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_fin_grid_line {vertical-align: top;text-align: center;}
+.css_cantidad_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_created_at_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_created_at_grid_line {vertical-align: top;text-align: center;}

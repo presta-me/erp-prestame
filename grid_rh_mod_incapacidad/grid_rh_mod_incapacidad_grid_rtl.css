@@ -1,0 +1,20 @@
+.css_fradicado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fradicado_grid_line {vertical-align: top;text-align: center;}
+.css_empleado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_empleado_grid_line {vertical-align: top;text-align: right;}
+.css_tipoenferm_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipoenferm_grid_line {vertical-align: top;text-align: right;}
+.css_fechaini_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fechaini_grid_line {vertical-align: top;text-align: center;}
+.css_numdias_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_numdias_grid_line {vertical-align: top;text-align: right;}
+.css_vempleador_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_vempleador_grid_line {vertical-align: top;text-align: right;}
+.css_veps_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_veps_grid_line {vertical-align: top;text-align: right;}
+.css_obseervacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_obseervacion_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

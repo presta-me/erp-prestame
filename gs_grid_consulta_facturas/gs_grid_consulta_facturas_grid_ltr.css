@@ -1,0 +1,124 @@
+.css_prefijo_factura_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_prefijo_factura_grid_line {text-align: left;}
+.css_numero_factura_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_factura_grid_line {text-align: left;}
+.css_codigo_proveedor_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_proveedor_grid_line {text-align: left;}
+.css_codigo_eapb_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_eapb_grid_line {text-align: left;}
+.css_codigo_cuenta_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_cuenta_grid_line {text-align: left;}
+.css_numero_poliza_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_poliza_grid_line {text-align: left;}
+.css_fecha_f_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_f_grid_line {vertical-align: top;text-align: center;}
+.css_valor_bruto_factura_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_bruto_factura_grid_line {text-align: left;}
+.css_valor_copago_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_copago_grid_line {text-align: left;}
+.css_valor_retefuente_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_retefuente_grid_line {text-align: left;}
+.css_valor_iva_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_iva_grid_line {text-align: left;}
+.css_valor_nota_credito_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_nota_credito_grid_line {text-align: left;}
+.css_valor_moderadora_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_moderadora_grid_line {text-align: left;}
+.css_valor_descuento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_descuento_grid_line {text-align: left;}
+.css_concepto_descuento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_concepto_descuento_grid_line {text-align: left;}
+.css_valor_neto_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_neto_grid_line {text-align: left;}
+.css_periodo_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_periodo_grid_line {text-align: left;}
+.css_codigo_regional_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_regional_grid_line {text-align: left;}
+.css_clasificacion_origen_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_clasificacion_origen_grid_line {text-align: left;}
+.css_tipo_servicio_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_servicio_grid_line {text-align: left;}
+.css_tipo_paquete_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_paquete_grid_line {text-align: left;}
+.css_finalidad_consulta_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_finalidad_consulta_grid_line {text-align: left;}
+.css_dias_tratamiento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_dias_tratamiento_grid_line {text-align: left;}
+.css_tipo_documento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_documento_grid_line {text-align: left;}
+.css_numero_documento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_documento_grid_line {text-align: left;}
+.css_primer_nombre_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_primer_nombre_grid_line {text-align: left;}
+.css_segundo_nombre_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_segundo_nombre_grid_line {text-align: left;}
+.css_primer_apellido_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_primer_apellido_grid_line {text-align: left;}
+.css_segundo_apellido_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_segundo_apellido_grid_line {text-align: left;}
+.css_age_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_age_grid_line {text-align: left;}
+.css_sexo_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_sexo_grid_line {text-align: left;}
+.css_estado_paciente_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_estado_paciente_grid_line {text-align: left;}
+.css_discapacidad_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_discapacidad_grid_line {text-align: left;}
+.css_tipo_prestacion_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_prestacion_grid_line {text-align: left;}
+.css_codigo_cups_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_cups_grid_line {text-align: left;}
+.css_codigo_prestacion_detalle_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_prestacion_detalle_grid_line {text-align: left;}
+.css_servicio_realizado_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_servicio_realizado_grid_line {text-align: left;}
+.css_fecha_procedimiento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_fecha_procedimiento_grid_line {text-align: left;}
+.css_hora_procedimiento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_hora_procedimiento_grid_line {text-align: left;}
+.css_num_atenciones_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_num_atenciones_grid_line {vertical-align: top;text-align: right;}
+.css_valor_unitario_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_unitario_grid_line {text-align: left;}
+.css_valor_compartido_paciente_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_compartido_paciente_grid_line {text-align: left;}
+.css_valor_moderadora_paciente_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_moderadora_paciente_grid_line {text-align: left;}
+.css_valor_copago_paciente_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_copago_paciente_grid_line {text-align: left;}
+.css_valor_total_servicio_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_total_servicio_grid_line {text-align: left;}
+.css_numero_autorizacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_numero_autorizacion_grid_line {vertical-align: top;text-align: left;}
+.css_diagnostico_principal_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnostico_principal_grid_line {text-align: left;}
+.css_diagnostico_sec3_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnostico_sec3_grid_line {text-align: left;}
+.css_diagnostico_sec1_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnostico_sec1_grid_line {text-align: left;}
+.css_diagnostico_sec2_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_diagnostico_sec2_grid_line {text-align: left;}
+.css_fecha_min_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_min_grid_line {vertical-align: top;text-align: center;}
+.css_hora_entrada_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_hora_entrada_grid_line {text-align: left;}
+.css_fecha_max_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_max_grid_line {vertical-align: top;text-align: center;}
+.css_hora_salida_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_hora_salida_grid_line {text-align: left;}
+.css_codigo_departamento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_departamento_grid_line {text-align: left;}
+.css_codigo_municipio_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_municipio_grid_line {text-align: left;}
+.css_valor_reteica_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_reteica_grid_line {text-align: left;}
+.css_valor_comision_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_comision_grid_line {text-align: left;}
+.css_id_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_control_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_control_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}

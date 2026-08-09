@@ -1,0 +1,99 @@
+.css_ocupacion_anterior_label { }
+.css_ocupacion_anterior_line {width:300px;}
+.css_ocupacion_anterior_obj {width:300px;}
+.css_exposicion_ruido_label { }
+.css_exposicion_ruido_line {text-align:left;width:300px;}
+.css_exposicion_ruido_obj {text-align:left;}
+.css_antiguedad_anterior_label { }
+.css_antiguedad_anterior_line {width:300px;}
+.css_antiguedad_anterior_obj {width:300px;}
+.css_utilizaba_proteccion_label { }
+.css_utilizaba_proteccion_line {text-align:left;width:300px;}
+.css_utilizaba_proteccion_obj {text-align:left;}
+.css_tipo_proteccion_label { }
+.css_tipo_proteccion_line {width:300px;}
+.css_tipo_proteccion_obj {width:300px;}
+.css_motivo_evaluacion_label { }
+.css_motivo_evaluacion_line { }
+.css_motivo_evaluacion_obj { }
+.css_ocupacion_actual_label { }
+.css_ocupacion_actual_line {width:300px;}
+.css_ocupacion_actual_obj {width:300px;}
+.css_antiguedad_actual_label { }
+.css_antiguedad_actual_line {width:300px;}
+.css_antiguedad_actual_obj {width:300px;}
+.css_elementos_proteccion_label { }
+.css_elementos_proteccion_line {width:300px;}
+.css_elementos_proteccion_obj { }
+.css_frecuecia_proteccion_label {width:300px;}
+.css_frecuecia_proteccion_line {width:300px;}
+.css_frecuecia_proteccion_obj { }
+.css_proteccion_texto_label { }
+.css_proteccion_texto_line {width:300px;}
+.css_proteccion_texto_obj {width:300px;}
+.css_factores_riesgo_label {width:300px;}
+.css_factores_riesgo_line {width:300px;}
+.css_factores_riesgo_obj { }
+.css_otro_riesgo_label { }
+.css_otro_riesgo_line {width:300px;}
+.css_otro_riesgo_obj {width:300px;}
+.css_frecuencia_riesgo_label { }
+.css_frecuencia_riesgo_line {width:300px;}
+.css_frecuencia_riesgo_obj {width:300px;}
+.css_solventes_organicos_label {width:300px;}
+.css_solventes_organicos_line {width:300px;}
+.css_solventes_organicos_obj { }
+.css_soventes_otros_label { }
+.css_soventes_otros_line {width:300px;}
+.css_soventes_otros_obj {width:300px;}
+.css_quimicos_industriales_label { }
+.css_quimicos_industriales_line {width:300px;}
+.css_quimicos_industriales_obj { }
+.css_industriales_otros_label { }
+.css_industriales_otros_line {width:300px;}
+.css_industriales_otros_obj {width:300px;}
+.css_antecedentes_morbidos_label { }
+.css_antecedentes_morbidos_line {width:300px;}
+.css_antecedentes_morbidos_obj { }
+.css_antecedentes_otologicos_label { }
+.css_antecedentes_otologicos_line {vertical-align:top;width:300px;}
+.css_antecedentes_otologicos_obj { }
+.css_audiometrias_anteriores_label { }
+.css_audiometrias_anteriores_line {text-align:left;width:300px;}
+.css_audiometrias_anteriores_obj {text-align:left;}
+.css_audiometria_ago_label { }
+.css_audiometria_ago_line {width:300px;}
+.css_audiometria_ago_obj {width:300px;}
+.css_resultado_audiometria_label { }
+.css_resultado_audiometria_line {text-align:left;width:300px;}
+.css_resultado_audiometria_obj {text-align:left;}
+.css_detalle_audiometria_label { }
+.css_detalle_audiometria_line {width:300px;}
+.css_detalle_audiometria_obj {width:300px;}
+.css_otoscopia_derecho_mt_label { }
+.css_otoscopia_derecho_mt_line {text-align:left;width:300px;}
+.css_otoscopia_derecho_mt_obj {text-align:left;}
+.css_otoscopia_derecho_cae_label { }
+.css_otoscopia_derecho_cae_line {text-align:left;width:300px;}
+.css_otoscopia_derecho_cae_obj {text-align:left;}
+.css_otoscopia_izquierdo_mt_label { }
+.css_otoscopia_izquierdo_mt_line {text-align:left;width:300px;}
+.css_otoscopia_izquierdo_mt_obj {text-align:left;}
+.css_otoscopia_izquierdo_cae_label { }
+.css_otoscopia_izquierdo_cae_line {text-align:left;width:300px;}
+.css_otoscopia_izquierdo_cae_obj {text-align:left;}
+.css_impresion_diagnostica_label { }
+.css_impresion_diagnostica_line {text-align:left;}
+.css_impresion_diagnostica_obj {text-align:left;}
+.css_impresion_diagnostica_i_label { }
+.css_impresion_diagnostica_i_line {text-align:left;}
+.css_impresion_diagnostica_i_obj {text-align:left;}
+.css_texto_diagnostico_label { }
+.css_texto_diagnostico_line {width:300px;}
+.css_texto_diagnostico_obj {width:300px;}
+.css_texto_diagnostico_i_label { }
+.css_texto_diagnostico_i_line { }
+.css_texto_diagnostico_i_obj { }
+.css_conducta_label { }
+.css_conducta_line {width:300px;}
+.css_conducta_obj { }

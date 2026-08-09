@@ -1,0 +1,24 @@
+.css_fecha_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: right;}
+.css_centro_costo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_detalle_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_detalle_grid_line {vertical-align: top;text-align: right;}
+.css_cuenta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cuenta_grid_line {vertical-align: top;text-align: right;}
+.css_vlr_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_vlr_grid_line {text-align: right;}
+.css_vlr_tot_ger {text-align: right;}
+.css_anul_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_anul_grid_line {text-align: right;}
+.css_anul_tot_ger {text-align: right;}
+.css_cod_documento_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cod_documento_grid_line {vertical-align: top;text-align: right;}
+.css_documento_csn_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_documento_csn_grid_line {text-align: center;}
+.css_tirilla_csn_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tirilla_csn_grid_line {text-align: center;}
+.css_anular_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anular_grid_line {text-align: right;}

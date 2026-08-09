@@ -1,0 +1,60 @@
+.css_id_cliente_label { }
+.css_id_cliente_line {text-align:left;}
+.css_id_cliente_obj {text-align:left;width:300px;}
+.css_fecha_ini_label { }
+.css_fecha_ini_line { }
+.css_fecha_ini_obj {width:300px;}
+.css_fecha_fin_label { }
+.css_fecha_fin_line { }
+.css_fecha_fin_obj {width:300px;}
+.css_factura_ini_label { }
+.css_factura_ini_line {text-align:left;}
+.css_factura_ini_obj {text-align:left;width:300px;}
+.css_factura_fin_label { }
+.css_factura_fin_line {text-align:left;}
+.css_factura_fin_obj {text-align:left;width:300px;}
+.css_remision_ini_label { }
+.css_remision_ini_line {text-align:left;}
+.css_remision_ini_obj {text-align:left;width:300px;}
+.css_remision_fin_label { }
+.css_remision_fin_line {text-align:left;}
+.css_remision_fin_obj {text-align:left;width:300px;}
+.css_consulta_min_label { }
+.css_consulta_min_line {text-align:left;}
+.css_consulta_min_obj {text-align:left;}
+.css_consulta_max_label { }
+.css_consulta_max_line {text-align:left;}
+.css_consulta_max_obj {text-align:left;}
+.css_fecha_presentacion_label { }
+.css_fecha_presentacion_line { }
+.css_fecha_presentacion_obj {width:300px;}
+.css_lineas_consultas_label { }
+.css_lineas_consultas_line {text-align:left;}
+.css_lineas_consultas_obj {text-align:left;}
+.css_lineas_usuarios_label { }
+.css_lineas_usuarios_line {text-align:left;}
+.css_lineas_usuarios_obj {text-align:left;}
+.css_lineas_transacciones_label { }
+.css_lineas_transacciones_line {text-align:left;}
+.css_lineas_transacciones_obj {text-align:left;}
+.css_nombre_consultas_label { }
+.css_nombre_consultas_line { }
+.css_nombre_consultas_obj {width:300px;}
+.css_nombre_usuarios_label { }
+.css_nombre_usuarios_line { }
+.css_nombre_usuarios_obj {width:300px;}
+.css_nombre_transacciones_label { }
+.css_nombre_transacciones_line { }
+.css_nombre_transacciones_obj {width:300px;}
+.css_nombre_control_label { }
+.css_nombre_control_line { }
+.css_nombre_control_obj {width:300px;}
+.css_string_facturas_label { }
+.css_string_facturas_line { }
+.css_string_facturas_obj { }
+.css_string_remisiones_label { }
+.css_string_remisiones_line { }
+.css_string_remisiones_obj { }
+.css_string_consultas_label { }
+.css_string_consultas_line { }
+.css_string_consultas_obj { }

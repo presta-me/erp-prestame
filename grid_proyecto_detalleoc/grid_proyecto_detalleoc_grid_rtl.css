@@ -1,0 +1,20 @@
+.css_articulo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_articulo_grid_line {vertical-align: top;text-align: right;}
+.css_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nombre_grid_line {text-align: right;}
+.css_existe_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_existe_grid_line {text-align: center;}
+.css_sol_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_sol_grid_line {vertical-align: top;text-align: right;}
+.css_sol_sub_tot {text-align: right;}
+.css_sol_tot_ger {text-align: right;}
+.css_comprar_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_comprar_grid_line {color:#0066FF;font-weight:bold;vertical-align: top;text-align: right;}
+.css_comprar_sub_tot {text-align: right;}
+.css_comprar_tot_ger {text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {color:#0066FF;font-weight:bold;vertical-align: top;text-align: right;}
+.css_totalpro_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_totalpro_grid_line {color:#0066FF;font-weight:bold;vertical-align: top;text-align: right;}
+.css_totalpro_sub_tot {text-align: right;}
+.css_totalpro_tot_ger {text-align: right;}

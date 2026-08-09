@@ -1,0 +1,30 @@
+.css_fecha_mov_label { }
+.css_fecha_mov_line { }
+.css_fecha_mov_obj { }
+.css_cta_destino_label { }
+.css_cta_destino_line {text-align:left;}
+.css_cta_destino_obj {text-align:left;width:300px;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_fecha_registro_label { }
+.css_fecha_registro_line { }
+.css_fecha_registro_obj { }
+.css_valor_mov_label { }
+.css_valor_mov_line {text-align:left;}
+.css_valor_mov_obj {text-align:left;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_tipo_prod_label { }
+.css_tipo_prod_line {text-align:left;}
+.css_tipo_prod_obj {text-align:left;}
+.css_tarjeta_label { }
+.css_tarjeta_line {text-align:left;}
+.css_tarjeta_obj {text-align:left;width:300px;}
+.css_mensaje_label { }
+.css_mensaje_line {color:#CC0000;font-weight:bold;}
+.css_mensaje_obj { }

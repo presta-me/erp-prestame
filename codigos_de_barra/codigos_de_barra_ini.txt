@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+codigos_de_barra
+NAO
+blank
+codigos_de_barra
+LigMd5

@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+control_reporte_articulos_atributos
+NAO
+contr
+control_reporte_articulos_atributos
+LigMd5

@@ -1,0 +1,27 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_cod_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cod_grid_line {vertical-align: top;text-align: left;}
+.css_cliente_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cliente_grid_line {vertical-align: top;text-align: left;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_descuento_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_descuento_grid_line {vertical-align: top;text-align: right;}
+.css_iva_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_iva_grid_line {vertical-align: top;text-align: right;}
+.css_subtotal_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_subtotal_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_factura_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_factura_grid_line {vertical-align: top;text-align: right;}
+.css_id_t_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_t_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: left;}
+.css_centro_costo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_concept_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_concept_grid_line {vertical-align: top;text-align: right;}
+.css_consultas_grid_line {text-align: center;}

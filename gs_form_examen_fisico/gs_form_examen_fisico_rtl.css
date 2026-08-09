@@ -1,0 +1,381 @@
+.css_id_examenfisico_label { }
+.css_id_examenfisico_line {text-align:left;}
+.css_id_examenfisico_obj {text-align:left;}
+.css_consulta_label { }
+.css_consulta_line {text-align:left;}
+.css_consulta_obj {text-align:left;}
+.css_control_label { }
+.css_control_line {text-align:left;}
+.css_control_obj {text-align:left;}
+.css_sv_presion_diastolica_label {text-align:;}
+.css_sv_presion_diastolica_line {text-align:left;}
+.css_sv_presion_diastolica_obj {text-align:left;}
+.css_sv_presion_sistolica_label {text-align:;}
+.css_sv_presion_sistolica_line {text-align:left;}
+.css_sv_presion_sistolica_obj {text-align:left;}
+.css_sv_frec_respiratoria_label {text-align:;}
+.css_sv_frec_respiratoria_line {text-align:left;}
+.css_sv_frec_respiratoria_obj {text-align:left;}
+.css_sv_frec_cardiaca_label {text-align:;}
+.css_sv_frec_cardiaca_line {text-align:left;}
+.css_sv_frec_cardiaca_obj {text-align:left;}
+.css_sv_temperatura_label { }
+.css_sv_temperatura_line {text-align:left;}
+.css_sv_temperatura_obj {text-align:left;}
+.css_typ_peso_label { }
+.css_typ_peso_line {text-align:left;}
+.css_typ_peso_obj {text-align:left;}
+.css_typ_talla_label { }
+.css_typ_talla_line {text-align:left;}
+.css_typ_talla_obj {text-align:left;}
+.css_typ_imc_label { }
+.css_typ_imc_line {text-align:left;}
+.css_typ_imc_obj {text-align:left;}
+.css_typ_perimetro_abdominal_label { }
+.css_typ_perimetro_abdominal_line {text-align:left;}
+.css_typ_perimetro_abdominal_obj {text-align:left;}
+.css_typ_interpretacion_label { }
+.css_typ_interpretacion_line { }
+.css_typ_interpretacion_obj { }
+.css_typ_lateralidad_dominante_label { }
+.css_typ_lateralidad_dominante_line { }
+.css_typ_lateralidad_dominante_obj { }
+.css_cabeza_cuero_cabelludo_label { }
+.css_cabeza_cuero_cabelludo_line { }
+.css_cabeza_cuero_cabelludo_obj { }
+.css_cabeza_otro_label { }
+.css_cabeza_otro_line { }
+.css_cabeza_otro_obj { }
+.css_ojos_escleras_label { }
+.css_ojos_escleras_line { }
+.css_ojos_escleras_obj { }
+.css_ojos_estrabismo_label { }
+.css_ojos_estrabismo_line { }
+.css_ojos_estrabismo_obj { }
+.css_ojos_hiperemia_label { }
+.css_ojos_hiperemia_line { }
+.css_ojos_hiperemia_obj { }
+.css_ojos_pupilas_label { }
+.css_ojos_pupilas_line { }
+.css_ojos_pupilas_obj { }
+.css_ojos_otro_label { }
+.css_ojos_otro_line { }
+.css_ojos_otro_obj { }
+.css_oidos_exam_externo_label { }
+.css_oidos_exam_externo_line { }
+.css_oidos_exam_externo_obj { }
+.css_oidos_timpanos_label { }
+.css_oidos_timpanos_line { }
+.css_oidos_timpanos_obj { }
+.css_oidos_otro_label { }
+.css_oidos_otro_line { }
+.css_oidos_otro_obj { }
+.css_nariz_tabique_label { }
+.css_nariz_tabique_line { }
+.css_nariz_tabique_obj { }
+.css_nariz_rinorrea_label { }
+.css_nariz_rinorrea_line { }
+.css_nariz_rinorrea_obj { }
+.css_nariz_sangrado_label { }
+.css_nariz_sangrado_line { }
+.css_nariz_sangrado_obj { }
+.css_nariz_otro_label { }
+.css_nariz_otro_line { }
+.css_nariz_otro_obj { }
+.css_boca_mucosa_oral_label { }
+.css_boca_mucosa_oral_line { }
+.css_boca_mucosa_oral_obj { }
+.css_boca_dentadura_label { }
+.css_boca_dentadura_line { }
+.css_boca_dentadura_obj { }
+.css_boca_otro_label { }
+.css_boca_otro_line { }
+.css_boca_otro_obj { }
+.css_cuello_movilidad_label { }
+.css_cuello_movilidad_line { }
+.css_cuello_movilidad_obj { }
+.css_cuello_masas_label { }
+.css_cuello_masas_line { }
+.css_cuello_masas_obj { }
+.css_cuello_adenopatias_label { }
+.css_cuello_adenopatias_line { }
+.css_cuello_adenopatias_obj { }
+.css_cuello_ing_yugular_label { }
+.css_cuello_ing_yugular_line { }
+.css_cuello_ing_yugular_obj { }
+.css_cuello_otro_label { }
+.css_cuello_otro_line { }
+.css_cuello_otro_obj { }
+.css_torax_expansion_label { }
+.css_torax_expansion_line { }
+.css_torax_expansion_obj { }
+.css_torax_ganglios_label { }
+.css_torax_ganglios_line { }
+.css_torax_ganglios_obj { }
+.css_torax_mamas_label { }
+.css_torax_mamas_line { }
+.css_torax_mamas_obj { }
+.css_torax_otro_label { }
+.css_torax_otro_line { }
+.css_torax_otro_obj { }
+.css_cardio_ruidos_label { }
+.css_cardio_ruidos_line {text-align:left;}
+.css_cardio_ruidos_obj {text-align:left;}
+.css_cardio_auscultacion_label { }
+.css_cardio_auscultacion_line {text-align:left;}
+.css_cardio_auscultacion_obj {text-align:left;}
+.css_cardio_otros_label { }
+.css_cardio_otros_line {text-align:left;}
+.css_cardio_otros_obj {text-align:left;}
+.css_abdomen_inspeccion_label { }
+.css_abdomen_inspeccion_line { }
+.css_abdomen_inspeccion_obj { }
+.css_abdomen_palpacion_label { }
+.css_abdomen_palpacion_line { }
+.css_abdomen_palpacion_obj { }
+.css_abdomen_auscultacion_label { }
+.css_abdomen_auscultacion_line { }
+.css_abdomen_auscultacion_obj { }
+.css_abdomen_otros_label { }
+.css_abdomen_otros_line { }
+.css_abdomen_otros_obj { }
+.css_genitales_externos_label { }
+.css_genitales_externos_line { }
+.css_genitales_externos_obj { }
+.css_genitales_tacto_label { }
+.css_genitales_tacto_line { }
+.css_genitales_tacto_obj { }
+.css_genitales_otro_label { }
+.css_genitales_otro_line { }
+.css_genitales_otro_obj { }
+.css_extrem_inspeccion_label { }
+.css_extrem_inspeccion_line { }
+.css_extrem_inspeccion_obj { }
+.css_extrem_deformidad_label { }
+.css_extrem_deformidad_line { }
+.css_extrem_deformidad_obj { }
+.css_extrem_edemas_label { }
+.css_extrem_edemas_line { }
+.css_extrem_edemas_obj { }
+.css_extrem_otros_label { }
+.css_extrem_otros_line { }
+.css_extrem_otros_obj { }
+.css_osteomus_articulaciones_label { }
+.css_osteomus_articulaciones_line { }
+.css_osteomus_articulaciones_obj { }
+.css_osteomus_otro_label { }
+.css_osteomus_otro_line { }
+.css_osteomus_otro_obj { }
+.css_piel_faneras_label { }
+.css_piel_faneras_line { }
+.css_piel_faneras_obj { }
+.css_piel_otro_label { }
+.css_piel_otro_line { }
+.css_piel_otro_obj { }
+.css_neuro_fuerza_label { }
+.css_neuro_fuerza_line { }
+.css_neuro_fuerza_obj { }
+.css_neuro_sensibilidad_label { }
+.css_neuro_sensibilidad_line { }
+.css_neuro_sensibilidad_obj { }
+.css_neuro_otro_label { }
+.css_neuro_otro_line { }
+.css_neuro_otro_obj { }
+.css_columna_alineacion_label { }
+.css_columna_alineacion_line { }
+.css_columna_alineacion_obj { }
+.css_columna_testwells_label { }
+.css_columna_testwells_line { }
+.css_columna_testwells_obj { }
+.css_columna_flex_lateral_label { }
+.css_columna_flex_lateral_line { }
+.css_columna_flex_lateral_obj { }
+.css_columna_rotacion_label { }
+.css_columna_rotacion_line { }
+.css_columna_rotacion_obj { }
+.css_columna_dolor_label { }
+.css_columna_dolor_line { }
+.css_columna_dolor_obj { }
+.css_columna_masas_label { }
+.css_columna_masas_line { }
+.css_columna_masas_obj { }
+.css_columna_otros_label { }
+.css_columna_otros_line { }
+.css_columna_otros_obj { }
+.css_miemsup_finkel_d_label { }
+.css_miemsup_finkel_d_line { }
+.css_miemsup_finkel_d_obj { }
+.css_miemsup_finkel_i_label { }
+.css_miemsup_finkel_i_line { }
+.css_miemsup_finkel_i_obj { }
+.css_miemsup_tinel_d_label { }
+.css_miemsup_tinel_d_line { }
+.css_miemsup_tinel_d_obj { }
+.css_miemsup__tinel_i_label { }
+.css_miemsup__tinel_i_line { }
+.css_miemsup__tinel_i_obj { }
+.css_miemsup_phalen_d_label { }
+.css_miemsup_phalen_d_line { }
+.css_miemsup_phalen_d_obj { }
+.css_miemsup_phalen_i_label { }
+.css_miemsup_phalen_i_line { }
+.css_miemsup_phalen_i_obj { }
+.css_miemsup_pinz_der_label { }
+.css_miemsup_pinz_der_line { }
+.css_miemsup_pinz_der_obj { }
+.css_miemsup_pinz_izq_label { }
+.css_miemsup_pinz_izq_line { }
+.css_miemsup_pinz_izq_obj { }
+.css_miemsup_epicon_d_label { }
+.css_miemsup_epicon_d_line { }
+.css_miemsup_epicon_d_obj { }
+.css_miemsup_epicon_i_label { }
+.css_miemsup_epicon_i_line { }
+.css_miemsup_epicon_i_obj { }
+.css_miemsup_otro_label { }
+.css_miemsup_otro_line { }
+.css_miemsup_otro_obj { }
+.css_mieminf_lassegue_d_label { }
+.css_mieminf_lassegue_d_line { }
+.css_mieminf_lassegue_d_obj { }
+.css_miemsup_lassegue_i_label { }
+.css_miemsup_lassegue_i_line { }
+.css_miemsup_lassegue_i_obj { }
+.css_miemsup_pulsos_per_label { }
+.css_miemsup_pulsos_per_line { }
+.css_miemsup_pulsos_per_obj { }
+.css_miemsup_otros_label { }
+.css_miemsup_otros_line { }
+.css_miemsup_otros_obj { }
+.css_postura_simetria_homb_label { }
+.css_postura_simetria_homb_line { }
+.css_postura_simetria_homb_obj { }
+.css_postura_simetria_cadera_label { }
+.css_postura_simetria_cadera_line { }
+.css_postura_simetria_cadera_obj { }
+.css_postura_otros_label { }
+.css_postura_otros_line { }
+.css_postura_otros_obj { }
+.css_otros_hallazgos_label { }
+.css_otros_hallazgos_line { }
+.css_otros_hallazgos_obj { }
+.css_alturas_romberg_label { }
+.css_alturas_romberg_line {text-align:left;}
+.css_alturas_romberg_obj {text-align:left;}
+.css_alturas_dedonariz_label { }
+.css_alturas_dedonariz_line {text-align:left;}
+.css_alturas_dedonariz_obj {text-align:left;}
+.css_alturas_marchaciegas_label { }
+.css_alturas_marchaciegas_line {text-align:left;}
+.css_alturas_marchaciegas_obj {text-align:left;}
+.css_alturas_escalones_label { }
+.css_alturas_escalones_line {text-align:left;}
+.css_alturas_escalones_obj {text-align:left;}
+.css_alturas_observaciones_label { }
+.css_alturas_observaciones_line { }
+.css_alturas_observaciones_obj { }
+.css_postura_abdomen_label { }
+.css_postura_abdomen_line { }
+.css_postura_abdomen_obj { }
+.css_postura_cabeza_label { }
+.css_postura_cabeza_line { }
+.css_postura_cabeza_obj { }
+.css_postura_hombros_label { }
+.css_postura_hombros_line { }
+.css_postura_hombros_obj { }
+.css_postura_miembrosinf_label { }
+.css_postura_miembrosinf_line { }
+.css_postura_miembrosinf_obj { }
+.css_postura_miembrossup_label { }
+.css_postura_miembrossup_line { }
+.css_postura_miembrossup_obj { }
+.css_postura_pelvis_label { }
+.css_postura_pelvis_line { }
+.css_postura_pelvis_obj { }
+.css_postura_tronco_label { }
+.css_postura_tronco_line { }
+.css_postura_tronco_obj { }
+.css_columna_cifosis_dorsal_label { }
+.css_columna_cifosis_dorsal_line { }
+.css_columna_cifosis_dorsal_obj { }
+.css_columna_espalda_plana_label { }
+.css_columna_espalda_plana_line { }
+.css_columna_espalda_plana_obj { }
+.css_columna_lordosis_cervical_label { }
+.css_columna_lordosis_cervical_line { }
+.css_columna_lordosis_cervical_obj { }
+.css_columna_lordosis_lumbar_label { }
+.css_columna_lordosis_lumbar_line { }
+.css_columna_lordosis_lumbar_obj { }
+.css_columna_rectificacion_label { }
+.css_columna_rectificacion_line { }
+.css_columna_rectificacion_obj { }
+.css_columna_rotoescoliosis_label { }
+.css_columna_rotoescoliosis_line { }
+.css_columna_rotoescoliosis_obj { }
+.css_columna_prueba_schrober_label { }
+.css_columna_prueba_schrober_line { }
+.css_columna_prueba_schrober_obj { }
+.css_arcos_codo_ext_180_label { }
+.css_arcos_codo_ext_180_line { }
+.css_arcos_codo_ext_180_obj { }
+.css_arcos_codo_flex_145_label { }
+.css_arcos_codo_flex_145_line { }
+.css_arcos_codo_flex_145_obj { }
+.css_arcos_codo_prona_90_label { }
+.css_arcos_codo_prona_90_line { }
+.css_arcos_codo_prona_90_obj { }
+.css_arcos_codo_supina_90_label { }
+.css_arcos_codo_supina_90_line { }
+.css_arcos_codo_supina_90_obj { }
+.css_arcos_cuello_cervical_ext30_label { }
+.css_arcos_cuello_cervical_ext30_line { }
+.css_arcos_cuello_cervical_ext30_obj { }
+.css_arcos_cuello_cervical_inc30_label { }
+.css_arcos_cuello_cervical_inc30_line { }
+.css_arcos_cuello_cervical_inc30_obj { }
+.css_arcos_cuello_cervical_rot30_label { }
+.css_arcos_cuello_cervical_rot30_line { }
+.css_arcos_cuello_cervical_rot30_obj { }
+.css_arcos_dedos_mano_abduc_20_label { }
+.css_arcos_dedos_mano_abduc_20_line { }
+.css_arcos_dedos_mano_abduc_20_obj { }
+.css_arcos_dedos_mano_ext40_label { }
+.css_arcos_dedos_mano_ext40_line { }
+.css_arcos_dedos_mano_ext40_obj { }
+.css_arcos_dedos_mano_flex90_label { }
+.css_arcos_dedos_mano_flex90_line { }
+.css_arcos_dedos_mano_flex90_obj { }
+.css_arcos_hombro_abdu_180_label { }
+.css_arcos_hombro_abdu_180_line { }
+.css_arcos_hombro_abdu_180_obj { }
+.css_arcos_hombro_abdu_3045_label { }
+.css_arcos_hombro_abdu_3045_line { }
+.css_arcos_hombro_abdu_3045_obj { }
+.css_arcos_hombro_circundiccion360_label { }
+.css_arcos_hombro_circundiccion360_line { }
+.css_arcos_hombro_circundiccion360_obj { }
+.css_arcos_hombro_ext30_label { }
+.css_arcos_hombro_ext30_line { }
+.css_arcos_hombro_ext30_obj { }
+.css_arcos_hombro_flex180_label { }
+.css_arcos_hombro_flex180_line { }
+.css_arcos_hombro_flex180_obj { }
+.css_arcos_hombro_rota_ext90_label { }
+.css_arcos_hombro_rota_ext90_line { }
+.css_arcos_hombro_rota_ext90_obj { }
+.css_arcos_hombro_rota_int90_label { }
+.css_arcos_hombro_rota_int90_line { }
+.css_arcos_hombro_rota_int90_obj { }
+.css_arcos_muneca_desv_ext45_label { }
+.css_arcos_muneca_desv_ext45_line { }
+.css_arcos_muneca_desv_ext45_obj { }
+.css_arcos_muneca_desv_int15_label { }
+.css_arcos_muneca_desv_int15_line { }
+.css_arcos_muneca_desv_int15_obj { }
+.css_arcos_muneca_flex_dors_80_label { }
+.css_arcos_muneca_flex_dors_80_line { }
+.css_arcos_muneca_flex_dors_80_obj { }
+.css_arcos_muneca_flex_pal_85_label { }
+.css_arcos_muneca_flex_pal_85_line { }
+.css_arcos_muneca_flex_pal_85_obj { }

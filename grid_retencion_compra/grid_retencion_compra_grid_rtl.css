@@ -1,0 +1,38 @@
+.css_subcentro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_fechacausacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fechacausacion_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_facturap_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_facturap_grid_line {vertical-align: top;text-align: center;}
+.css_factura_proveedor_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_factura_proveedor_grid_line {vertical-align: top;text-align: right;}
+.css_serial_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_serial_grid_line {vertical-align: top;text-align: right;}
+.css_nom_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nom_grid_line {vertical-align: top;text-align: right;}
+.css_base_calculo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_base_calculo_grid_line {vertical-align: top;text-align: right;}
+.css_base_calculo_tot_ger {text-align: right;}
+.css_iva_0_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_iva_0_grid_line {vertical-align: top;text-align: right;}
+.css_iva_0_tot_ger {text-align: right;}
+.css_iva_5_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_iva_5_grid_line {vertical-align: top;text-align: right;}
+.css_iva_5_tot_ger {text-align: right;}
+.css_iva_19_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_iva_19_grid_line {vertical-align: top;text-align: right;}
+.css_iva_19_tot_ger {text-align: right;}
+.css_reteiva_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_reteiva_grid_line {vertical-align: top;text-align: right;}
+.css_reteiva_tot_ger {text-align: right;}
+.css_reteica_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_reteica_grid_line {vertical-align: top;text-align: right;}
+.css_reteica_tot_ger {text-align: right;}
+.css_retefuente_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_retefuente_grid_line {vertical-align: top;text-align: right;}
+.css_retefuente_tot_ger {text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_total_tot_ger {text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

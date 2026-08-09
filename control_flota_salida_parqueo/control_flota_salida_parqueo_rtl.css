@@ -1,0 +1,57 @@
+.css_cod_label {font-size:20px;font-weight:bold;}
+.css_cod_line {font-size:26px;font-weight:bold;width:358px;}
+.css_cod_obj {font-size:26px;font-weight:bold;width:358px;}
+.css_placa_label {font-size:20px;font-weight:bold;}
+.css_placa_line {font-size:48px;color:#3366FF;font-weight:bold;width:389px;}
+.css_placa_obj {font-size:48px;color:#3366FF;font-weight:bold;width:389px;height:32px;}
+.css_ingreso_label {font-size:20px;font-weight:bold;}
+.css_ingreso_line {width:389px;}
+.css_ingreso_obj {font-size:30px;color:#FF3333;background-color:#CCFFFF;font-weight:bold;width:389px;}
+.css_salida_label {font-size:20px;font-weight:bold;}
+.css_salida_line {width:389px;}
+.css_salida_obj {font-size:30px;color:#FF3333;background-color:#CCFFFF;font-weight:bold;width:389px;}
+.css_tiempo_tra_label {font-size:20px;font-weight:bold;}
+.css_tiempo_tra_line {font-size:26px;color:#CC3366;font-weight:bold;}
+.css_tiempo_tra_obj {font-size:26px;color:#CC3366;font-weight:bold;width:200px;}
+.css_monto_label {font-size:20px;font-weight:bold;}
+.css_monto_line {font-size:26px;}
+.css_monto_obj {font-size:26px;text-align:right;width:200px;}
+.css_dscto_label {font-size:20px;font-weight:bold;}
+.css_dscto_line {font-size:26px;vertical-align:top;width:200px;}
+.css_dscto_obj {font-size:26px;text-align:right;width:200px;}
+.css_iva_label {font-size:20px;font-weight:bold;}
+.css_iva_line {font-size:26px;}
+.css_iva_obj {font-size:26px;text-align:right;width:200px;}
+.css_total_label {font-size:20px;font-weight:bold;}
+.css_total_line { }
+.css_total_obj {font-size:36px;font-weight:bold;text-align:right;width:200px;height:32px;}
+.css_v_pagado_label {font-size:20px;font-weight:bold;}
+.css_v_pagado_line {font-size:26px;width:200px;}
+.css_v_pagado_obj {font-size:26px;text-align:right;width:200px;}
+.css_v_cambio_label {font-size:20px;font-weight:bold;}
+.css_v_cambio_line {font-size:26px;width:200px;}
+.css_v_cambio_obj {font-size:26px;text-align:right;width:200px;}
+.css_referencia_anter_label { }
+.css_referencia_anter_line { }
+.css_referencia_anter_obj { }
+.css_iva_porcentaje_label { }
+.css_iva_porcentaje_line { }
+.css_iva_porcentaje_obj {text-align:right;}
+.css_cantidad_label { }
+.css_cantidad_line { }
+.css_cantidad_obj {text-align:right;}
+.css_max_dscto_label { }
+.css_max_dscto_line { }
+.css_max_dscto_obj {text-align:right;}
+.css_tipo_tarifa_label {font-size:20px;font-weight:bold;}
+.css_tipo_tarifa_line {font-size:26px;width:220px;}
+.css_tipo_tarifa_obj {font-size:26px;width:220px;}
+.css_tipo_vehiculo_label { }
+.css_tipo_vehiculo_line { }
+.css_tipo_vehiculo_obj {text-align:right;}
+.css_cliente_label {font-size:20px;font-weight:bold;}
+.css_cliente_line {font-size:26px;text-align:left;width:300px;}
+.css_cliente_obj {font-size:26px;text-align:left;width:300px;}
+.css_resolucion_venta_label {font-size:20px;font-weight:bold;}
+.css_resolucion_venta_line {font-size:26px;width:409px;}
+.css_resolucion_venta_obj {font-size:26px;text-align:right;width:409px;}

@@ -1,0 +1,180 @@
+.css_id_empleado_label { }
+.css_id_empleado_line {text-align:left;}
+.css_id_empleado_obj {text-align:left;}
+.css_primer_nombre_label { }
+.css_primer_nombre_line { }
+.css_primer_nombre_obj { }
+.css_segundo_nombre_label { }
+.css_segundo_nombre_line { }
+.css_segundo_nombre_obj { }
+.css_primer_apellido_label { }
+.css_primer_apellido_line { }
+.css_primer_apellido_obj { }
+.css_segundo_apellido_label { }
+.css_segundo_apellido_line { }
+.css_segundo_apellido_obj { }
+.css_sexo_label { }
+.css_sexo_line { }
+.css_sexo_obj { }
+.css_direccion_label { }
+.css_direccion_line { }
+.css_direccion_obj { }
+.css_estadociv_label { }
+.css_estadociv_line { }
+.css_estadociv_obj { }
+.css_fnacimiento_label { }
+.css_fnacimiento_line { }
+.css_fnacimiento_obj { }
+.css_telefono_label { }
+.css_telefono_line { }
+.css_telefono_obj { }
+.css_celular_label { }
+.css_celular_line { }
+.css_celular_obj { }
+.css_mail_label { }
+.css_mail_line { }
+.css_mail_obj { }
+.css_cargo_label { }
+.css_cargo_line { }
+.css_cargo_obj { }
+.css_salario_label { }
+.css_salario_line { }
+.css_salario_obj {text-align:right;}
+.css_fecha_ing_label { }
+.css_fecha_ing_line { }
+.css_fecha_ing_obj { }
+.css_fechafin_label { }
+.css_fechafin_line { }
+.css_fechafin_obj { }
+.css_lugarnac_label { }
+.css_lugarnac_line { }
+.css_lugarnac_obj { }
+.css_tipocont_label { }
+.css_tipocont_line { }
+.css_tipocont_obj { }
+.css_ccost_label { }
+.css_ccost_line { }
+.css_ccost_obj { }
+.css_eps_label { }
+.css_eps_line { }
+.css_eps_obj { }
+.css_fechaeps_label { }
+.css_fechaeps_line { }
+.css_fechaeps_obj { }
+.css_arl_label { }
+.css_arl_line { }
+.css_arl_obj { }
+.css_fechaarl_label { }
+.css_fechaarl_line { }
+.css_fechaarl_obj { }
+.css_fpen_label { }
+.css_fpen_line { }
+.css_fpen_obj { }
+.css_fechapen_label { }
+.css_fechapen_line { }
+.css_fechapen_obj { }
+.css_caja_label { }
+.css_caja_line { }
+.css_caja_obj { }
+.css_fechacaja_label { }
+.css_fechacaja_line { }
+.css_fechacaja_obj { }
+.css_riesgo_label { }
+.css_riesgo_line { }
+.css_riesgo_obj { }
+.css_activo_label { }
+.css_activo_line { }
+.css_activo_obj { }
+.css_formapago_label { }
+.css_formapago_line { }
+.css_formapago_obj { }
+.css_estrato_label { }
+.css_estrato_line {text-align:left;}
+.css_estrato_obj {text-align:left;}
+.css_escolaridad_label { }
+.css_escolaridad_line { }
+.css_escolaridad_obj { }
+.css_tipo_sangre_label { }
+.css_tipo_sangre_line { }
+.css_tipo_sangre_obj { }
+.css_motivoret_label { }
+.css_motivoret_line { }
+.css_motivoret_obj { }
+.css_foto_label { }
+.css_foto_line {text-align:left;}
+.css_foto_obj {text-align:left;}
+.css_banco_label { }
+.css_banco_line { }
+.css_banco_obj { }
+.css_ncuenta_label { }
+.css_ncuenta_line { }
+.css_ncuenta_obj { }
+.css_tipocuenta_label { }
+.css_tipocuenta_line { }
+.css_tipocuenta_obj { }
+.css_nrocarnet_label { }
+.css_nrocarnet_line { }
+.css_nrocarnet_obj { }
+.css_fexpcarnet_label { }
+.css_fexpcarnet_line { }
+.css_fexpcarnet_obj { }
+.css_fvencecarnet_label { }
+.css_fvencecarnet_line { }
+.css_fvencecarnet_obj { }
+.css_profesion_label { }
+.css_profesion_line { }
+.css_profesion_obj { }
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_empresa_label { }
+.css_empresa_line { }
+.css_empresa_obj { }
+.css_fondocesan_label { }
+.css_fondocesan_line { }
+.css_fondocesan_obj { }
+.css_fechafondocesa_label { }
+.css_fechafondocesa_line { }
+.css_fechafondocesa_obj { }
+.css_identificatipo_label { }
+.css_identificatipo_line { }
+.css_identificatipo_obj { }
+.css_rh_label { }
+.css_rh_line { }
+.css_rh_obj { }
+.css_casa_propia_label { }
+.css_casa_propia_line {text-align:left;}
+.css_casa_propia_obj {text-align:left;}
+.css_pratica_deporte_label { }
+.css_pratica_deporte_line {text-align:left;}
+.css_pratica_deporte_obj {text-align:left;}
+.css_cual_deporte_label { }
+.css_cual_deporte_line { }
+.css_cual_deporte_obj { }
+.css_alergico_label { }
+.css_alergico_line {text-align:left;}
+.css_alergico_obj {text-align:left;}
+.css_nombre_alergia_label { }
+.css_nombre_alergia_line { }
+.css_nombre_alergia_obj { }
+.css_personas_acargo_label { }
+.css_personas_acargo_line {text-align:left;}
+.css_personas_acargo_obj {text-align:left;}
+.css_num_hijos_label { }
+.css_num_hijos_line {text-align:left;}
+.css_num_hijos_obj {text-align:left;}
+.css_firma_digital_label { }
+.css_firma_digital_line { }
+.css_firma_digital_obj { }
+.css_tipo_parametro_label { }
+.css_tipo_parametro_line {text-align:left;}
+.css_tipo_parametro_obj {text-align:left;}
+.css_immediate_boss_label { }
+.css_immediate_boss_line {text-align:left;}
+.css_immediate_boss_obj {text-align:left;}
+.css_cap_label { }
+.css_cap_line { }
+.css_cap_obj { }
+.css_presentacion_label { }
+.css_presentacion_line {font-family:Arial, sans-serif;font-size:28px;font-weight:bold;text-align:left;}
+.css_presentacion_obj { }

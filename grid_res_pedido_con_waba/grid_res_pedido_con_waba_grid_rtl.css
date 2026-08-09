@@ -1,0 +1,26 @@
+.css_idpedido_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_idpedido_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_creacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_creacion_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_factura_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_factura_grid_line {text-align: right;}
+.css_tiempo_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tiempo_grid_line {text-align: center;}
+.css_localizador_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_localizador_grid_line {vertical-align: top;text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_centrocosto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_centrocosto_grid_line {vertical-align: top;text-align: right;}
+.css_factura_id_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_factura_id_grid_line {font-weight:bold;vertical-align: top;text-align: center;}
+.css_cod_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_cod_grid_line {vertical-align: top;text-align: center;}
+.css_idmesa_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_idmesa_grid_line {vertical-align: top;text-align: center;}
+.css_turno_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_turno_grid_line {vertical-align: top;text-align: right;}
+.css_idcliente_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_idcliente_grid_line {vertical-align: top;text-align: right;}
+.css_idempleado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_idempleado_grid_line {vertical-align: top;text-align: right;}

@@ -1,0 +1,186 @@
+.css_cliente_id_label { }
+.css_cliente_id_line {text-align:left;}
+.css_cliente_id_obj {text-align:left;width:300px;}
+.css_client_factura_id_label { }
+.css_client_factura_id_line {text-align:left;}
+.css_client_factura_id_obj {text-align:left;width:320px;}
+.css_ciudad_origen_id_label { }
+.css_ciudad_origen_id_line {text-align:left;}
+.css_ciudad_origen_id_obj {text-align:left;width:320px;}
+.css_ciudad_destino_id_label { }
+.css_ciudad_destino_id_line {text-align:left;}
+.css_ciudad_destino_id_obj {text-align:left;width:320px;}
+.css_pais_origen_id_label { }
+.css_pais_origen_id_line {text-align:left;}
+.css_pais_origen_id_obj {text-align:left;width:320px;}
+.css_pais_destino_id_label { }
+.css_pais_destino_id_line {text-align:left;}
+.css_pais_destino_id_obj {text-align:left;width:320px;}
+.css_proposito_viaje_label { }
+.css_proposito_viaje_line {text-align:left;}
+.css_proposito_viaje_obj {text-align:left;width:320px;}
+.css_cant_maletas_label { }
+.css_cant_maletas_line {text-align:left;}
+.css_cant_maletas_obj {text-align:left;width:300px;}
+.css_placa_veh_label { }
+.css_placa_veh_line { }
+.css_placa_veh_obj {width:300px;}
+.css_reserva_id_label { }
+.css_reserva_id_line { }
+.css_reserva_id_obj {width:300px;}
+.css_cant_noches_label { }
+.css_cant_noches_line {text-align:left;}
+.css_cant_noches_obj {text-align:left;width:300px;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_ch_seguro_hotel_label {font-size:13px;color:#000000;font-weight:bold;}
+.css_ch_seguro_hotel_line {text-align:left;}
+.css_ch_seguro_hotel_obj {text-align:left;width:300px;}
+.css_cant_adultos_label { }
+.css_cant_adultos_line {text-align:left;}
+.css_cant_adultos_obj {text-align:left;width:300px;}
+.css_cant_ninnos_label { }
+.css_cant_ninnos_line {text-align:left;}
+.css_cant_ninnos_obj {text-align:left;width:300px;}
+.css_tiene_grupo_label {font-size:13px;color:#000000;font-weight:bold;}
+.css_tiene_grupo_line {text-align:left;}
+.css_tiene_grupo_obj {text-align:left;width:300px;}
+.css_serial_label {font-size:24px;color:#0000FF;font-weight:bold;}
+.css_serial_line {font-size:24px;color:#0000FF;font-weight:bold;text-align:left;}
+.css_serial_obj {text-align:left;}
+.css_salida_mismo_dia_label {font-size:13px;color:#000000;font-weight:bold;}
+.css_salida_mismo_dia_line {text-align:left;}
+.css_salida_mismo_dia_obj {text-align:left;}
+.css_accion_habit_label {font-weight:bold;}
+.css_accion_habit_line { }
+.css_accion_habit_obj { }
+.css_anticipos_dt_label { }
+.css_anticipos_dt_line { }
+.css_anticipos_dt_obj { }
+.css_boton_dividir_habit_label { }
+.css_boton_dividir_habit_line { }
+.css_boton_dividir_habit_obj { }
+.css_boton_insertar_anticipo_label { }
+.css_boton_insertar_anticipo_line { }
+.css_boton_insertar_anticipo_obj { }
+.css_boton_insertar_cons_label { }
+.css_boton_insertar_cons_line { }
+.css_boton_insertar_cons_obj { }
+.css_boton_insertar_habit_label { }
+.css_boton_insertar_habit_line { }
+.css_boton_insertar_habit_obj {width:300px;}
+.css_ch_habitacion_id_label { }
+.css_ch_habitacion_id_line { }
+.css_ch_habitacion_id_obj {width:320px;}
+.css_ch_persona_adicional_label { }
+.css_ch_persona_adicional_line { }
+.css_ch_persona_adicional_obj {width:250px;}
+.css_ch_tarifa_habitacion_label { }
+.css_ch_tarifa_habitacion_line { }
+.css_ch_tarifa_habitacion_obj {width:320px;}
+.css_cl_direccion_label { }
+.css_cl_direccion_line { }
+.css_cl_direccion_obj {width:300px;}
+.css_cl_email_label { }
+.css_cl_email_line { }
+.css_cl_email_obj {width:300px;}
+.css_cl_nombre_label { }
+.css_cl_nombre_line { }
+.css_cl_nombre_obj {width:300px;}
+.css_cl_telefono_label { }
+.css_cl_telefono_line { }
+.css_cl_telefono_obj {width:300px;}
+.css_cliente_factura_label {font-size:14px;font-weight:bold;}
+.css_cliente_factura_line {font-size:16px;font-weight:bold;}
+.css_cliente_factura_obj {width:500px;}
+.css_cons_articulo_label { }
+.css_cons_articulo_line { }
+.css_cons_articulo_obj {width:250px;}
+.css_cons_cantidad_label { }
+.css_cons_cantidad_line { }
+.css_cons_cantidad_obj {width:70px;}
+.css_cons_habitacion_label { }
+.css_cons_habitacion_line { }
+.css_cons_habitacion_obj {width:250px;}
+.css_cons_serv_label { }
+.css_cons_serv_line { }
+.css_cons_serv_obj {width:300px;}
+.css_consu_fecha_label { }
+.css_consu_fecha_line { }
+.css_consu_fecha_obj {width:70px;}
+.css_cta_banco_label { }
+.css_cta_banco_line { }
+.css_cta_banco_obj {text-align:left;width:200px;}
+.css_dt_acompannantes_label { }
+.css_dt_acompannantes_line { }
+.css_dt_acompannantes_obj { }
+.css_dt_consumos_label { }
+.css_dt_consumos_line { }
+.css_dt_consumos_obj { }
+.css_dt_habit_label { }
+.css_dt_habit_line { }
+.css_dt_habit_obj { }
+.css_dt_objetos_valor_label { }
+.css_dt_objetos_valor_line { }
+.css_dt_objetos_valor_obj { }
+.css_fec_ing_label { }
+.css_fec_ing_line { }
+.css_fec_ing_obj { }
+.css_fechas_horas_label { }
+.css_fechas_horas_line { }
+.css_fechas_horas_obj {width:300px;}
+.css_habit_dividir_label { }
+.css_habit_dividir_line { }
+.css_habit_dividir_obj { }
+.css_habit_principal_label { }
+.css_habit_principal_line { }
+.css_habit_principal_obj {width:300px;}
+.css_habitaciones_label { }
+.css_habitaciones_line { }
+.css_habitaciones_obj {width:300px;}
+.css_medio_bco_label { }
+.css_medio_bco_line { }
+.css_medio_bco_obj {width:150px;}
+.css_medio_ope_label { }
+.css_medio_ope_line { }
+.css_medio_ope_obj { }
+.css_mix_efec_label { }
+.css_mix_efec_line { }
+.css_mix_efec_obj {width:150px;}
+.css_noche_cantidad_label { }
+.css_noche_cantidad_line { }
+.css_noche_cantidad_obj {text-align:right;}
+.css_recibo_label { }
+.css_recibo_line { }
+.css_recibo_obj {width:280px;}
+.css_restaurante_id_label { }
+.css_restaurante_id_line { }
+.css_restaurante_id_obj { }
+.css_tarifa_persona_adic_label { }
+.css_tarifa_persona_adic_line { }
+.css_tarifa_persona_adic_obj {width:250px;}
+.css_tipo_ingreso_label { }
+.css_tipo_ingreso_line { }
+.css_tipo_ingreso_obj { }
+.css_total_anticipos_label { }
+.css_total_anticipos_line {font-size:18px;color:#000000;font-weight:bold;text-align:right;}
+.css_total_anticipos_obj { }
+.css_total_consumo_label { }
+.css_total_consumo_line {font-size:18px;color:#000000;font-weight:bold;text-align:right;}
+.css_total_consumo_obj { }
+.css_total_consumo_facturado_label { }
+.css_total_consumo_facturado_line {font-size:18px;color:#339966;font-weight:bold;text-align:right;}
+.css_total_consumo_facturado_obj { }
+.css_total_consumo_pendiente_label { }
+.css_total_consumo_pendiente_line {font-size:18px;font-weight:bold;text-align:right;}
+.css_total_consumo_pendiente_obj { }
+.css_total_restaurante_label { }
+.css_total_restaurante_line {font-size:18px;color:#000000;font-weight:bold;text-align:right;}
+.css_total_restaurante_obj { }
+.css_totales_dt_label { }
+.css_totales_dt_line { }
+.css_totales_dt_obj { }
+.css_valor_anti_label { }
+.css_valor_anti_line { }
+.css_valor_anti_obj {text-align:right;}

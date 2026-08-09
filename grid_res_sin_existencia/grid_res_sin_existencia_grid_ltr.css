@@ -1,0 +1,22 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_producto_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_producto_grid_line {vertical-align: top;text-align: left;}
+.css_items_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_items_grid_line {vertical-align: top;text-align: left;}
+.css_cant_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cant_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_tipo1_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo1_grid_line {vertical-align: top;text-align: left;}
+.css_cod_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cod_grid_line {vertical-align: top;text-align: left;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: left;}
+.css_ticket_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_ticket_grid_line {text-align: left;}
+.css_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

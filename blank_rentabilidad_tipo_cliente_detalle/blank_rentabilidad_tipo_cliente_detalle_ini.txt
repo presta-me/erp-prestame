@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+blank_rentabilidad_tipo_cliente_detalle
+NAO
+blank
+blank_rentabilidad_tipo_cliente_detalle
+LigMd5

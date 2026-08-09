@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+control_gen_codigo_barras
+NAO
+contr
+control_gen_codigo_barras
+LigMd5

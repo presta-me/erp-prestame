@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+generar_cod_bar_utilidad
+SIM
+cons
+generar_cod_bar_utilidad
+LigMd5

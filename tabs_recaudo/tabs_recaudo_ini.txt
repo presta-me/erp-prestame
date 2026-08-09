@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+tabs_recaudo
+SIM
+
+tabs_recaudo
+LigMd5

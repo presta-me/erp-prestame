@@ -1,0 +1,36 @@
+.css_fecha_asiento_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_asiento_grid_line {vertical-align: top;text-align: center;}
+.css_cuenta_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_cuenta_grid_line {vertical-align: top;text-align: right;}
+.css_desc_cuenta_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_desc_cuenta_grid_line {text-align: left;}
+.css_observacion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: left;}
+.css_debito_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_debito_grid_line {vertical-align: top;text-align: right;}
+.css_debito_tot_ger {text-align: right;}
+.css_credito_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_credito_grid_line {vertical-align: top;text-align: right;}
+.css_credito_tot_ger {text-align: right;}
+.css_tercero_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_tercero_grid_line {vertical-align: top;text-align: left;}
+.css_identifica_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_identifica_grid_line {text-align: center;}
+.css_centro_costo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: left;}
+.css_subcentro_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: left;}
+.css_tipo_movimiento_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_tipo_movimiento_grid_line {vertical-align: top;text-align: left;}
+.css_consecutivo_tipo_mov_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_consecutivo_tipo_mov_grid_line {vertical-align: top;text-align: left;}
+.css_fuente_contable_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_fuente_contable_grid_line {vertical-align: top;text-align: left;}
+.css_tipo_puc_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_tipo_puc_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: left;}
+.css_anulacion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_anulacion_grid_line {vertical-align: top;text-align: right;}
+.css_idasiento_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_idasiento_grid_line {vertical-align: top;text-align: right;}

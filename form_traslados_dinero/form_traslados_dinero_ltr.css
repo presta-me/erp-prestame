@@ -1,0 +1,57 @@
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:383px;}
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line {text-align:left;width:383px;}
+.css_mov_dinamico_obj {text-align:left;width:383px;}
+.css_cuenta_origen_label { }
+.css_cuenta_origen_line {text-align:left;width:383px;}
+.css_cuenta_origen_obj {text-align:left;width:383px;}
+.css_prefijo_label { }
+.css_prefijo_line {text-align:left;}
+.css_prefijo_obj {text-align:left;}
+.css_valor_label { }
+.css_valor_line {text-align:left;}
+.css_valor_obj {text-align:left;}
+.css_cuenta_destino_label { }
+.css_cuenta_destino_line {text-align:left;width:383px;}
+.css_cuenta_destino_obj {text-align:left;width:383px;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_fecha_mov_label { }
+.css_fecha_mov_line { }
+.css_fecha_mov_obj { }
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line {width:383px;}
+.css_tipo_cuenta_obj {width:383px;}
+.css_documento_label { }
+.css_documento_line { }
+.css_documento_obj { }
+.css_numero_cheque_label { }
+.css_numero_cheque_line {text-align:left;}
+.css_numero_cheque_obj {text-align:left;}
+.css_tipo_tras_label { }
+.css_tipo_tras_line {text-align:left;}
+.css_tipo_tras_obj {text-align:left;}
+.css_gmf_label {text-align:right;width:95px;}
+.css_gmf_line {text-align:left;}
+.css_gmf_obj {text-align:left;}
+.css_tipo_destino_label { }
+.css_tipo_destino_line {text-align:left;}
+.css_tipo_destino_obj {text-align:left;}
+.css_caja_destino_label { }
+.css_caja_destino_line {text-align:left;}
+.css_caja_destino_obj {text-align:left;}
+.css_saldo_label {font-size:18px;color:#0000FF;font-weight:bold;}
+.css_saldo_line {font-size:16px;color:#33CC00;font-weight:bold;}
+.css_saldo_obj { }

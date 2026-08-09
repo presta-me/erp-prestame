@@ -1,0 +1,267 @@
+.css_id_label { }
+.css_id_line {text-align:left;}
+.css_id_obj {text-align:left;}
+.css_ccostos_label { }
+.css_ccostos_line {text-align:left;}
+.css_ccostos_obj {text-align:left;}
+.css_pedido_label { }
+.css_pedido_line { }
+.css_pedido_obj { }
+.css_fecha_limite_label { }
+.css_fecha_limite_line {width:250px;}
+.css_fecha_limite_obj {background-color:#DFDFDF;width:200px;}
+.css_proveedorid_label { }
+.css_proveedorid_line { }
+.css_proveedorid_obj { }
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_total_label {font-size:16px;font-weight:bold;}
+.css_total_line {font-size:16px;color:#1d6520;font-weight:bold;width:150px;}
+.css_total_obj {text-align:left;}
+.css_letras_label { }
+.css_letras_line {font-size:14px;font-weight:bold;}
+.css_letras_obj { }
+.css_estado_label { }
+.css_estado_line { }
+.css_estado_obj { }
+.css_descuento_label {font-weight:bold;}
+.css_descuento_line { }
+.css_descuento_obj {text-align:right;}
+.css_iva_label {font-weight:bold;}
+.css_iva_line {text-align:left;}
+.css_iva_obj {text-align:left;}
+.css_factura_proveedor_label { }
+.css_factura_proveedor_line { }
+.css_factura_proveedor_obj { }
+.css_flete_label { }
+.css_flete_line {text-align:left;}
+.css_flete_obj {text-align:left;}
+.css_ivaflete_label { }
+.css_ivaflete_line {text-align:left;}
+.css_ivaflete_obj {text-align:left;}
+.css_seguro_label { }
+.css_seguro_line {text-align:left;}
+.css_seguro_obj {text-align:left;}
+.css_ivaseguro_label { }
+.css_ivaseguro_line {text-align:left;}
+.css_ivaseguro_obj {text-align:left;}
+.css_reteiva_label {font-weight:bold;}
+.css_reteiva_line {text-align:left;}
+.css_reteiva_obj {text-align:left;}
+.css_reteica_label {font-weight:bold;}
+.css_reteica_line {text-align:left;}
+.css_reteica_obj {text-align:left;}
+.css_retefuente_label {font-weight:bold;}
+.css_retefuente_line {text-align:left;}
+.css_retefuente_obj {text-align:left;}
+.css_identificaoc_label { }
+.css_identificaoc_line {text-align:left;}
+.css_identificaoc_obj {text-align:left;}
+.css_fechacausacion_label { }
+.css_fechacausacion_line { }
+.css_fechacausacion_obj {background-color:#DFDFDF;width:141px;}
+.css_usuariocausacion_label { }
+.css_usuariocausacion_line { }
+.css_usuariocausacion_obj { }
+.css_ofsolicita_label { }
+.css_ofsolicita_line {text-align:left;}
+.css_ofsolicita_obj {text-align:left;}
+.css_fecha_facturap_label { }
+.css_fecha_facturap_line { }
+.css_fecha_facturap_obj {width:200px;}
+.css_cuenta_label { }
+.css_cuenta_line { }
+.css_cuenta_obj {text-align:left;width:292px;}
+.css_state_label { }
+.css_state_line {text-align:left;}
+.css_state_obj {text-align:left;}
+.css_dpp_label { }
+.css_dpp_line {text-align:left;}
+.css_dpp_obj {text-align:left;}
+.css_dscto_condicionado_label {font-weight:bold;}
+.css_dscto_condicionado_line {text-align:left;}
+.css_dscto_condicionado_obj {text-align:left;}
+.css_cond_pago_label { }
+.css_cond_pago_line {text-align:left;}
+.css_cond_pago_obj {text-align:left;}
+.css_valorbruto_label {font-weight:bold;}
+.css_valorbruto_line {text-align:left;}
+.css_valorbruto_obj {font-size:14px;color:#66FF33;font-weight:bold;text-align:right;}
+.css_base_calculo_label {font-weight:bold;}
+.css_base_calculo_line {text-align:left;}
+.css_base_calculo_obj {text-align:right;}
+.css_acarreos_label { }
+.css_acarreos_line {text-align:left;}
+.css_acarreos_obj {text-align:left;}
+.css_iva_acarreo_label { }
+.css_iva_acarreo_line {text-align:left;}
+.css_iva_acarreo_obj {text-align:left;}
+.css_anticipo_label { }
+.css_anticipo_line {text-align:left;}
+.css_anticipo_obj {background-color:#DFDFDF;text-align:left;width:143px;}
+.css_saldo_credito_label { }
+.css_saldo_credito_line {text-align:left;}
+.css_saldo_credito_obj {text-align:left;}
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_cant_items_label {font-weight:bold;}
+.css_cant_items_line {text-align:left;}
+.css_cant_items_obj {text-align:left;}
+.css_flete_contra_label { }
+.css_flete_contra_line {text-align:left;}
+.css_flete_contra_obj {text-align:left;}
+.css_dpp_porcentaje_label { }
+.css_dpp_porcentaje_line {text-align:left;}
+.css_dpp_porcentaje_obj {text-align:left;width:227px;}
+.css_serial_label { }
+.css_serial_line {width:310px;}
+.css_serial_obj {background-color:#DFDFDF;width:227px;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:260px;}
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line { }
+.css_mov_dinamico_obj {width:260px;}
+.css_anticipos_pendientes_label { }
+.css_anticipos_pendientes_line {text-align:left;}
+.css_anticipos_pendientes_obj {background-color:#DFDFDF;text-align:left;width:227px;}
+.css_total_debito_label { }
+.css_total_debito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_debito_obj {text-align:left;}
+.css_total_credito_label { }
+.css_total_credito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_credito_obj {text-align:left;}
+.css_flete_en_costo_label { }
+.css_flete_en_costo_line {text-align:left;}
+.css_flete_en_costo_obj {text-align:left;}
+.css_descripcion_mov_label { }
+.css_descripcion_mov_line { }
+.css_descripcion_mov_obj { }
+.css_iva_costo_label { }
+.css_iva_costo_line {text-align:left;}
+.css_iva_costo_obj {text-align:left;}
+.css_por_dsctogeneral_label { }
+.css_por_dsctogeneral_line {text-align:left;}
+.css_por_dsctogeneral_obj {text-align:left;width:143px;}
+.css_prov_mandante_label { }
+.css_prov_mandante_line {text-align:left;}
+.css_prov_mandante_obj {text-align:left;}
+.css_flat_mandatario_label { }
+.css_flat_mandatario_line {text-align:left;}
+.css_flat_mandatario_obj {text-align:left;}
+.css_rete_flete_label { }
+.css_rete_flete_line {text-align:left;}
+.css_rete_flete_obj {text-align:left;}
+.css_rete_seguro_label { }
+.css_rete_seguro_line {text-align:left;}
+.css_rete_seguro_obj {text-align:left;}
+.css_rete_acarreo_label { }
+.css_rete_acarreo_line {text-align:left;}
+.css_rete_acarreo_obj {text-align:left;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_cta_banc_label { }
+.css_cta_banc_line {text-align:left;width:230px;}
+.css_cta_banc_obj {text-align:left;width:230px;}
+.css_imp_consumo_label {font-weight:bold;}
+.css_imp_consumo_line {text-align:left;}
+.css_imp_consumo_obj {text-align:left;}
+.css_sobretasa_label {font-weight:bold;}
+.css_sobretasa_line {text-align:left;}
+.css_sobretasa_obj {text-align:left;}
+.css_ajuste_pos_label { }
+.css_ajuste_pos_line {text-align:left;}
+.css_ajuste_pos_obj {text-align:left;}
+.css_ajuste_neg_label { }
+.css_ajuste_neg_line {text-align:left;}
+.css_ajuste_neg_obj {text-align:left;}
+.css_redondear_total_label { }
+.css_redondear_total_line {text-align:left;}
+.css_redondear_total_obj {text-align:left;}
+.css_doc_equivalente_label { }
+.css_doc_equivalente_line {text-align:left;}
+.css_doc_equivalente_obj {text-align:left;}
+.css_ajuste_auto_label { }
+.css_ajuste_auto_line {text-align:left;}
+.css_ajuste_auto_obj {text-align:left;}
+.css_compras_multisede_label { }
+.css_compras_multisede_line {text-align:left;}
+.css_compras_multisede_obj {text-align:left;}
+.css_prefijo_man_label { }
+.css_prefijo_man_line { }
+.css_prefijo_man_obj { }
+.css_rete_laboral_label { }
+.css_rete_laboral_line {text-align:left;}
+.css_rete_laboral_obj {text-align:left;}
+.css_reteica_new_label { }
+.css_reteica_new_line {text-align:left;}
+.css_reteica_new_obj {text-align:left;}
+.css_af_label { }
+.css_af_line { }
+.css_af_obj { }
+.css_boton_insertar_label { }
+.css_boton_insertar_line { }
+.css_boton_insertar_obj { }
+.css_btn_articulo_atributos_label { }
+.css_btn_articulo_atributos_line { }
+.css_btn_articulo_atributos_obj { }
+.css_btn_articulo_atributos_vehiculo_label { }
+.css_btn_articulo_atributos_vehiculo_line { }
+.css_btn_articulo_atributos_vehiculo_obj { }
+.css_cruce_anti_pro_label { }
+.css_cruce_anti_pro_line { }
+.css_cruce_anti_pro_obj { }
+.css_det_conorden_label { }
+.css_det_conorden_line { }
+.css_det_conorden_obj { }
+.css_detalle_causa_label { }
+.css_detalle_causa_line { }
+.css_detalle_causa_obj { }
+.css_detalle_contables_label { }
+.css_detalle_contables_line { }
+.css_detalle_contables_obj { }
+.css_doc_label {color:#FF3300;vertical-align:sub;}
+.css_doc_line { }
+.css_doc_obj { }
+.css_exs_label { }
+.css_exs_line { }
+.css_exs_obj {color:#0033FF;background-color:#DFDFDF;font-weight:bold;text-align:right;}
+.css_prorrat_label { }
+.css_prorrat_line { }
+.css_prorrat_obj { }
+.css_und_virtual_label { }
+.css_und_virtual_line { }
+.css_und_virtual_obj {text-align:right;}
+.css_vehiculo_placa_label { }
+.css_vehiculo_placa_line { }
+.css_vehiculo_placa_obj { }
+.css_virtual_art_label {font-weight:normal;}
+.css_virtual_art_line {width:50px;}
+.css_virtual_art_obj {text-align:left;}
+.css_virtual_cant_label { }
+.css_virtual_cant_line { }
+.css_virtual_cant_obj { }
+.css_virtual_color_label { }
+.css_virtual_color_line { }
+.css_virtual_color_obj { }
+.css_virtual_dscto_label { }
+.css_virtual_dscto_line { }
+.css_virtual_dscto_obj {text-align:right;}
+.css_virtual_fechav_label { }
+.css_virtual_fechav_line { }
+.css_virtual_fechav_obj { }
+.css_virtual_lote_label { }
+.css_virtual_lote_line { }
+.css_virtual_lote_obj { }
+.css_virtual_sub_label { }
+.css_virtual_sub_line { }
+.css_virtual_sub_obj {width:180px;}
+.css_virtual_valor_label { }
+.css_virtual_valor_line { }
+.css_virtual_valor_obj {text-align:right;}
+.css_asientos_label { }
+.css_asientos_line { }
+.css_asientos_obj { }

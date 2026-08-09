@@ -1,0 +1,34 @@
+.css_id_consulta_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_id_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_medico_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_medico_grid_line {vertical-align: top;text-align: left;}
+.css_paciente_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_paciente_grid_line {vertical-align: top;text-align: left;}
+.css_identifica_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_identifica_grid_line {text-align: left;}
+.css_convenio_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_convenio_grid_line {vertical-align: top;text-align: left;}
+.css_id_portafolio_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_id_portafolio_grid_line {vertical-align: top;text-align: left;}
+.css_telefono_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_telefono_grid_line {text-align: left;}
+.css_orden_imagenes_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_orden_imagenes_grid_line {text-align: left;}
+.css_orden_interconsulta_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_orden_interconsulta_grid_line {text-align: left;}
+.css_orden_paraclinicos_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_orden_paraclinicos_grid_line {text-align: left;}
+.css_orden_procedimientos_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_orden_procedimientos_grid_line {text-align: left;}
+.css_orden_recomendaciones_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_orden_recomendaciones_grid_line {text-align: left;}
+.css_cita_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cita_grid_line {vertical-align: top;text-align: right;}
+.css_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_control_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_control_grid_line {vertical-align: top;text-align: right;}
+.css_lab_tipo_consulta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_lab_tipo_consulta_grid_line {vertical-align: top;text-align: left;}

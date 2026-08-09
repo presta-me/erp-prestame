@@ -1,0 +1,16 @@
+.css_sede_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_sede_grid_line {vertical-align: top;text-align: left;}
+.css_valor_meta_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_meta_grid_line {vertical-align: top;text-align: right;}
+.css_valor_meta_tot_ger {text-align: right;}
+.css_inv_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_inv_grid_line {vertical-align: top;text-align: right;}
+.css_inv_tot_ger {text-align: right;}
+.css_diferencia_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_diferencia_grid_line {text-align: right;}
+.css_diferencia_tot_ger {text-align: right;}
+.css_pendiente_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_pendiente_grid_line {vertical-align: top;text-align: right;}
+.css_pendiente_tot_ger {text-align: right;}
+.css_proc_inv_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_proc_inv_grid_line {text-align: right;}

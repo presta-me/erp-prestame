@@ -1,0 +1,3 @@
+<?php 
+  include_once('../blank_datatable_articulos/index.php'); 
+?> 

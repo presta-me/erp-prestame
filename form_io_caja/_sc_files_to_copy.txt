@@ -1,0 +1,1 @@
+C:/Program Files/NetMake/v9/wwwroot/scriptcase/devel/lib/php/sc_mail_image.php__@sc_copy@__C:/Program Files/NetMake/v9/wwwroot/scriptcase/app/gestion_erp/form_io_caja/form_io_caja_sc_mail_image.php

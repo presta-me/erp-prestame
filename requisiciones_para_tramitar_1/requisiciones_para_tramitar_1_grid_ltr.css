@@ -1,0 +1,14 @@
+.css_nombre_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;text-align: left;}
+.css_cantidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: center;}
+.css_unidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_unidad_grid_line {vertical-align: top;text-align: center;}
+.css_solicitado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_solicitado_grid_line {vertical-align: top;text-align: center;}
+.css_restante_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_restante_grid_line {vertical-align: top;text-align: center;}
+.css_estado_sug_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_estado_sug_grid_line {vertical-align: top;text-align: center;}
+.css_rq_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_rq_grid_line {text-align: center;}

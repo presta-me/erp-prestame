@@ -1,0 +1,18 @@
+.css_start_date_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_start_date_grid_line {vertical-align: middle;text-align: center;}
+.css_start_time_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_start_time_grid_line {vertical-align: middle;text-align: center;}
+.css_tipo_cita_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_tipo_cita_grid_line {vertical-align: middle;text-align: right;}
+.css_label_medico_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_label_medico_grid_line {vertical-align: middle;text-align: center;}
+.css_label_paciente_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_label_paciente_grid_line {vertical-align: middle;text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_title_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_title_grid_line {vertical-align: top;text-align: right;}
+.css_description_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_description_grid_line {vertical-align: top;text-align: right;}
+.css_end_date_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_end_date_grid_line {vertical-align: top;text-align: center;}

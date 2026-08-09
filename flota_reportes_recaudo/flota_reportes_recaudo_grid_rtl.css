@@ -1,0 +1,28 @@
+.css_fecha_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_placa_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_placa_grid_line {vertical-align: top;text-align: right;}
+.css_turno_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_turno_grid_line {vertical-align: top;text-align: right;}
+.css_conductor_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_conductor_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_valor_rec_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_rec_grid_line {vertical-align: top;text-align: right;}
+.css_extra_valor_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_extra_valor_grid_line {vertical-align: top;text-align: right;}
+.css_abono_deuda_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_abono_deuda_grid_line {vertical-align: top;text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_programacion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_programacion_grid_line {vertical-align: top;text-align: right;}
+.css_tarifa_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_tarifa_grid_line {vertical-align: top;text-align: right;}
+.css_concepto_des_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_concepto_des_grid_line {vertical-align: top;text-align: right;}
+.css_valor_des_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_des_grid_line {vertical-align: top;text-align: right;}

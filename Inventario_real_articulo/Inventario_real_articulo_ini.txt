@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+Inventario_real_articulo
+NAO
+cons
+Inventario_real_articulo
+LigMd5

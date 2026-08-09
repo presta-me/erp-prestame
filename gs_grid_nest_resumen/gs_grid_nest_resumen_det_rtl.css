@@ -1,0 +1,92 @@
+.css_id_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_id_consulta_det_line {height:0px;text-align: right;}
+.css_cita_det_label {text-align: right;vertical-align: middle;}
+.css_cita_det_line {height:0px;text-align: right;}
+.css_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_consulta_det_line {height:0px;text-align: right;}
+.css_control_det_label {text-align: right;vertical-align: middle;}
+.css_control_det_line {height:0px;text-align: right;}
+.css_fecha_det_label {text-align: right;vertical-align: middle;}
+.css_fecha_det_line {height:0px;text-align: right;}
+.css_departamento_det_label {text-align: right;vertical-align: middle;}
+.css_departamento_det_line {height:0px;text-align: right;}
+.css_ciudad_det_label {text-align: right;vertical-align: middle;}
+.css_ciudad_det_line {height:0px;text-align: right;}
+.css_nombre_ac_det_label {text-align: right;vertical-align: middle;}
+.css_nombre_ac_det_line {height:0px;text-align: right;}
+.css_parentesco_ac_det_label {text-align: right;vertical-align: middle;}
+.css_parentesco_ac_det_line {height:0px;text-align: right;}
+.css_responsable_ac_det_label {text-align: right;vertical-align: middle;}
+.css_responsable_ac_det_line {height:0px;text-align: right;}
+.css_telefono_ac_det_label {text-align: right;vertical-align: middle;}
+.css_telefono_ac_det_line {height:0px;text-align: right;}
+.css_codigo_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_codigo_consulta_det_line {height:0px;text-align: right;}
+.css_finalidad_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_finalidad_consulta_det_line {height:0px;text-align: right;}
+.css_causa_externa_det_label {text-align: right;vertical-align: middle;}
+.css_causa_externa_det_line {height:0px;text-align: right;}
+.css_edad_det_label {text-align: right;vertical-align: middle;}
+.css_edad_det_line {height:0px;text-align: right;}
+.css_motivo_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_motivo_consulta_det_line {height:0px;text-align: right;}
+.css_enf_actual_det_label {text-align: right;vertical-align: middle;}
+.css_enf_actual_det_line {height:0px;text-align: right;}
+.css_origen_enfermedad_det_label {text-align: right;vertical-align: middle;}
+.css_origen_enfermedad_det_line {height:0px;text-align: right;}
+.css_lab_tipo_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_lab_tipo_consulta_det_line {height:0px;text-align: right;}
+.css_lab_aptitud_especifica_det_label {text-align: right;vertical-align: middle;}
+.css_lab_aptitud_especifica_det_line {height:0px;text-align: right;}
+.css_lab_empresa_det_label {text-align: right;vertical-align: middle;}
+.css_lab_empresa_det_line {height:0px;text-align: right;}
+.css_lab_cargo_det_label {text-align: right;vertical-align: middle;}
+.css_lab_cargo_det_line {height:0px;text-align: right;}
+.css_temperatura_det_label {text-align: right;vertical-align: middle;}
+.css_temperatura_det_line {height:0px;text-align: right;}
+.css_presion_sistolica_det_label {text-align: right;vertical-align: middle;}
+.css_presion_sistolica_det_line {height:0px;text-align: right;}
+.css_presion_diastolica_det_label {text-align: right;vertical-align: middle;}
+.css_presion_diastolica_det_line {height:0px;text-align: right;}
+.css_saturometria_det_label {text-align: right;vertical-align: middle;}
+.css_saturometria_det_line {height:0px;text-align: right;}
+.css_frec_respiratoria_det_label {text-align: right;vertical-align: middle;}
+.css_frec_respiratoria_det_line {height:0px;text-align: right;}
+.css_frec_cardiaca_det_label {text-align: right;vertical-align: middle;}
+.css_frec_cardiaca_det_line {height:0px;text-align: right;}
+.css_talla_det_label {text-align: right;vertical-align: middle;}
+.css_talla_det_line {height:0px;text-align: right;}
+.css_peso_det_label {text-align: right;vertical-align: middle;}
+.css_peso_det_line {height:0px;text-align: right;}
+.css_imc_det_label {text-align: right;vertical-align: middle;}
+.css_imc_det_line {height:0px;text-align: right;}
+.css_hallazgos_det_label {text-align: right;vertical-align: middle;}
+.css_hallazgos_det_line {height:0px;text-align: right;}
+.css_sist_osteo_det_label {text-align: right;vertical-align: middle;}
+.css_sist_osteo_det_line {height:0px;text-align: right;}
+.css_sist_neuro_det_label {text-align: right;vertical-align: middle;}
+.css_sist_neuro_det_line {height:0px;text-align: right;}
+.css_sist_respiratorio_det_label {text-align: right;vertical-align: middle;}
+.css_sist_respiratorio_det_line {height:0px;text-align: right;}
+.css_sist_gastro_det_label {text-align: right;vertical-align: middle;}
+.css_sist_gastro_det_line {height:0px;text-align: right;}
+.css_sist_cardio_det_label {text-align: right;vertical-align: middle;}
+.css_sist_cardio_det_line {height:0px;text-align: right;}
+.css_sist_endo_det_label {text-align: right;vertical-align: middle;}
+.css_sist_endo_det_line {height:0px;text-align: right;}
+.css_sist_hema_det_label {text-align: right;vertical-align: middle;}
+.css_sist_hema_det_line {height:0px;text-align: right;}
+.css_sist_renal_det_label {text-align: right;vertical-align: middle;}
+.css_sist_renal_det_line {height:0px;text-align: right;}
+.css_sist_otros_det_label {text-align: right;vertical-align: middle;}
+.css_sist_otros_det_line {height:0px;text-align: right;}
+.css_analisis_det_label {text-align: right;vertical-align: middle;}
+.css_analisis_det_line {height:0px;text-align: right;}
+.css_dias_incapacidad_det_label {text-align: right;vertical-align: middle;}
+.css_dias_incapacidad_det_line {height:0px;text-align: right;}
+.css_fecha_incap_det_label {text-align: right;vertical-align: middle;}
+.css_fecha_incap_det_line {height:0px;text-align: right;}
+.css_telemedicina_det_label {text-align: right;vertical-align: middle;}
+.css_telemedicina_det_line {height:0px;text-align: right;}
+.css_estado_det_label {text-align: right;vertical-align: middle;}
+.css_estado_det_line {height:0px;text-align: right;}

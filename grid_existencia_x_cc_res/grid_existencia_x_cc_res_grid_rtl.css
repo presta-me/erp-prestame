@@ -1,0 +1,24 @@
+.css_fechaopera_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fechaopera_grid_line {vertical-align: top;text-align: center;}
+.css_tipo_mov_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_tipo_mov_grid_line {vertical-align: top;text-align: right;}
+.css_centro_costo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_articulos_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_articulos_grid_line {vertical-align: top;text-align: right;}
+.css_cantidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_cantidad_tot_ger {text-align: right;}
+.css_valor_un_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_un_grid_line {vertical-align: top;text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_total_tot_ger {text-align: right;}
+.css_documento_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_documento_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_id_existe_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_existe_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}

@@ -1,0 +1,14 @@
+.css_usuario_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_estado_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_version_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_version_grid_line {vertical-align: top;text-align: right;}
+.css_analisis_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_analisis_grid_line {text-align: center;}
+.css_editar_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_editar_grid_line {text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

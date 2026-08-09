@@ -1,0 +1,30 @@
+.css_codigo_label { }
+.css_codigo_line { }
+.css_codigo_obj { }
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj { }
+.css_tipo_habitacion_id_label { }
+.css_tipo_habitacion_id_line {text-align:left;}
+.css_tipo_habitacion_id_obj {text-align:left;}
+.css_cant_adultos_label { }
+.css_cant_adultos_line {text-align:left;}
+.css_cant_adultos_obj {text-align:left;width:100px;}
+.css_cant_ninos_label { }
+.css_cant_ninos_line {text-align:left;}
+.css_cant_ninos_obj {text-align:left;width:100px;}
+.css_cant_camas_label { }
+.css_cant_camas_line {text-align:left;}
+.css_cant_camas_obj {text-align:left;width:100px;}
+.css_es_opcional_label { }
+.css_es_opcional_line {text-align:left;}
+.css_es_opcional_obj {text-align:left;}
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;}
+.css_desactivada_label { }
+.css_desactivada_line {text-align:left;}
+.css_desactivada_obj {text-align:left;}
+.css_fotos_label { }
+.css_fotos_line { }
+.css_fotos_obj { }

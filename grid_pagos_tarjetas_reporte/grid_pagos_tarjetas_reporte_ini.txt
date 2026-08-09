@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+grid_pagos_tarjetas_reporte
+NAO
+cons
+grid_pagos_tarjetas_reporte
+LigMd5

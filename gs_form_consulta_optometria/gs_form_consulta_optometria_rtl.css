@@ -1,0 +1,333 @@
+.css_rx_uso_od_esf_label { }
+.css_rx_uso_od_esf_line {text-align:left;width:40px;}
+.css_rx_uso_od_esf_obj {text-align:left;width:40px;}
+.css_rx_uso_od_cil_label { }
+.css_rx_uso_od_cil_line {text-align:left;width:40px;}
+.css_rx_uso_od_cil_obj {text-align:left;width:40px;}
+.css_rx_uso_od_eje_label { }
+.css_rx_uso_od_eje_line {text-align:left;width:40px;}
+.css_rx_uso_od_eje_obj {text-align:left;width:40px;}
+.css_rx_uso_od_av_label { }
+.css_rx_uso_od_av_line {text-align:left;width:20px;}
+.css_rx_uso_od_av_obj {text-align:left;width:20px;}
+.css_rx_uso_od_add_label {width:60px;}
+.css_rx_uso_od_add_line {text-align:left;width:60px;}
+.css_rx_uso_od_add_obj {text-align:left;width:40px;}
+.css_rx_uso_od_av1_label {width:40px;}
+.css_rx_uso_od_av1_line {text-align:left;width:40px;}
+.css_rx_uso_od_av1_obj {text-align:left;width:20px;}
+.css_rx_uso_oi_esf_label { }
+.css_rx_uso_oi_esf_line {text-align:left;width:40px;}
+.css_rx_uso_oi_esf_obj {text-align:left;width:40px;}
+.css_rx_uso_oi_cil_label { }
+.css_rx_uso_oi_cil_line {text-align:left;width:40px;}
+.css_rx_uso_oi_cil_obj {text-align:left;width:40px;}
+.css_rx_uso_oi_eje_label { }
+.css_rx_uso_oi_eje_line {text-align:left;width:40px;}
+.css_rx_uso_oi_eje_obj {text-align:left;width:40px;}
+.css_rx_uso_oi_av_label { }
+.css_rx_uso_oi_av_line {text-align:left;width:20px;}
+.css_rx_uso_oi_av_obj {text-align:left;width:20px;}
+.css_rx_uso_oi_add_label { }
+.css_rx_uso_oi_add_line {text-align:left;width:40px;}
+.css_rx_uso_oi_add_obj {text-align:left;width:40px;}
+.css_rx_uso_oi_av1_label { }
+.css_rx_uso_oi_av1_line {text-align:left;width:20px;}
+.css_rx_uso_oi_av1_obj {text-align:left;width:20px;}
+.css_rx_uso_od_tipo_lente_label { }
+.css_rx_uso_od_tipo_lente_line {text-align:left;width:250px;}
+.css_rx_uso_od_tipo_lente_obj {text-align:left;width:250px;}
+.css_rx_uso_oi_tipo_lente_label { }
+.css_rx_uso_oi_tipo_lente_line {text-align:left;width:250px;}
+.css_rx_uso_oi_tipo_lente_obj {text-align:left;width:250px;}
+.css_rx_uso_observaciones_label { }
+.css_rx_uso_observaciones_line { }
+.css_rx_uso_observaciones_obj { }
+.css_av_sinrx_od_vl_label { }
+.css_av_sinrx_od_vl_line {text-align:left;width:20px;}
+.css_av_sinrx_od_vl_obj {text-align:left;width:20px;}
+.css_av_sinrx_od_vp_label { }
+.css_av_sinrx_od_vp_line {text-align:left;width:20px;}
+.css_av_sinrx_od_vp_obj {text-align:left;width:20px;}
+.css_av_sinrx_od_ph_label { }
+.css_av_sinrx_od_ph_line {text-align:left;width:20px;}
+.css_av_sinrx_od_ph_obj {text-align:left;width:20px;}
+.css_av_sinrx_od_examen_externo_label { }
+.css_av_sinrx_od_examen_externo_line {width:250px;}
+.css_av_sinrx_od_examen_externo_obj {width:250px;}
+.css_av_sinrx_oi_vl_label { }
+.css_av_sinrx_oi_vl_line {text-align:left;width:20px;}
+.css_av_sinrx_oi_vl_obj {text-align:left;width:20px;}
+.css_av_sinrx_oi_vp_label { }
+.css_av_sinrx_oi_vp_line {text-align:left;width:20px;}
+.css_av_sinrx_oi_vp_obj {text-align:left;width:20px;}
+.css_av_sinrx_oi_ph_label { }
+.css_av_sinrx_oi_ph_line {text-align:left;width:20px;}
+.css_av_sinrx_oi_ph_obj {text-align:left;width:20px;}
+.css_av_sinrx_oi_examen_externo_label { }
+.css_av_sinrx_oi_examen_externo_line {width:250px;}
+.css_av_sinrx_oi_examen_externo_obj {width:250px;}
+.css_av_sinrx_observaciones_label { }
+.css_av_sinrx_observaciones_line { }
+.css_av_sinrx_observaciones_obj { }
+.css_moti_ocular_ct_vl_label {text-align:;}
+.css_moti_ocular_ct_vl_line {text-align:left;}
+.css_moti_ocular_ct_vl_obj {text-align:left;}
+.css_moti_ocular_ct_vp_label {text-align:;}
+.css_moti_ocular_ct_vp_line {text-align:left;}
+.css_moti_ocular_ct_vp_obj {text-align:left;}
+.css_moti_ocular_ppc_or_label {text-align:;}
+.css_moti_ocular_ppc_or_line {text-align:left;}
+.css_moti_ocular_ppc_or_obj {text-align:left;}
+.css_moti_ocular_ppc_fr_label {text-align:;}
+.css_moti_ocular_ppc_fr_line {text-align:left;}
+.css_moti_ocular_ppc_fr_obj {text-align:left;}
+.css_moti_ocular_ppc_luz_label {text-align:;}
+.css_moti_ocular_ppc_luz_line {text-align:left;}
+.css_moti_ocular_ppc_luz_obj {text-align:left;}
+.css_ducciones_od_label { }
+.css_ducciones_od_line {text-align:left;width:200px;}
+.css_ducciones_od_obj {text-align:left;width:200px;}
+.css_ducciones_oi_label { }
+.css_ducciones_oi_line {text-align:left;width:200px;}
+.css_ducciones_oi_obj {text-align:left;width:200px;}
+.css_versiones_label { }
+.css_versiones_line { }
+.css_versiones_obj { }
+.css_queratometria_od_label { }
+.css_queratometria_od_line {text-align:left;width:250px;}
+.css_queratometria_od_obj {text-align:left;width:250px;}
+.css_queratometria_oi_label { }
+.css_queratometria_oi_line {text-align:left;width:250px;}
+.css_queratometria_oi_obj {text-align:left;width:250px;}
+.css_oftalmoscopia_od_label { }
+.css_oftalmoscopia_od_line {text-align:left;width:250px;}
+.css_oftalmoscopia_od_obj {text-align:left;width:250px;}
+.css_oftalmoscopia_oi_label { }
+.css_oftalmoscopia_oi_line {text-align:left;width:250px;}
+.css_oftalmoscopia_oi_obj {text-align:left;width:250px;}
+.css_refraccion_od_esf_label { }
+.css_refraccion_od_esf_line {text-align:left;width:40px;}
+.css_refraccion_od_esf_obj {text-align:left;width:40px;}
+.css_refraccion_od_cil_label { }
+.css_refraccion_od_cil_line {text-align:left;width:40px;}
+.css_refraccion_od_cil_obj {text-align:left;width:40px;}
+.css_refraccion_od_eje_label { }
+.css_refraccion_od_eje_line {text-align:left;width:40px;}
+.css_refraccion_od_eje_obj {text-align:left;width:40px;}
+.css_refraccion_od_av_label { }
+.css_refraccion_od_av_line {text-align:left;width:20px;}
+.css_refraccion_od_av_obj {text-align:left;width:20px;}
+.css_refraccion_od_estatica_label { }
+.css_refraccion_od_estatica_line {text-align:left;width:250px;}
+.css_refraccion_od_estatica_obj {text-align:left;width:250px;}
+.css_refraccion_oi_esf_label { }
+.css_refraccion_oi_esf_line {text-align:left;width:40px;}
+.css_refraccion_oi_esf_obj {text-align:left;width:40px;}
+.css_refraccion_oi_cil_label { }
+.css_refraccion_oi_cil_line {text-align:left;width:40px;}
+.css_refraccion_oi_cil_obj {text-align:left;width:40px;}
+.css_refraccion_oi_eje_label { }
+.css_refraccion_oi_eje_line {text-align:left;width:40px;}
+.css_refraccion_oi_eje_obj {text-align:left;width:40px;}
+.css_refraccion_oi_av_label { }
+.css_refraccion_oi_av_line {text-align:left;width:20px;}
+.css_refraccion_oi_av_obj {text-align:left;width:20px;}
+.css_refraccion_oi_estatica_label { }
+.css_refraccion_oi_estatica_line {text-align:left;width:250px;}
+.css_refraccion_oi_estatica_obj {text-align:left;width:250px;}
+.css_test_color_label { }
+.css_test_color_line {text-align:left;}
+.css_test_color_obj {text-align:left;}
+.css_test_color_observaciones_label { }
+.css_test_color_observaciones_line { }
+.css_test_color_observaciones_obj { }
+.css_esteropsis_observaciones_label { }
+.css_esteropsis_observaciones_line { }
+.css_esteropsis_observaciones_obj { }
+.css_esteropsis_label { }
+.css_esteropsis_line {text-align:left;}
+.css_esteropsis_obj {text-align:left;}
+.css_ojo_dominante_label { }
+.css_ojo_dominante_line {text-align:left;width:300px;}
+.css_ojo_dominante_obj {text-align:left;width:300px;}
+.css_rx_final_od_esf_label { }
+.css_rx_final_od_esf_line {text-align:left;width:40px;}
+.css_rx_final_od_esf_obj {text-align:left;width:40px;}
+.css_rx_final_od_cil_label { }
+.css_rx_final_od_cil_line {text-align:left;width:40px;}
+.css_rx_final_od_cil_obj {text-align:left;width:40px;}
+.css_rx_final_od_av_label {width:20px;}
+.css_rx_final_od_av_line {text-align:left;width:20px;}
+.css_rx_final_od_av_obj {text-align:left;width:20px;}
+.css_rx_final_od_add_label { }
+.css_rx_final_od_add_line {text-align:left;width:40px;}
+.css_rx_final_od_add_obj {text-align:left;width:40px;}
+.css_rx_final_od_eje_label { }
+.css_rx_final_od_eje_line {text-align:left;width:40px;}
+.css_rx_final_od_eje_obj {text-align:left;width:40px;}
+.css_rx_final_od_av1_label { }
+.css_rx_final_od_av1_line {text-align:left;width:20px;}
+.css_rx_final_od_av1_obj {text-align:left;width:20px;}
+.css_rx_final_oi_esf_label { }
+.css_rx_final_oi_esf_line {text-align:left;width:40px;}
+.css_rx_final_oi_esf_obj {text-align:left;width:40px;}
+.css_rx_final_oi_cil_label { }
+.css_rx_final_oi_cil_line {text-align:left;width:40px;}
+.css_rx_final_oi_cil_obj {text-align:left;width:40px;}
+.css_rx_final_oi_av_label { }
+.css_rx_final_oi_av_line {text-align:left;width:20px;}
+.css_rx_final_oi_av_obj {text-align:left;width:20px;}
+.css_rx_final_oi_add_label { }
+.css_rx_final_oi_add_line {text-align:left;width:40px;}
+.css_rx_final_oi_add_obj {text-align:left;width:40px;}
+.css_rx_final_oi_eje_label { }
+.css_rx_final_oi_eje_line {text-align:left;width:40px;}
+.css_rx_final_oi_eje_obj {text-align:left;width:40px;}
+.css_rx_final_oi_av1_label { }
+.css_rx_final_oi_av1_line {text-align:left;width:20px;}
+.css_rx_final_oi_av1_obj {text-align:left;width:20px;}
+.css_dp_od_label { }
+.css_dp_od_line {text-align:left;width:20px;}
+.css_dp_od_obj {text-align:left;width:20px;}
+.css_dp_oi_label { }
+.css_dp_oi_line {text-align:left;width:20px;}
+.css_dp_oi_obj {text-align:left;width:20px;}
+.css_dp_od_1_label { }
+.css_dp_od_1_line {text-align:left;width:20px;}
+.css_dp_od_1_obj {text-align:left;width:20px;}
+.css_dp_oi_1_label { }
+.css_dp_oi_1_line {text-align:left;width:20px;}
+.css_dp_oi_1_obj {text-align:left;width:20px;}
+.css_rx_lc_od_tipolente_label { }
+.css_rx_lc_od_tipolente_line {width:250px;}
+.css_rx_lc_od_tipolente_obj {width:250px;}
+.css_rx_lc_oi_tipolente_label { }
+.css_rx_lc_oi_tipolente_line {width:250px;}
+.css_rx_lc_oi_tipolente_obj {width:250px;}
+.css_rx_lc_od_esf_label { }
+.css_rx_lc_od_esf_line {text-align:left;}
+.css_rx_lc_od_esf_obj {text-align:left;width:40px;}
+.css_rx_lc_od_cil_label { }
+.css_rx_lc_od_cil_line {text-align:left;}
+.css_rx_lc_od_cil_obj {text-align:left;width:40px;}
+.css_rx_lc_od_eje_label { }
+.css_rx_lc_od_eje_line {text-align:left;}
+.css_rx_lc_od_eje_obj {text-align:left;width:40px;}
+.css_rx_lc_oi_esf_label { }
+.css_rx_lc_oi_esf_line {text-align:left;}
+.css_rx_lc_oi_esf_obj {text-align:left;width:40px;}
+.css_rx_lc_oi_cil_label { }
+.css_rx_lc_oi_cil_line {text-align:left;}
+.css_rx_lc_oi_cil_obj {text-align:left;width:40px;}
+.css_rx_lc_oi_eje_label { }
+.css_rx_lc_oi_eje_line {text-align:left;}
+.css_rx_lc_oi_eje_obj {text-align:left;width:40px;}
+.css_fecha_control_label { }
+.css_fecha_control_line { }
+.css_fecha_control_obj { }
+.css_observaciones_label { }
+.css_observaciones_line { }
+.css_observaciones_obj { }
+.css_recomendaciones_label { }
+.css_recomendaciones_line { }
+.css_recomendaciones_obj { }
+.css_av_20_1_label { }
+.css_av_20_1_line {text-align:left;width:20px;}
+.css_av_20_1_obj {text-align:right;width:20px;}
+.css_av_20_10_label { }
+.css_av_20_10_line {width:20px;}
+.css_av_20_10_obj {width:20px;}
+.css_av_20_11_label { }
+.css_av_20_11_line {width:20px;}
+.css_av_20_11_obj {width:20px;}
+.css_av_20_12_label { }
+.css_av_20_12_line {width:20px;}
+.css_av_20_12_obj {width:20px;}
+.css_av_20_13_label { }
+.css_av_20_13_line {vertical-align:top;width:20px;}
+.css_av_20_13_obj {width:20px;}
+.css_av_20_14_label { }
+.css_av_20_14_line {width:20px;}
+.css_av_20_14_obj {width:20px;}
+.css_av_20_15_label { }
+.css_av_20_15_line {width:20px;}
+.css_av_20_15_obj {width:20px;}
+.css_av_20_16_label { }
+.css_av_20_16_line {width:20px;}
+.css_av_20_16_obj {width:20px;}
+.css_av_20_17_label { }
+.css_av_20_17_line {width:20px;}
+.css_av_20_17_obj {width:20px;}
+.css_av_20_18_label { }
+.css_av_20_18_line {width:20px;}
+.css_av_20_18_obj {width:20px;}
+.css_av_20_2_label { }
+.css_av_20_2_line {text-align:left;width:20px;}
+.css_av_20_2_obj {text-align:right;width:20px;}
+.css_av_20_3_label { }
+.css_av_20_3_line {text-align:left;width:20px;}
+.css_av_20_3_obj {text-align:right;width:20px;}
+.css_av_20_4_label { }
+.css_av_20_4_line {text-align:left;width:20px;}
+.css_av_20_4_obj {text-align:right;width:20px;}
+.css_av_20_5_label { }
+.css_av_20_5_line {width:20px;}
+.css_av_20_5_obj {width:20px;}
+.css_av_20_6_label { }
+.css_av_20_6_line {width:20px;}
+.css_av_20_6_obj {width:20px;}
+.css_av_20_7_label { }
+.css_av_20_7_line {width:20px;}
+.css_av_20_7_obj {width:20px;}
+.css_av_20_8_label { }
+.css_av_20_8_line {width:20px;}
+.css_av_20_8_obj {width:20px;}
+.css_av_20_9_label { }
+.css_av_20_9_line {width:20px;}
+.css_av_20_9_obj {width:20px;}
+.css_av_sin_rx_label { }
+.css_av_sin_rx_line {font-weight:bold;}
+.css_av_sin_rx_obj {font-weight:bold;}
+.css_bot_terapps_label { }
+.css_bot_terapps_line { }
+.css_bot_terapps_obj { }
+.css_cod_cie10_label { }
+.css_cod_cie10_line { }
+.css_cod_cie10_obj { }
+.css_comentarios_label { }
+.css_comentarios_line { }
+.css_comentarios_obj { }
+.css_detalle_diagnostico_label { }
+.css_detalle_diagnostico_line { }
+.css_detalle_diagnostico_obj { }
+.css_diagnosticos_label_label { }
+.css_diagnosticos_label_line {font-weight:bold;}
+.css_diagnosticos_label_obj {font-weight:bold;}
+.css_enf_cie10_label { }
+.css_enf_cie10_line { }
+.css_enf_cie10_obj { }
+.css_motilidad_ocular_label { }
+.css_motilidad_ocular_line {font-weight:bold;}
+.css_motilidad_ocular_obj {font-weight:bold;}
+.css_oftalmoscopia_label { }
+.css_oftalmoscopia_line {font-weight:bold;}
+.css_oftalmoscopia_obj {font-weight:bold;}
+.css_queratometria_label { }
+.css_queratometria_line {font-weight:bold;}
+.css_queratometria_obj {font-weight:bold;}
+.css_refraccion_label { }
+.css_refraccion_line {font-weight:bold;}
+.css_refraccion_obj {font-weight:bold;}
+.css_rx_en_uso_label { }
+.css_rx_en_uso_line {font-weight:bold;}
+.css_rx_en_uso_obj { }
+.css_rx_final_lc_label { }
+.css_rx_final_lc_line {font-weight:bold;}
+.css_rx_final_lc_obj {font-weight:bold;}
+.css_rx_final_lo_label { }
+.css_rx_final_lo_line {font-weight:bold;}
+.css_rx_final_lo_obj {font-weight:bold;}
+.css_tipo_diagnostico_label { }
+.css_tipo_diagnostico_line { }
+.css_tipo_diagnostico_obj { }

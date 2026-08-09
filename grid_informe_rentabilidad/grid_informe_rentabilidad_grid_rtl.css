@@ -1,0 +1,30 @@
+.css_d_articulo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_d_articulo_grid_line {vertical-align: top;text-align: right;}
+.css_vendidas_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_vendidas_grid_line {vertical-align: top;text-align: right;}
+.css_vendidas_tot_ger {text-align: right;}
+.css_ventas_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_ventas_grid_line {vertical-align: top;text-align: right;}
+.css_ventas_tot_ger {text-align: right;}
+.css_descuento_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_descuento_grid_line {vertical-align: top;text-align: right;}
+.css_descuento_tot_ger {text-align: right;}
+.css_devueltas_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_devueltas_grid_line {vertical-align: top;text-align: right;}
+.css_devueltas_tot_ger {text-align: right;}
+.css_devolucion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_devolucion_grid_line {vertical-align: top;text-align: right;}
+.css_devolucion_tot_ger {text-align: right;}
+.css_neto1_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_neto1_grid_line {text-align: right;}
+.css_neto1_tot_ger {text-align: right;}
+.css_costo_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_costo_grid_line {vertical-align: top;text-align: right;}
+.css_costo_tot_ger {text-align: right;}
+.css_utilidad1_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_utilidad1_grid_line {text-align: right;}
+.css_utilidad1_tot_ger {text-align: right;}
+.css_rentacosto_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_rentacosto_grid_line {text-align: center;}
+.css_rentaventa_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_rentaventa_grid_line {text-align: center;}

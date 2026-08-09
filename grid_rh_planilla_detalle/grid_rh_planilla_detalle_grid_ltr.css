@@ -1,0 +1,16 @@
+.css_nit_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_nit_grid_line {text-align: center;}
+.css_codigo_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_codigo_grid_line {text-align: center;}
+.css_entidad_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_entidad_grid_line {vertical-align: top;text-align: left;}
+.css_num_empl_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_num_empl_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_sub_tot {text-align: right;}
+.css_valor_tot_ger {text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_id_maestro_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_maestro_grid_line {vertical-align: top;text-align: right;}

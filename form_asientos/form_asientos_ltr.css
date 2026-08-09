@@ -1,0 +1,69 @@
+.css_fecha_asiento_label { }
+.css_fecha_asiento_line { }
+.css_fecha_asiento_obj { }
+.css_cuenta_label { }
+.css_cuenta_line { }
+.css_cuenta_obj { }
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_debito_label { }
+.css_debito_line {text-align:left;}
+.css_debito_obj {text-align:left;}
+.css_credito_label { }
+.css_credito_line {text-align:left;}
+.css_credito_obj {text-align:left;}
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;}
+.css_tercero_label { }
+.css_tercero_line {text-align:left;}
+.css_tercero_obj {text-align:left;}
+.css_tipo_movimiento_label { }
+.css_tipo_movimiento_line {text-align:left;}
+.css_tipo_movimiento_obj {text-align:left;}
+.css_consecutivo_tipo_mov_label { }
+.css_consecutivo_tipo_mov_line { }
+.css_consecutivo_tipo_mov_obj { }
+.css_fuente_contable_label { }
+.css_fuente_contable_line {text-align:left;}
+.css_fuente_contable_obj {text-align:left;}
+.css_tipo_puc_label { }
+.css_tipo_puc_line {text-align:left;}
+.css_tipo_puc_obj {text-align:left;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_anulacion_label { }
+.css_anulacion_line {text-align:left;}
+.css_anulacion_obj {text-align:left;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_valor_iva_label { }
+.css_valor_iva_line {text-align:left;}
+.css_valor_iva_obj {text-align:left;}
+.css_valor_rete_label { }
+.css_valor_rete_line {text-align:left;}
+.css_valor_rete_obj {text-align:left;}
+.css_por_reteiva_label { }
+.css_por_reteiva_line {text-align:left;}
+.css_por_reteiva_obj {text-align:left;}
+.css_bases_label { }
+.css_bases_line {text-align:left;}
+.css_bases_obj {text-align:left;}
+.css_observ_edicion_label { }
+.css_observ_edicion_line { }
+.css_observ_edicion_obj { }
+.css_bandera_cierre_label { }
+.css_bandera_cierre_line {text-align:left;}
+.css_bandera_cierre_obj {text-align:left;}
+.css_fecha_edicion_label { }
+.css_fecha_edicion_line { }
+.css_fecha_edicion_obj { }
+.css_idpuccta_label { }
+.css_idpuccta_line {text-align:left;}
+.css_idpuccta_obj {text-align:left;}
+.css_iddocumento_label { }
+.css_iddocumento_line {text-align:left;}
+.css_iddocumento_obj {text-align:left;}

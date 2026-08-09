@@ -1,0 +1,22 @@
+.css_v_fecha_asiento_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_v_fecha_asiento_grid_line {vertical-align: top;text-align: center;}
+.css_cuenta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cuenta_grid_line {vertical-align: top;text-align: right;}
+.css_p_descripcion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_p_descripcion_grid_line {vertical-align: top;text-align: right;}
+.css_v_debito_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_v_debito_grid_line {vertical-align: top;text-align: right;}
+.css_v_credito_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_v_credito_grid_line {vertical-align: top;text-align: right;}
+.css_tercero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tercero_grid_line {vertical-align: top;text-align: right;}
+.css_v_nit_tercero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_v_nit_tercero_grid_line {vertical-align: top;text-align: right;}
+.css_centro_costo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_subcentro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_fuente_contable_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fuente_contable_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_puc_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_puc_grid_line {vertical-align: top;text-align: right;}

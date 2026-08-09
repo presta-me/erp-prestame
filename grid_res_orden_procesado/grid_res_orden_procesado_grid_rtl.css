@@ -1,0 +1,22 @@
+.css_lote_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_lote_grid_line {vertical-align: top;text-align: right;}
+.css_nom_producto_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nom_producto_grid_line {vertical-align: top;text-align: right;}
+.css_cantidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_producidas_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_producidas_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_ingreso_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_ingreso_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_vencimiento_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_vencimiento_grid_line {vertical-align: top;text-align: center;}
+.css_estado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_rendi_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_rendi_grid_line {vertical-align: top;text-align: center;}
+.css_add_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_add_grid_line {text-align: center;}
+.css_id_ord_pro_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_ord_pro_grid_line {vertical-align: top;text-align: right;}
+.css_unidad_medida_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_unidad_medida_grid_line {vertical-align: top;text-align: right;}

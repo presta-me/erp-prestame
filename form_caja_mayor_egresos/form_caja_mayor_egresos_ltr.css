@@ -1,0 +1,117 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;width:270px;}
+.css_tercero_label { }
+.css_tercero_line {text-align:left;}
+.css_tercero_obj {text-align:left;width:340px;}
+.css_valor_label { }
+.css_valor_line { }
+.css_valor_obj { }
+.css_num_cuenta_label { }
+.css_num_cuenta_line { }
+.css_num_cuenta_obj {width:340px;}
+.css_num_cheque_label {text-align:left;}
+.css_num_cheque_line {text-align:left;}
+.css_num_cheque_obj {text-align:left;width:250px;}
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_fecha_cheque_label { }
+.css_fecha_cheque_line { }
+.css_fecha_cheque_obj { }
+.css_serial_label { }
+.css_serial_line {font-size:15px;color:#000000;font-weight:bold;text-align:left;}
+.css_serial_obj { }
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj {width:350px;height:66px;}
+.css_tot_retefuente_label {text-align:right;width:300px;}
+.css_tot_retefuente_line {text-align:left;width:150px;}
+.css_tot_retefuente_obj {width:150px;}
+.css_tot_reteiva_label {text-align:right;width:300px;}
+.css_tot_reteiva_line {text-align:left;width:150px;}
+.css_tot_reteiva_obj {width:150px;}
+.css_tot_reteica_label {text-align:right;width:300px;}
+.css_tot_reteica_line {text-align:left;width:150px;}
+.css_tot_reteica_obj {width:150px;}
+.css_tot_desc_label {text-align:right;width:300px;}
+.css_tot_desc_line {text-align:left;width:150px;}
+.css_tot_desc_obj {width:150px;}
+.css_tot_abono_label {text-align:right;width:300px;}
+.css_tot_abono_line {text-align:left;width:150px;}
+.css_tot_abono_obj {width:150px;}
+.css_total_label {text-align:right;width:300px;}
+.css_total_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;width:150px;}
+.css_total_obj {width:150px;}
+.css_tot_saldo_label {text-align:right;width:300px;}
+.css_tot_saldo_line {font-size:15px;color:#FF0000;font-weight:bold;text-align:left;width:300px;}
+.css_tot_saldo_obj {width:300px;}
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line {text-align:left;}
+.css_tipo_cuenta_obj {text-align:left;width:340px;}
+.css_es_cheque_label { }
+.css_es_cheque_line {text-align:left;}
+.css_es_cheque_obj {text-align:left;}
+.css_tot_gmf_label {text-align:right;width:300px;}
+.css_tot_gmf_line {text-align:left;width:150px;}
+.css_tot_gmf_obj {text-align:left;width:150px;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:260px;}
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line { }
+.css_mov_dinamico_obj {width:340px;}
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj { }
+.css_anticipo_pend_label { }
+.css_anticipo_pend_line {font-size:15px;color:#339900;font-weight:bold;}
+.css_anticipo_pend_obj {text-align:left;}
+.css_anticipo_auto_label { }
+.css_anticipo_auto_line {font-size:15px;color:#339900;font-weight:bold;}
+.css_anticipo_auto_obj {text-align:left;}
+.css_nota_pen_label { }
+.css_nota_pen_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_nota_pen_obj {text-align:left;}
+.css_nota_auto_label { }
+.css_nota_auto_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_nota_auto_obj {text-align:left;}
+.css_ajuste_neg_label { }
+.css_ajuste_neg_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_ajuste_neg_obj {text-align:left;}
+.css_ajuste_pos_label { }
+.css_ajuste_pos_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_ajuste_pos_obj {text-align:left;}
+.css_dife_label {text-align:right;}
+.css_dife_line {font-size:15px;color:#339900;font-weight:bold;text-align:left;}
+.css_dife_obj {text-align:left;}
+.css_adjunto_label { }
+.css_adjunto_line { }
+.css_adjunto_obj { }
+.css_total_debito_label { }
+.css_total_debito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_debito_obj {text-align:left;}
+.css_total_credito_label { }
+.css_total_credito_line {font-size:18px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_total_credito_obj {text-align:left;}
+.css_excedente_anti_label { }
+.css_excedente_anti_line {text-align:left;}
+.css_excedente_anti_obj {text-align:left;}
+.css_detalles_contables_label { }
+.css_detalles_contables_line { }
+.css_detalles_contables_obj { }
+.css_egreso_detalle_label { }
+.css_egreso_detalle_line { }
+.css_egreso_detalle_obj { }
+.css_notificacion_label { }
+.css_notificacion_line { }
+.css_notificacion_obj { }
+.css_asiento_manual_label { }
+.css_asiento_manual_line { }
+.css_asiento_manual_obj { }

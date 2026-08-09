@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+documento_monto_base
+NAO
+blank
+documento_monto_base
+LigMd5

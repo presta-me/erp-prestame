@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+indica_ventas_dia_full
+NAO
+blank
+indica_ventas_dia_full
+LigMd5

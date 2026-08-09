@@ -1,0 +1,42 @@
+.css_contrato_label { }
+.css_contrato_line {text-align:left;}
+.css_contrato_obj {text-align:left;width:250px;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:260px;}
+.css_numero_pedido_label { }
+.css_numero_pedido_line {text-align:left;}
+.css_numero_pedido_obj {text-align:left;width:180px;}
+.css_numero_orden_label { }
+.css_numero_orden_line {text-align:left;}
+.css_numero_orden_obj {background-color:#DFDFDF;text-align:left;width:180px;}
+.css_prioridad_label { }
+.css_prioridad_line {text-align:left;}
+.css_prioridad_obj {text-align:left;width:200px;}
+.css_fecha_solicitud_label { }
+.css_fecha_solicitud_line { }
+.css_fecha_solicitud_obj {width:180px;}
+.css_inicio_programado_label { }
+.css_inicio_programado_line { }
+.css_inicio_programado_obj {width:180px;}
+.css_fin_programado_label { }
+.css_fin_programado_line { }
+.css_fin_programado_obj {width:180px;}
+.css_fecha_entrega_label { }
+.css_fecha_entrega_line { }
+.css_fecha_entrega_obj {width:180px;}
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj {width:180px;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;width:200px;}
+.css_fecha_entrega_programada_label { }
+.css_fecha_entrega_programada_line { }
+.css_fecha_entrega_programada_obj {width:180px;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_detalle_apu_label { }
+.css_detalle_apu_line { }
+.css_detalle_apu_obj { }

@@ -1,0 +1,30 @@
+.css_fechacausacion_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fechacausacion_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_facturap_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_facturap_grid_line {vertical-align: top;text-align: center;}
+.css_factura_proveedor_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_factura_proveedor_grid_line {vertical-align: top;text-align: left;}
+.css_serial_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_serial_grid_line {vertical-align: top;text-align: left;}
+.css_nom_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nom_grid_line {vertical-align: top;text-align: left;}
+.css_base_calculo_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_base_calculo_grid_line {vertical-align: top;text-align: right;}
+.css_base_calculo_tot_ger {text-align: right;}
+.css_iva_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_iva_grid_line {vertical-align: top;text-align: right;}
+.css_iva_tot_ger {text-align: right;}
+.css_reteiva_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_reteiva_grid_line {vertical-align: top;text-align: right;}
+.css_reteiva_tot_ger {text-align: right;}
+.css_reteica_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_reteica_grid_line {vertical-align: top;text-align: right;}
+.css_reteica_tot_ger {text-align: right;}
+.css_retefuente_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_retefuente_grid_line {vertical-align: top;text-align: right;}
+.css_retefuente_tot_ger {text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_total_tot_ger {text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

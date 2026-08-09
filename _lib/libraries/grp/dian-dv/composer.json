@@ -1,0 +1,5 @@
+{
+    "require": {
+        "stenfrank/dian-dv": "^1.2"
+    }
+}

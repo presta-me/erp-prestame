@@ -1,0 +1,16 @@
+.css_titular_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_titular_grid_line {vertical-align: top;text-align: right;}
+.css_titular_beneficiario_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_titular_beneficiario_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_inicio_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_inicio_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_terminacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_terminacion_grid_line {vertical-align: top;text-align: center;}
+.css_tipo_afiliacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tipo_afiliacion_grid_line {vertical-align: top;text-align: right;}
+.css_plan_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_plan_grid_line {vertical-align: top;text-align: right;}
+.css_frecuencia_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_frecuencia_grid_line {vertical-align: top;text-align: right;}
+.css_id_suscripcion_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_suscripcion_grid_line {vertical-align: top;text-align: right;}

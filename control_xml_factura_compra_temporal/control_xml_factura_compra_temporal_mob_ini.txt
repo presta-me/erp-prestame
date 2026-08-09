@@ -1,0 +1,7 @@
+control_xml_factura_compra_temporal_mob.php
+gestion_erp
+control_xml_factura_compra_temporal_mob
+NAO
+contr
+control_xml_factura_compra_temporal
+LigMd5

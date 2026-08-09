@@ -1,0 +1,39 @@
+.css_id__label {text-align:right;}
+.css_id__line {text-align:right;}
+.css_id__obj {text-align:left;}
+.css_idrequi__label {text-align:right;}
+.css_idrequi__line {text-align:right;}
+.css_idrequi__obj {text-align:left;}
+.css_producto__label { }
+.css_producto__line { }
+.css_producto__obj { }
+.css_cantidad__label {text-align:right;}
+.css_cantidad__line {text-align:right;}
+.css_cantidad__obj {text-align:left;}
+.css_observacion__label { }
+.css_observacion__line { }
+.css_observacion__obj {width:200px;}
+.css_costopromedio__label { }
+.css_costopromedio__line {text-align:left;}
+.css_costopromedio__obj {text-align:left;}
+.css_preciototal__label { }
+.css_preciototal__line { }
+.css_preciototal__obj {text-align:right;}
+.css_bodega__label { }
+.css_bodega__line {text-align:left;}
+.css_bodega__obj {text-align:left;}
+.css_undmedida__label { }
+.css_undmedida__line {text-align:left;}
+.css_undmedida__obj {text-align:left;}
+.css_cant_pendiente__label { }
+.css_cant_pendiente__line {text-align:left;}
+.css_cant_pendiente__obj {text-align:left;}
+.css_fecha_entrega__label { }
+.css_fecha_entrega__line { }
+.css_fecha_entrega__obj { }
+.css_apu_presupuesto_ot__label { }
+.css_apu_presupuesto_ot__line {text-align:left;}
+.css_apu_presupuesto_ot__obj {text-align:left;}
+.css_ult_provee__label { }
+.css_ult_provee__line {text-align:left;}
+.css_ult_provee__obj {text-align:left;}

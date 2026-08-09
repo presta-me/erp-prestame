@@ -1,0 +1,12 @@
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_entidad_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_entidad_grid_line {vertical-align: top;text-align: left;}
+.css_identificacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_identificacion_grid_line {vertical-align: top;text-align: left;}
+.css_razon_social_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_razon_social_grid_line {vertical-align: top;text-align: left;}
+.css_cod_pila_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cod_pila_grid_line {vertical-align: top;text-align: left;}
+.css_cta_aux_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cta_aux_grid_line {vertical-align: top;text-align: left;}

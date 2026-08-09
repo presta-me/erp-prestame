@@ -1,0 +1,36 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {background-color:#DFDFDF;width:200px;}
+.css_valor_label { }
+.css_valor_line {text-align:left;}
+.css_valor_obj {text-align:left;width:200px;}
+.css_valor_presupuesto_label { }
+.css_valor_presupuesto_line {text-align:left;}
+.css_valor_presupuesto_obj {background-color:#DFDFDF;text-align:left;width:200px;}
+.css_utilidad_label { }
+.css_utilidad_line {text-align:left;}
+.css_utilidad_obj {background-color:#DFDFDF;text-align:left;width:300px;}
+.css_idpresupuesto_ot_label { }
+.css_idpresupuesto_ot_line {text-align:left;}
+.css_idpresupuesto_ot_obj {text-align:left;width:260px;}
+.css_contratoid_label { }
+.css_contratoid_line {text-align:left;}
+.css_contratoid_obj {text-align:left;width:200px;}
+.css_entrega_mat_label { }
+.css_entrega_mat_line {text-align:left;}
+.css_entrega_mat_obj {text-align:left;}
+.css_porcentaje_utilidad_label { }
+.css_porcentaje_utilidad_line {text-align:left;}
+.css_porcentaje_utilidad_obj {background-color:#DFDFDF;text-align:left;width:200px;}
+.css_valor_adicional_label { }
+.css_valor_adicional_line {text-align:left;}
+.css_valor_adicional_obj {background-color:#DFDFDF;text-align:left;}
+.css_detalle_label { }
+.css_detalle_line { }
+.css_detalle_obj { }
+.css_ingreso_label { }
+.css_ingreso_line { }
+.css_ingreso_obj { }
+.css_items_adicionales_label { }
+.css_items_adicionales_line { }
+.css_items_adicionales_obj { }

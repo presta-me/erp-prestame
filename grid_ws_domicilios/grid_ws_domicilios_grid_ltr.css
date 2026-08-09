@@ -1,0 +1,20 @@
+.css_fecha_creacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_creacion_grid_line {vertical-align: top;text-align: center;}
+.css_ws_pedido_id_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_ws_pedido_id_grid_line {font-size:12px;font-weight:bold;vertical-align: top;text-align: center;}
+.css_medio_pago_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_medio_pago_grid_line {vertical-align: top;text-align: left;}
+.css_valor_domicilio_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_domicilio_grid_line {vertical-align: top;text-align: right;}
+.css_valor_domicilio_sub_tot {text-align: right;font-weight:bold;}
+.css_valor_domicilio_tot_ger {text-align: right;font-weight:bold;}
+.css_valor_productos_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_productos_grid_line {vertical-align: top;text-align: right;}
+.css_valor_productos_sub_tot {text-align: right;font-weight:bold;}
+.css_valor_productos_tot_ger {text-align: right;font-weight:bold;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_domiciliario_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_domiciliario_id_grid_line {vertical-align: top;text-align: left;}
+.css_fecha_entrega_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_entrega_grid_line {vertical-align: top;text-align: center;}

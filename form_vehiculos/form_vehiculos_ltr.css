@@ -1,0 +1,66 @@
+.css_placa_label { }
+.css_placa_line { }
+.css_placa_obj {width:280px;}
+.css_marca_label { }
+.css_marca_line {text-align:left;}
+.css_marca_obj {text-align:left;width:245px;}
+.css_cilindraje_label { }
+.css_cilindraje_line {text-align:left;}
+.css_cilindraje_obj {text-align:left;width:280px;}
+.css_modelo_label { }
+.css_modelo_line { }
+.css_modelo_obj {width:300px;}
+.css_motor_label { }
+.css_motor_line { }
+.css_motor_obj {width:280px;}
+.css_chasis_label { }
+.css_chasis_line { }
+.css_chasis_obj {width:280px;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;width:300px;}
+.css_licencia_transito_label { }
+.css_licencia_transito_line {text-align:left;}
+.css_licencia_transito_obj {text-align:left;width:280px;}
+.css_fecha_exp_label { }
+.css_fecha_exp_line { }
+.css_fecha_exp_obj {width:260px;}
+.css_tipo_equipo_label { }
+.css_tipo_equipo_line {text-align:left;}
+.css_tipo_equipo_obj {text-align:left;width:300px;}
+.css_observ_label { }
+.css_observ_line { }
+.css_observ_obj {width:280px;}
+.css_proveedor_label { }
+.css_proveedor_line {text-align:left;}
+.css_proveedor_obj {text-align:left;}
+.css_fecha_compra_label { }
+.css_fecha_compra_line { }
+.css_fecha_compra_obj {width:260px;}
+.css_linea_label { }
+.css_linea_line { }
+.css_linea_obj {width:280px;}
+.css_color_label { }
+.css_color_line {width:245px;}
+.css_color_obj {width:245px;}
+.css_propietario_label { }
+.css_propietario_line {text-align:left;}
+.css_propietario_obj {text-align:left;}
+.css_empresa_subcentrocosto_id_label { }
+.css_empresa_subcentrocosto_id_line {text-align:left;}
+.css_empresa_subcentrocosto_id_obj {text-align:left;width:300px;}
+.css_kilometraje_label { }
+.css_kilometraje_line {text-align:left;}
+.css_kilometraje_obj {text-align:left;width:280px;}
+.css_tipo_conbustible_label { }
+.css_tipo_conbustible_line {text-align:left;}
+.css_tipo_conbustible_obj {text-align:left;width:300px;}
+.css_doc_label { }
+.css_doc_line { }
+.css_doc_obj { }
+.css_foto_label { }
+.css_foto_line { }
+.css_foto_obj { }
+.css_servici_label { }
+.css_servici_line { }
+.css_servici_obj { }

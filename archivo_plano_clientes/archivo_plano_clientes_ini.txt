@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+archivo_plano_clientes
+NAO
+contr
+archivo_plano_clientes
+LigMd5

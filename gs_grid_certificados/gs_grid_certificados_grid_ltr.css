@@ -1,0 +1,20 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_motivo_consulta_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_motivo_consulta_grid_line {vertical-align: top;text-align: left;}
+.css_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_certificado_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_certificado_grid_line {text-align: center;}
+.css_alturas_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_alturas_grid_line {text-align: center;}
+.css_osteomuscular_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_osteomuscular_grid_line {text-align: center;}
+.css_id_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_cita_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cita_grid_line {vertical-align: top;text-align: right;}
+.css_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_control_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_control_grid_line {vertical-align: top;text-align: right;}

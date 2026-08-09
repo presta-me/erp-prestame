@@ -1,0 +1,16 @@
+.css_identificacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_identificacion_grid_line {vertical-align: top;text-align: center;}
+.css_razonsocial_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_razonsocial_grid_line {vertical-align: top;text-align: left;}
+.css_celular_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_celular_grid_line {vertical-align: top;text-align: center;}
+.css_email_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_email_grid_line {vertical-align: top;text-align: left;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_primer_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_primer_nombre_grid_line {vertical-align: top;text-align: left;}
+.css_segundo_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_segundo_nombre_grid_line {vertical-align: top;text-align: left;}
+.css_primer_apellido_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_primer_apellido_grid_line {vertical-align: top;text-align: left;}

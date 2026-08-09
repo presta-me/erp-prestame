@@ -1,0 +1,26 @@
+.css_documento_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_documento_grid_line {vertical-align: top;text-align: right;}
+.css_subcentro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_cuenta_dest_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cuenta_dest_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_limite_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_limite_grid_line {vertical-align: top;text-align: center;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_sub_tot {text-align: right;}
+.css_valor_tot_ger {text-align: right;}
+.css_dpp_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_dpp_grid_line {vertical-align: top;text-align: right;}
+.css_dpp_sub_tot {text-align: right;}
+.css_dpp_tot_ger {text-align: right;}
+.css_vlr_pagar_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_vlr_pagar_grid_line {text-align: right;}
+.css_vlr_pagar_sub_tot {text-align: right;}
+.css_vlr_pagar_tot_ger {text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_id_causacion_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_causacion_grid_line {vertical-align: top;text-align: right;}
+.css_proveedor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_proveedor_grid_line {vertical-align: top;text-align: right;}

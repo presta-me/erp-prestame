@@ -1,0 +1,334 @@
+.css_clientes_id_cliente_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_id_cliente_det_line {height:0px;text-align: right;}
+.css_clientes_tipo_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_tipo_det_line {height:0px;text-align: right;}
+.css_clientes_tipo_identi_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_tipo_identi_det_line {height:0px;text-align: right;}
+.css_clientes_identificacion_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_identificacion_det_line {height:0px;text-align: right;}
+.css_clientes_primer_nom_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_primer_nom_det_line {height:0px;text-align: right;}
+.css_clientes_segundo_nom_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_segundo_nom_det_line {height:0px;text-align: right;}
+.css_clientes_primer_apell_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_primer_apell_det_line {height:0px;text-align: right;}
+.css_clientes_segundo_apell_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_segundo_apell_det_line {height:0px;text-align: right;}
+.css_clientes_razon_social_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_razon_social_det_line {height:0px;text-align: right;}
+.css_clientes_nombre_comer_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_nombre_comer_det_line {height:0px;text-align: right;}
+.css_clientes_direccion_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_direccion_det_line {height:0px;text-align: right;}
+.css_clientes_departamento_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_departamento_det_line {height:0px;text-align: right;}
+.css_clientes_municipio_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_municipio_det_line {height:0px;text-align: right;}
+.css_clientes_telefono_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_telefono_det_line {height:0px;text-align: right;}
+.css_clientes_mail_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_mail_det_line {height:0px;text-align: right;}
+.css_clientes_actividad_eco_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_actividad_eco_det_line {height:0px;text-align: right;}
+.css_clientes_act_inac_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_act_inac_det_line {height:0px;text-align: right;}
+.css_clientes_regimen_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_regimen_det_line {height:0px;text-align: right;}
+.css_clientes_impuestos_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_impuestos_det_line {height:0px;text-align: right;}
+.css_clientes_dscto_pago_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_dscto_pago_det_line {height:0px;text-align: right;}
+.css_clientes_cupo_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_cupo_det_line {height:0px;text-align: right;}
+.css_clientes_plazo_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_plazo_det_line {height:0px;text-align: right;}
+.css_clientes_cod_fidelizar_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_cod_fidelizar_det_line {height:0px;text-align: right;}
+.css_clientes_digito_verifica_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_digito_verifica_det_line {height:0px;text-align: right;}
+.css_clientes_asesor_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_asesor_det_line {height:0px;text-align: right;}
+.css_clientes_celular_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_celular_det_line {height:0px;text-align: right;}
+.css_clientes_referido_por_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_referido_por_det_line {height:0px;text-align: right;}
+.css_clientes_celular_referido_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_celular_referido_det_line {height:0px;text-align: right;}
+.css_clientes_exp_licencia_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_exp_licencia_det_line {height:0px;text-align: right;}
+.css_clientes_vence_licencia_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_vence_licencia_det_line {height:0px;text-align: right;}
+.css_clientes_tarjeta_control_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_tarjeta_control_det_line {height:0px;text-align: right;}
+.css_clientes_tipocuenta_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_tipocuenta_det_line {height:0px;text-align: right;}
+.css_clientes_conductor_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_conductor_det_line {height:0px;text-align: right;}
+.css_clientes_sinanimodelucro_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_sinanimodelucro_det_line {height:0px;text-align: right;}
+.css_clientes_exento_iva_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_exento_iva_det_line {height:0px;text-align: right;}
+.css_clientes_zona_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_zona_det_line {height:0px;text-align: right;}
+.css_clientes_fecha_ingreso_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_fecha_ingreso_det_line {height:0px;text-align: right;}
+.css_clientes_sexo_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_sexo_det_line {height:0px;text-align: right;}
+.css_clientes_fecha_nacimiento_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_fecha_nacimiento_det_line {height:0px;text-align: right;}
+.css_clientes_estado_civil_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_estado_civil_det_line {height:0px;text-align: right;}
+.css_clientes_aplica_aiu_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_aplica_aiu_det_line {height:0px;text-align: right;}
+.css_clientes_admon_aiu_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_admon_aiu_det_line {height:0px;text-align: right;}
+.css_clientes_imprev_aiu_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_imprev_aiu_det_line {height:0px;text-align: right;}
+.css_clientes_utilidad_aiu_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_utilidad_aiu_det_line {height:0px;text-align: right;}
+.css_clientes_iva_aiu_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_iva_aiu_det_line {height:0px;text-align: right;}
+.css_clientes_reteiva_aiu_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_reteiva_aiu_det_line {height:0px;text-align: right;}
+.css_clientes_compra_aiu_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_compra_aiu_det_line {height:0px;text-align: right;}
+.css_clientes_obligaciones_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_obligaciones_det_line {height:0px;text-align: right;}
+.css_clientes_tributos_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_tributos_det_line {height:0px;text-align: right;}
+.css_clientes_zona_postal_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_zona_postal_det_line {height:0px;text-align: right;}
+.css_clientes_usuario_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_usuario_det_line {height:0px;text-align: right;}
+.css_clientes_pais_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_pais_det_line {height:0px;text-align: right;}
+.css_clientes_id_mandante_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_id_mandante_det_line {height:0px;text-align: right;}
+.css_clientes_grupo_sanguineo_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_grupo_sanguineo_gs_det_line {height:0px;text-align: right;}
+.css_clientes_tipo_usuario_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_tipo_usuario_gs_det_line {height:0px;text-align: right;}
+.css_clientes_nivel_estudio_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_nivel_estudio_gs_det_line {height:0px;text-align: right;}
+.css_clientes_ocupacion_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_ocupacion_gs_det_line {height:0px;text-align: right;}
+.css_clientes_eps_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_eps_gs_det_line {height:0px;text-align: right;}
+.css_clientes_fondo_pensiones_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_fondo_pensiones_gs_det_line {height:0px;text-align: right;}
+.css_clientes_arl_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_arl_gs_det_line {height:0px;text-align: right;}
+.css_clientes_pais_nacimiento_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_pais_nacimiento_gs_det_line {height:0px;text-align: right;}
+.css_clientes_dep_nacimiento_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_dep_nacimiento_gs_det_line {height:0px;text-align: right;}
+.css_clientes_mun_nacimiento_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_mun_nacimiento_gs_det_line {height:0px;text-align: right;}
+.css_clientes_contactoemergencia_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_contactoemergencia_gs_det_line {height:0px;text-align: right;}
+.css_clientes_tel_contacto_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_tel_contacto_gs_det_line {height:0px;text-align: right;}
+.css_clientes_foto_gs_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_foto_gs_det_line {height:0px;text-align: right;}
+.css_clientes_lista_precios_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_lista_precios_det_line {height:0px;text-align: right;}
+.css_clientes_tipo_asesor_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_tipo_asesor_det_line {height:0px;text-align: right;}
+.css_clientes_asesor_int_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_asesor_int_det_line {height:0px;text-align: right;}
+.css_clientes_new_dsctopp_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_new_dsctopp_det_line {height:0px;text-align: right;}
+.css_clientes_fl_centro_costo_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_fl_centro_costo_det_line {height:0px;text-align: right;}
+.css_clientes_apl_puntos_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_apl_puntos_det_line {height:0px;text-align: right;}
+.css_clientes_pass_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_pass_det_line {height:0px;text-align: right;}
+.css_clientes_enviar_saldos_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_enviar_saldos_det_line {height:0px;text-align: right;}
+.css_clientes_profesion_id_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_profesion_id_det_line {height:0px;text-align: right;}
+.css_clientes_corregimiento_vereda_det_label {text-align: right;vertical-align: middle;}
+.css_clientes_corregimiento_vereda_det_line {height:0px;text-align: right;}
+.css_gs_agenda_id_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_id_det_line {height:0px;text-align: right;}
+.css_gs_agenda_title_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_title_det_line {height:0px;text-align: right;}
+.css_gs_agenda_description_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_description_det_line {height:0px;text-align: right;}
+.css_gs_agenda_start_date_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_start_date_det_line {height:0px;text-align: right;}
+.css_gs_agenda_start_time_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_start_time_det_line {height:0px;text-align: right;}
+.css_gs_agenda_end_date_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_end_date_det_line {height:0px;text-align: right;}
+.css_gs_agenda_end_time_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_end_time_det_line {height:0px;text-align: right;}
+.css_gs_agenda_recurrence_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_recurrence_det_line {height:0px;text-align: right;}
+.css_gs_agenda_period_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_period_det_line {height:0px;text-align: right;}
+.css_gs_agenda_tipo_cita_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_tipo_cita_det_line {height:0px;text-align: right;}
+.css_gs_agenda_id_medico_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_id_medico_det_line {height:0px;text-align: right;}
+.css_gs_agenda_id_paciente_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_id_paciente_det_line {height:0px;text-align: right;}
+.css_gs_agenda_estado_cita_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_estado_cita_det_line {height:0px;text-align: right;}
+.css_gs_agenda_fecha_solicitud_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_fecha_solicitud_det_line {height:0px;text-align: right;}
+.css_gs_agenda_fecha_asign_req_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_fecha_asign_req_det_line {height:0px;text-align: right;}
+.css_gs_agenda_diff_req_asign_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_diff_req_asign_det_line {height:0px;text-align: right;}
+.css_gs_agenda_dif_sol_asign_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_dif_sol_asign_det_line {height:0px;text-align: right;}
+.css_gs_agenda_reminder_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_reminder_det_line {height:0px;text-align: right;}
+.css_gs_agenda_category_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_category_det_line {height:0px;text-align: right;}
+.css_gs_agenda_id_api_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_id_api_det_line {height:0px;text-align: right;}
+.css_gs_agenda_id_event_google_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_id_event_google_det_line {height:0px;text-align: right;}
+.css_gs_agenda_recur_info_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_recur_info_det_line {height:0px;text-align: right;}
+.css_gs_agenda_event_color_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_event_color_det_line {height:0px;text-align: right;}
+.css_gs_agenda_creator_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_creator_det_line {height:0px;text-align: right;}
+.css_gs_agenda_remitido_por_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_remitido_por_det_line {height:0px;text-align: right;}
+.css_gs_agenda_tele_medicina_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_tele_medicina_det_line {height:0px;text-align: right;}
+.css_gs_agenda_tipo_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_tipo_consulta_det_line {height:0px;text-align: right;}
+.css_gs_agenda_tipo_agenda_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_tipo_agenda_det_line {height:0px;text-align: right;}
+.css_gs_agenda_id_sala_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_id_sala_det_line {height:0px;text-align: right;}
+.css_gs_agenda_primera_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_primera_consulta_det_line {height:0px;text-align: right;}
+.css_gs_agenda_enlace_meets_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_enlace_meets_det_line {height:0px;text-align: right;}
+.css_gs_agenda_valor_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_valor_consulta_det_line {height:0px;text-align: right;}
+.css_gs_agenda_hora_llegada_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_hora_llegada_det_line {height:0px;text-align: right;}
+.css_gs_agenda_info_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_info_consulta_det_line {height:0px;text-align: right;}
+.css_gs_agenda_mail_reminder_det_label {text-align: right;vertical-align: middle;}
+.css_gs_agenda_mail_reminder_det_line {height:0px;text-align: right;}
+.css_gs_consulta_id_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_id_consulta_det_line {height:0px;text-align: right;}
+.css_gs_consulta_cita_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_cita_det_line {height:0px;text-align: right;}
+.css_gs_consulta_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_consulta_det_line {height:0px;text-align: right;}
+.css_gs_consulta_control_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_control_det_line {height:0px;text-align: right;}
+.css_gs_consulta_fecha_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_fecha_det_line {height:0px;text-align: right;}
+.css_gs_consulta_departamento_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_departamento_det_line {height:0px;text-align: right;}
+.css_gs_consulta_ciudad_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_ciudad_det_line {height:0px;text-align: right;}
+.css_gs_consulta_nombre_ac_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_nombre_ac_det_line {height:0px;text-align: right;}
+.css_gs_consulta_parentesco_ac_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_parentesco_ac_det_line {height:0px;text-align: right;}
+.css_gs_consulta_responsable_ac_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_responsable_ac_det_line {height:0px;text-align: right;}
+.css_gs_consulta_telefono_ac_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_telefono_ac_det_line {height:0px;text-align: right;}
+.css_gs_consulta_codigo_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_codigo_consulta_det_line {height:0px;text-align: right;}
+.css_gs_consulta_finalidad_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_finalidad_consulta_det_line {height:0px;text-align: right;}
+.css_gs_consulta_causa_externa_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_causa_externa_det_line {height:0px;text-align: right;}
+.css_gs_consulta_edad_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_edad_det_line {height:0px;text-align: right;}
+.css_gs_consulta_motivo_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_motivo_consulta_det_line {height:0px;text-align: right;}
+.css_gs_consulta_enf_actual_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_enf_actual_det_line {height:0px;text-align: right;}
+.css_gs_consulta_origen_enfermedad_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_origen_enfermedad_det_line {height:0px;text-align: right;}
+.css_gs_consulta_lab_tipo_consulta_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_lab_tipo_consulta_det_line {height:0px;text-align: right;}
+.css_gs_consulta_lab_aptitud_especifica_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_lab_aptitud_especifica_det_line {height:0px;text-align: right;}
+.css_gs_consulta_lab_empresa_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_lab_empresa_det_line {height:0px;text-align: right;}
+.css_gs_consulta_lab_cargo_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_lab_cargo_det_line {height:0px;text-align: right;}
+.css_gs_consulta_lab_paraclinicos_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_lab_paraclinicos_det_line {height:0px;text-align: right;}
+.css_gs_consulta_temperatura_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_temperatura_det_line {height:0px;text-align: right;}
+.css_gs_consulta_presion_sistolica_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_presion_sistolica_det_line {height:0px;text-align: right;}
+.css_gs_consulta_presion_diastolica_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_presion_diastolica_det_line {height:0px;text-align: right;}
+.css_gs_consulta_saturometria_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_saturometria_det_line {height:0px;text-align: right;}
+.css_gs_consulta_frec_respiratoria_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_frec_respiratoria_det_line {height:0px;text-align: right;}
+.css_gs_consulta_frec_cardiaca_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_frec_cardiaca_det_line {height:0px;text-align: right;}
+.css_gs_consulta_talla_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_talla_det_line {height:0px;text-align: right;}
+.css_gs_consulta_peso_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_peso_det_line {height:0px;text-align: right;}
+.css_gs_consulta_imc_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_imc_det_line {height:0px;text-align: right;}
+.css_gs_consulta_hallazgos_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_hallazgos_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_osteo_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_osteo_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_neuro_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_neuro_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_respiratorio_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_respiratorio_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_gastro_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_gastro_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_cardio_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_cardio_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_endo_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_endo_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_hema_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_hema_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_renal_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_renal_det_line {height:0px;text-align: right;}
+.css_gs_consulta_sist_otros_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_sist_otros_det_line {height:0px;text-align: right;}
+.css_gs_consulta_analisis_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_analisis_det_line {height:0px;text-align: right;}
+.css_gs_consulta_recomendaciones_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_recomendaciones_det_line {height:0px;text-align: right;}
+.css_gs_consulta_dias_incapacidad_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_dias_incapacidad_det_line {height:0px;text-align: right;}
+.css_gs_consulta_fecha_incap_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_fecha_incap_det_line {height:0px;text-align: right;}
+.css_gs_consulta_telemedicina_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_telemedicina_det_line {height:0px;text-align: right;}
+.css_gs_consulta_estado_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_estado_det_line {height:0px;text-align: right;}
+.css_gs_consulta_id_portafolio_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_id_portafolio_det_line {height:0px;text-align: right;}
+.css_gs_consulta_convenio_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_convenio_det_line {height:0px;text-align: right;}
+.css_gs_consulta_remision_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_remision_det_line {height:0px;text-align: right;}
+.css_gs_consulta_np_inicio_curso_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_np_inicio_curso_det_line {height:0px;text-align: right;}
+.css_gs_consulta_np_episodios_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_np_episodios_det_line {height:0px;text-align: right;}
+.css_gs_consulta_np_factores_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_np_factores_det_line {height:0px;text-align: right;}
+.css_gs_consulta_np_personalidad_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_np_personalidad_det_line {height:0px;text-align: right;}
+.css_gs_consulta_np_filosofia_det_label {text-align: right;vertical-align: middle;}
+.css_gs_consulta_np_filosofia_det_line {height:0px;text-align: right;}

@@ -1,0 +1,30 @@
+.css_articulos_label { }
+.css_articulos_line {text-align:left;}
+.css_articulos_obj {text-align:left;}
+.css_cantidad_label {text-align:;}
+.css_cantidad_line {text-align:left;}
+.css_cantidad_obj {text-align:left;}
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;}
+.css_fecha_mov_label { }
+.css_fecha_mov_line {text-align:left;}
+.css_fecha_mov_obj {text-align:left;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_autoriza_label { }
+.css_autoriza_line { }
+.css_autoriza_obj { }
+.css_valor_un_label { }
+.css_valor_un_line {font-size:18px;color:#0000FF;font-weight:bold;text-align:left;}
+.css_valor_un_obj {text-align:left;}
+.css_det_p_label { }
+.css_det_p_line { }
+.css_det_p_obj { }
+.css_exi_label { }
+.css_exi_line { }
+.css_exi_obj {text-align:right;}

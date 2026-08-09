@@ -1,0 +1,22 @@
+.css_fecha_asiento_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_asiento_grid_line {vertical-align: top;text-align: center;}
+.css_cuenta_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_cuenta_grid_line {vertical-align: top;text-align: left;}
+.css_observacion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: left;}
+.css_tercero_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_tercero_grid_line {vertical-align: top;text-align: left;}
+.css_valor_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_sub_tot {text-align: right;}
+.css_valor_tot_ger {text-align: right;}
+.css_bases_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_bases_grid_line {vertical-align: top;text-align: right;}
+.css_bases_sub_tot {text-align: right;}
+.css_bases_tot_ger {text-align: right;}
+.css_porcent_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_porcent_grid_line {vertical-align: top;text-align: left;}
+.css_debito_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_debito_grid_line {vertical-align: top;text-align: right;}
+.css_valor_rete_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_rete_grid_line {vertical-align: top;text-align: right;}

@@ -1,0 +1,27 @@
+.css_banco_label { }
+.css_banco_line {text-align:left;}
+.css_banco_obj {text-align:left;width:250px;}
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line {text-align:left;}
+.css_tipo_cuenta_obj {text-align:left;width:270px;}
+.css_nombre_label { }
+.css_nombre_line { }
+.css_nombre_obj {width:300px;}
+.css_activa_label { }
+.css_activa_line {text-align:left;}
+.css_activa_obj {text-align:left;}
+.css_responsable_label { }
+.css_responsable_line { }
+.css_responsable_obj {width:450px;}
+.css_cuanta_contable_label { }
+.css_cuanta_contable_line { }
+.css_cuanta_contable_obj {width:250px;}
+.css_saldo_label { }
+.css_saldo_line {text-align:left;}
+.css_saldo_obj {font-size:18px;color:#0033FF;background-color:#DFDFDF;font-weight:bold;text-align:left;width:250px;}
+.css_cta_contable_niff_label { }
+.css_cta_contable_niff_line {text-align:left;}
+.css_cta_contable_niff_obj {text-align:left;width:250px;}
+.css_new_label { }
+.css_new_line { }
+.css_new_obj { }

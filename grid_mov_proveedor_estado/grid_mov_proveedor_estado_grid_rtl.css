@@ -1,0 +1,34 @@
+.css_proveedorid_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_proveedorid_grid_line {vertical-align: top;text-align: right;}
+.css_documento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_documento_grid_line {text-align: right;}
+.css_fecha_facturap_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_facturap_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_limite_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_limite_grid_line {vertical-align: top;text-align: center;}
+.css_mayor_0_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mayor_0_grid_line {text-align: right;}
+.css_mayor_0_sub_tot {text-align: right;}
+.css_mayor_0_tot_ger {text-align: right;}
+.css_mayor_30_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mayor_30_grid_line {text-align: right;}
+.css_mayor_30_sub_tot {text-align: right;}
+.css_mayor_30_tot_ger {text-align: right;}
+.css_mayor_60_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mayor_60_grid_line {text-align: right;}
+.css_mayor_60_sub_tot {text-align: right;}
+.css_mayor_60_tot_ger {text-align: right;}
+.css_mayor_90_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_mayor_90_grid_line {text-align: right;}
+.css_mayor_90_sub_tot {text-align: right;}
+.css_mayor_90_tot_ger {text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_grid_line {text-align: right;}
+.css_total_sub_tot {text-align: right;}
+.css_total_tot_ger {text-align: right;}
+.css_usuario_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_usuario_grid_line {text-align: right;}
+.css_fact_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_fact_grid_line {text-align: right;}
+.css_ant_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_ant_grid_line {text-align: right;}

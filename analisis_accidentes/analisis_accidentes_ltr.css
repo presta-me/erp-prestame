@@ -1,0 +1,81 @@
+.css_id_accidente_label { }
+.css_id_accidente_line {text-align:left;}
+.css_id_accidente_obj {text-align:left;}
+.css_id_trabajador_label { }
+.css_id_trabajador_line {text-align:left;}
+.css_id_trabajador_obj {text-align:left;}
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj {width:800px;}
+.css_descripcion_test_label { }
+.css_descripcion_test_line { }
+.css_descripcion_test_obj {width:800px;}
+.css_observaciones_label { }
+.css_observaciones_line { }
+.css_observaciones_obj {width:800px;}
+.css_factores_personales_label { }
+.css_factores_personales_line {text-align:left;}
+.css_factores_personales_obj {text-align:left;width:400px;}
+.css_comentarios1_label { }
+.css_comentarios1_line { }
+.css_comentarios1_obj { }
+.css_factores_trabajo_label { }
+.css_factores_trabajo_line {text-align:left;}
+.css_factores_trabajo_obj {text-align:left;width:400px;}
+.css_comentarios2_label { }
+.css_comentarios2_line { }
+.css_comentarios2_obj { }
+.css_actos_inseguros_label { }
+.css_actos_inseguros_line {text-align:left;}
+.css_actos_inseguros_obj {text-align:left;width:400px;}
+.css_comentarios3_label { }
+.css_comentarios3_line { }
+.css_comentarios3_obj { }
+.css_condicion_insegura_label { }
+.css_condicion_insegura_line {text-align:left;}
+.css_condicion_insegura_obj {text-align:left;width:400px;}
+.css_comentarios4_label { }
+.css_comentarios4_line { }
+.css_comentarios4_obj { }
+.css_fecha_investigacion_label { }
+.css_fecha_investigacion_line { }
+.css_fecha_investigacion_obj { }
+.css_depto_investigacion_label { }
+.css_depto_investigacion_line {text-align:left;}
+.css_depto_investigacion_obj {text-align:left;width:400px;}
+.css_muni_investigacion_label { }
+.css_muni_investigacion_line {text-align:left;}
+.css_muni_investigacion_obj {text-align:left;width:400px;}
+.css_tipo_incapacidad_label { }
+.css_tipo_incapacidad_line {text-align:left;}
+.css_tipo_incapacidad_obj {text-align:left;width:200px;}
+.css_fecha_ini_incap_label { }
+.css_fecha_ini_incap_line { }
+.css_fecha_ini_incap_obj {width:200px;}
+.css_fecha_fin_incap_label { }
+.css_fecha_fin_incap_line { }
+.css_fecha_fin_incap_obj {width:200px;}
+.css_cod_cie_label { }
+.css_cod_cie_line { }
+.css_cod_cie_obj {text-align:left;width:40px;}
+.css_dias_perdidos_label { }
+.css_dias_perdidos_line {text-align:left;}
+.css_dias_perdidos_obj {text-align:left;width:200px;}
+.css_cod_furat_label { }
+.css_cod_furat_line { }
+.css_cod_furat_obj {text-align:left;width:200px;}
+.css_costo_productivo_label { }
+.css_costo_productivo_line {text-align:left;}
+.css_costo_productivo_obj {text-align:left;width:200px;}
+.css_costo_gastos_label { }
+.css_costo_gastos_line {text-align:left;}
+.css_costo_gastos_obj {text-align:left;width:200px;}
+.css_equipo_label { }
+.css_equipo_line { }
+.css_equipo_obj { }
+.css_parteafectada_label { }
+.css_parteafectada_line { }
+.css_parteafectada_obj { }
+.css_desccie_label { }
+.css_desccie_line { }
+.css_desccie_obj {width:400px;}

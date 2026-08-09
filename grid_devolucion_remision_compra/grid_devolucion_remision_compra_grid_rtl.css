@@ -1,0 +1,16 @@
+.css_idt_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_idt_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_factura_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_factura_grid_line {vertical-align: top;text-align: right;}
+.css_observacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: right;}
+.css_proveedor_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_proveedor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_nota_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_nota_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: center;}
+.css_rem_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_rem_grid_line {text-align: center;}

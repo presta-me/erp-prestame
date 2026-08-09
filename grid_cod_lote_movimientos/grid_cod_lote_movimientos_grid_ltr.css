@@ -1,0 +1,24 @@
+.css_fecha_causa_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_causa_grid_line {vertical-align: top;text-align: center;}
+.css_sede_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_sede_grid_line {vertical-align: top;text-align: left;}
+.css_art_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_art_grid_line {vertical-align: top;text-align: left;}
+.css_cantidad_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_lote_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_lote_grid_line {vertical-align: top;text-align: left;}
+.css_fec_vence_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fec_vence_grid_line {vertical-align: top;text-align: center;}
+.css_codigo_bar_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_codigo_bar_grid_line {vertical-align: top;text-align: left;}
+.css_tipo_movimiento_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_tipo_movimiento_grid_line {vertical-align: top;text-align: left;}
+.css_causacion_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_causacion_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: left;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_factura_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_factura_grid_line {vertical-align: top;text-align: center;}

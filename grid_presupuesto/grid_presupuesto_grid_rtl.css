@@ -1,0 +1,26 @@
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_contrato_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_contrato_grid_line {vertical-align: top;text-align: right;}
+.css_ods_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_ods_grid_line {vertical-align: top;text-align: right;}
+.css_descripcion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_descripcion_grid_line {vertical-align: top;text-align: right;}
+.css_sede_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sede_grid_line {vertical-align: top;text-align: right;}
+.css_sub_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sub_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_presupuesto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_presupuesto_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_documento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_documento_grid_line {text-align: center;}
+.css_excel_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_excel_grid_line {text-align: center;}

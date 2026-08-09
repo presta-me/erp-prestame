@@ -1,0 +1,24 @@
+.css_ref_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_ref_grid_line {vertical-align: top;text-align: left;}
+.css_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;width: 300px;text-align: left;}
+.css_marca_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_marca_grid_line {vertical-align: top;text-align: left;}
+.css_grupo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_grupo_grid_line {vertical-align: top;text-align: left;}
+.css_subgrupo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subgrupo_grid_line {vertical-align: top;text-align: left;}
+.css_mes1_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_mes1_grid_line {vertical-align: top;text-align: center;}
+.css_mes2_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_mes2_grid_line {vertical-align: top;text-align: center;}
+.css_cantidad_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_cant_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_cant_grid_line {vertical-align: top;text-align: center;}
+.css_pendiente_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_pendiente_grid_line {vertical-align: top;text-align: center;}
+.css_agotados_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_agotados_grid_line {vertical-align: top;text-align: right;}
+.css_sugeridos_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_sugeridos_grid_line {vertical-align: top;text-align: right;}

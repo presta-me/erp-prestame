@@ -1,0 +1,48 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;}
+.css_tercero_label { }
+.css_tercero_line {text-align:left;}
+.css_tercero_obj {text-align:left;}
+.css_valor_label { }
+.css_valor_line {text-align:left;}
+.css_valor_obj {text-align:left;}
+.css_mov_inventario_label { }
+.css_mov_inventario_line {text-align:left;}
+.css_mov_inventario_obj {text-align:left;}
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_tipo_tercero_label { }
+.css_tipo_tercero_line {text-align:left;}
+.css_tipo_tercero_obj {text-align:left;}
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj { }
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_tot_retefuente_label { }
+.css_tot_retefuente_line {text-align:left;width:150px;}
+.css_tot_retefuente_obj {text-align:left;}
+.css_tot_reteiva_label { }
+.css_tot_reteiva_line {text-align:left;width:150px;}
+.css_tot_reteiva_obj {text-align:left;}
+.css_tot_reteica_label { }
+.css_tot_reteica_line {text-align:left;width:150px;}
+.css_tot_reteica_obj {text-align:left;}
+.css_tipo_cuenta_label { }
+.css_tipo_cuenta_line {text-align:left;}
+.css_tipo_cuenta_obj {text-align:left;}
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line { }
+.css_mov_dinamico_obj {width:340px;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:260px;}
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj { }

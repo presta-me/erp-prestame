@@ -1,0 +1,16 @@
+.css_id_link_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_id_link_grid_line {color:#007BFF;text-align: center;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_fin_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_fin_grid_line {vertical-align: top;text-align: center;}
+.css_mes_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_mes_grid_line {vertical-align: top;text-align: left;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: left;}
+.css_anular_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anular_grid_line {text-align: left;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {font-size:16px;vertical-align: top;text-align: right;}
+.css_exonerada_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_exonerada_grid_line {vertical-align: top;text-align: right;}

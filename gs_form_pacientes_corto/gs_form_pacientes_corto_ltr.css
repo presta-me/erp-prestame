@@ -1,0 +1,54 @@
+.css_tipo_label { }
+.css_tipo_line { }
+.css_tipo_obj {text-align:left;width:200px;}
+.css_tipo_identi_label { }
+.css_tipo_identi_line { }
+.css_tipo_identi_obj {text-align:left;width:200px;}
+.css_identificacion_label { }
+.css_identificacion_line { }
+.css_identificacion_obj {width:200px;}
+.css_primer_nom_label { }
+.css_primer_nom_line { }
+.css_primer_nom_obj {width:200px;}
+.css_segundo_nom_label { }
+.css_segundo_nom_line { }
+.css_segundo_nom_obj {width:200px;}
+.css_primer_apell_label { }
+.css_primer_apell_line { }
+.css_primer_apell_obj {width:200px;}
+.css_segundo_apell_label { }
+.css_segundo_apell_line { }
+.css_segundo_apell_obj {width:200px;}
+.css_telefono_label { }
+.css_telefono_line { }
+.css_telefono_obj {width:200px;}
+.css_mail_label { }
+.css_mail_line { }
+.css_mail_obj {width:200px;}
+.css_act_inac_label { }
+.css_act_inac_line {text-align:left;}
+.css_act_inac_obj {text-align:left;}
+.css_regimen_label { }
+.css_regimen_line { }
+.css_regimen_obj {text-align:left;width:300px;}
+.css_digito_verifica_label { }
+.css_digito_verifica_line {font-size:14px;font-weight:bold;}
+.css_digito_verifica_obj {background-color:#DFDFDF;width:200px;}
+.css_celular_label { }
+.css_celular_line { }
+.css_celular_obj {width:200px;}
+.css_fecha_ingreso_label { }
+.css_fecha_ingreso_line { }
+.css_fecha_ingreso_obj {width:180px;}
+.css_obligaciones_label { }
+.css_obligaciones_line { }
+.css_obligaciones_obj { }
+.css_tributos_label { }
+.css_tributos_line { }
+.css_tributos_obj { }
+.css_grupo_sanguineo_gs_label { }
+.css_grupo_sanguineo_gs_line {text-align:left;}
+.css_grupo_sanguineo_gs_obj {text-align:left;width:300px;}
+.css_lista_precios_label { }
+.css_lista_precios_line {text-align:left;}
+.css_lista_precios_obj {text-align:left;}

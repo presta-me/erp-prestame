@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+ingresar_traslado_detalle
+SIM
+form
+ingresar_traslado_detalle
+LigMd5

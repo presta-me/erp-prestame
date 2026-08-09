@@ -1,0 +1,7 @@
+control_gen_codigo_barras_mob.php
+gestion_erp
+control_gen_codigo_barras_mob
+NAO
+contr
+control_gen_codigo_barras
+LigMd5

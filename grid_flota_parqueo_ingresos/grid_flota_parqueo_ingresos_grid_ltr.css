@@ -1,0 +1,22 @@
+.css_id_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_id_grid_line {font-weight:bold;vertical-align: top;text-align: center;}
+.css_placa_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_placa_grid_line {vertical-align: top;text-align: center;}
+.css_tipo_vehiculo_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tipo_vehiculo_grid_line {vertical-align: top;text-align: center;}
+.css_marca_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_marca_grid_line {vertical-align: top;text-align: center;}
+.css_ingreso_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_ingreso_grid_line {vertical-align: top;text-align: center;}
+.css_salida_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_salida_grid_line {vertical-align: top;text-align: center;}
+.css_tiempo_total_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tiempo_total_grid_line {vertical-align: top;text-align: center;}
+.css_codigo_bara_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_bara_grid_line {text-align: center;}
+.css_documento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_documento_grid_line {text-align: center;}
+.css_tirilla_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tirilla_grid_line {text-align: left;}
+.css_factura_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_factura_id_grid_line {vertical-align: top;text-align: right;}

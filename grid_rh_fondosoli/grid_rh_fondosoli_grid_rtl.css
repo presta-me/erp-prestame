@@ -1,0 +1,12 @@
+.css_operador_ini_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_operador_ini_grid_line {vertical-align: top;text-align: right;}
+.css_rango_inicial_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_rango_inicial_grid_line {vertical-align: top;text-align: center;}
+.css_operador_fin_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_operador_fin_grid_line {vertical-align: top;text-align: right;}
+.css_rango_final_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_rango_final_grid_line {vertical-align: top;text-align: center;}
+.css_porcentaje_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_porcentaje_grid_line {vertical-align: top;text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

@@ -1,0 +1,33 @@
+.css_nombre_afiliacion_label { }
+.css_nombre_afiliacion_line { }
+.css_nombre_afiliacion_obj { }
+.css_periodicidad_label { }
+.css_periodicidad_line { }
+.css_periodicidad_obj { }
+.css_planes_label { }
+.css_planes_line { }
+.css_planes_obj { }
+.css_plan_label { }
+.css_plan_line { }
+.css_plan_obj {width:300px;}
+.css_num_beneficiarion_label { }
+.css_num_beneficiarion_line { }
+.css_num_beneficiarion_obj {text-align:left;width:100px;}
+.css_valor_anual_label { }
+.css_valor_anual_line {vertical-align:middle;}
+.css_valor_anual_obj {text-align:right;width:100px;}
+.css_valor_mensual_label { }
+.css_valor_mensual_line {vertical-align:middle;}
+.css_valor_mensual_obj {text-align:right;width:100px;}
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj {width:300px;}
+.css_periodo_label { }
+.css_periodo_line { }
+.css_periodo_obj { }
+.css_btn_guardar_label { }
+.css_btn_guardar_line { }
+.css_btn_guardar_obj { }
+.css_texto_advertencia_label { }
+.css_texto_advertencia_line { }
+.css_texto_advertencia_obj { }

@@ -1,0 +1,60 @@
+.css_cod_label { }
+.css_cod_line { }
+.css_cod_obj {background-color:#DFDFDF;}
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {background-color:#DFDFDF;}
+.css_centrocosto_label { }
+.css_centrocosto_line {text-align:left;width:300px;}
+.css_centrocosto_obj {text-align:left;width:300px;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_tipo_label { }
+.css_tipo_line {text-align:left;}
+.css_tipo_obj {text-align:left;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj {width:120px;}
+.css_inv_ot_label { }
+.css_inv_ot_line {text-align:left;}
+.css_inv_ot_obj {text-align:left;}
+.css_orden_servicio_label { }
+.css_orden_servicio_line {text-align:left;}
+.css_orden_servicio_obj {text-align:left;width:300px;}
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_colaborador_label { }
+.css_colaborador_line {text-align:left;}
+.css_colaborador_obj {text-align:left;}
+.css_solicitud_mat_id_label { }
+.css_solicitud_mat_id_line {text-align:left;}
+.css_solicitud_mat_id_obj {text-align:left;}
+.css_apu_ot_label { }
+.css_apu_ot_line { }
+.css_apu_ot_obj {width:200px;}
+.css_boton_insertar_label { }
+.css_boton_insertar_line { }
+.css_boton_insertar_obj { }
+.css_cant_virtual_label { }
+.css_cant_virtual_line { }
+.css_cant_virtual_obj { }
+.css_detall_label { }
+.css_detall_line { }
+.css_detall_obj { }
+.css_fecha_entrega_virtual_label { }
+.css_fecha_entrega_virtual_line { }
+.css_fecha_entrega_virtual_obj { }
+.css_obser_label { }
+.css_obser_line { }
+.css_obser_obj {width:360px;}
+.css_prod_virtual_label { }
+.css_prod_virtual_line { }
+.css_prod_virtual_obj { }
+.css_unidad_virtual_label { }
+.css_unidad_virtual_line { }
+.css_unidad_virtual_obj { }

@@ -1,0 +1,75 @@
+.css_idcargo_label { }
+.css_idcargo_line {text-align:left;}
+.css_idcargo_obj {text-align:left;width:150px;}
+.css_idfuncion_label { }
+.css_idfuncion_line {text-align:left;}
+.css_idfuncion_obj {text-align:left;width:250px;}
+.css_tipo_label { }
+.css_tipo_line {text-align:left;}
+.css_tipo_obj {text-align:left;width:250px;}
+.css_clase_label { }
+.css_clase_line {text-align:left;}
+.css_clase_obj {text-align:left;width:250px;}
+.css_descripcion_label { }
+.css_descripcion_line {text-align:left;}
+.css_descripcion_obj {text-align:left;width:250px;}
+.css_rutina_label { }
+.css_rutina_line {text-align:left;}
+.css_rutina_obj {text-align:left;}
+.css_controles_label { }
+.css_controles_line {text-align:left;}
+.css_controles_obj {text-align:left;}
+.css_probabilidad_label { }
+.css_probabilidad_line {font-size:16px;font-weight:bold;text-align:left;}
+.css_probabilidad_obj {text-align:left;width:150px;}
+.css_valoracion_riesgo_label { }
+.css_valoracion_riesgo_line {font-size:16px;font-weight:bold;text-align:left;}
+.css_valoracion_riesgo_obj {text-align:left;}
+.css_clasificacion_tarea_label { }
+.css_clasificacion_tarea_line {font-size:16px;font-weight:bold;text-align:left;}
+.css_clasificacion_tarea_obj {text-align:left;}
+.css_detalle_control_label { }
+.css_detalle_control_line {text-align:left;}
+.css_detalle_control_obj {text-align:left;}
+.css_proceso_label { }
+.css_proceso_line { }
+.css_proceso_obj { }
+.css_area_label { }
+.css_area_line {text-align:left;}
+.css_area_obj {text-align:left;}
+.css_control_fuente_label { }
+.css_control_fuente_line { }
+.css_control_fuente_obj { }
+.css_control_medio_label { }
+.css_control_medio_line { }
+.css_control_medio_obj { }
+.css_control_persona_label { }
+.css_control_persona_line { }
+.css_control_persona_obj { }
+.css_nivel_deficiencia_label { }
+.css_nivel_deficiencia_line {text-align:left;}
+.css_nivel_deficiencia_obj {text-align:left;}
+.css_nivel_exposicion_label { }
+.css_nivel_exposicion_line {text-align:left;}
+.css_nivel_exposicion_obj {text-align:left;}
+.css_nivel_probabilidad_label { }
+.css_nivel_probabilidad_line {font-size:16px;font-weight:bold;text-align:left;}
+.css_nivel_probabilidad_obj {text-align:left;}
+.css_nivel_consecuencia_label { }
+.css_nivel_consecuencia_line {text-align:left;}
+.css_nivel_consecuencia_obj {text-align:left;}
+.css_nivel_riesgo_label { }
+.css_nivel_riesgo_line {text-align:left;}
+.css_nivel_riesgo_obj {text-align:left;}
+.css_num_expuestos_label { }
+.css_num_expuestos_line {text-align:left;}
+.css_num_expuestos_obj {text-align:left;}
+.css_peor_consec_label { }
+.css_peor_consec_line { }
+.css_peor_consec_obj { }
+.css_existencia_legal_label { }
+.css_existencia_legal_line {text-align:left;}
+.css_existencia_legal_obj {text-align:left;}
+.css_efectos_label { }
+.css_efectos_line { }
+.css_efectos_obj { }

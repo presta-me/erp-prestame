@@ -1,0 +1,26 @@
+.css_fecha_asignacion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_asignacion_grid_line {vertical-align: top;text-align: left;}
+.css_numero_contrato_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_numero_contrato_grid_line {vertical-align: top;text-align: left;}
+.css_tipo_contrato_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_contrato_grid_line {vertical-align: top;text-align: left;}
+.css_contratante_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_contratante_grid_line {vertical-align: top;text-align: left;}
+.css_sede_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_sede_grid_line {vertical-align: top;text-align: left;}
+.css_gestor_contrato_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_gestor_contrato_grid_line {vertical-align: top;text-align: left;}
+.css_titulo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_titulo_grid_line {vertical-align: top;text-align: left;}
+.css_objeto_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_objeto_grid_line {vertical-align: top;text-align: left;}
+.css_fecha_inicio_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_inicio_grid_line {vertical-align: top;text-align: left;}
+.css_fecha_final_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_final_grid_line {vertical-align: top;text-align: left;}
+.css_presupuesto_asignado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_presupuesto_asignado_grid_line {vertical-align: top;text-align: right;}
+.css_tiempo_entrega_mat_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_tiempo_entrega_mat_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

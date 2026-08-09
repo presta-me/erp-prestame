@@ -1,0 +1,24 @@
+.css_fecha_solicitud_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_fecha_solicitud_grid_line {text-align: center;}
+.css_transportadora_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_transportadora_grid_line {vertical-align: top;text-align: left;}
+.css_guia_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_guia_grid_line {vertical-align: top;text-align: left;}
+.css_num_unidades_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_num_unidades_grid_line {vertical-align: top;text-align: right;}
+.css_valor_flete_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_flete_grid_line {vertical-align: top;text-align: right;}
+.css_origen_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_origen_grid_line {text-align: left;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: left;}
+.css_tipo_mer_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_mer_grid_line {text-align: left;}
+.css_previo_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_previo_grid_line {text-align: center;}
+.css_id_recibido_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_recibido_grid_line {vertical-align: top;text-align: right;}
+.css_id_oc_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_oc_grid_line {vertical-align: top;text-align: right;}
+.css_numuni_esperado_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_numuni_esperado_grid_line {vertical-align: top;text-align: right;}

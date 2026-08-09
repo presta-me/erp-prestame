@@ -1,0 +1,132 @@
+.css_codigoempresa_label { }
+.css_codigoempresa_line {text-align:left;}
+.css_codigoempresa_obj {text-align:left;}
+.css_razonsocial_label { }
+.css_razonsocial_line { }
+.css_razonsocial_obj {width:300px;}
+.css_nomcomercial_label { }
+.css_nomcomercial_line { }
+.css_nomcomercial_obj {width:300px;}
+.css_replegal_label { }
+.css_replegal_line { }
+.css_replegal_obj {width:300px;}
+.css_direccion_label { }
+.css_direccion_line { }
+.css_direccion_obj {width:300px;}
+.css_municipio_label { }
+.css_municipio_line { }
+.css_municipio_obj {width:300px;}
+.css_departamento_label { }
+.css_departamento_line { }
+.css_departamento_obj {width:300px;}
+.css_telempresa_label { }
+.css_telempresa_line { }
+.css_telempresa_obj {text-align:left;width:300px;}
+.css_correo_label { }
+.css_correo_line { }
+.css_correo_obj {width:280px;}
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_pagina_label { }
+.css_pagina_line { }
+.css_pagina_obj {width:300px;}
+.css_logo_label { }
+.css_logo_line {text-align:center;}
+.css_logo_obj { }
+.css_nombrecompra_label { }
+.css_nombrecompra_line { }
+.css_nombrecompra_obj {width:300px;}
+.css_correocompras_label { }
+.css_correocompras_line { }
+.css_correocompras_obj {width:300px;}
+.css_movil_label { }
+.css_movil_line { }
+.css_movil_obj {width:300px;}
+.css_compras_consumo_label { }
+.css_compras_consumo_line { }
+.css_compras_consumo_obj {width:300px;}
+.css_correcomprasconsumo_label { }
+.css_correcomprasconsumo_line { }
+.css_correcomprasconsumo_obj {width:300px;}
+.css_vigencia_coti_label { }
+.css_vigencia_coti_line {text-align:left;}
+.css_vigencia_coti_obj {text-align:left;width:300px;}
+.css_id_matriz_label { }
+.css_id_matriz_line {text-align:left;}
+.css_id_matriz_obj {text-align:left;width:320px;}
+.css_vig_fact_credito_label { }
+.css_vig_fact_credito_line {text-align:left;}
+.css_vig_fact_credito_obj {text-align:left;width:300px;}
+.css_actividad_economica_label { }
+.css_actividad_economica_line {text-align:left;}
+.css_actividad_economica_obj {text-align:left;width:300px;}
+.css_anticipo_cree_label { }
+.css_anticipo_cree_line {text-align:left;}
+.css_anticipo_cree_obj {text-align:left;width:300px;}
+.css_retencion_cree_label { }
+.css_retencion_cree_line {text-align:left;}
+.css_retencion_cree_obj {text-align:left;width:300px;}
+.css_propina_label { }
+.css_propina_line {text-align:left;}
+.css_propina_obj {text-align:left;width:300px;}
+.css_redondear_label { }
+.css_redondear_line {text-align:left;}
+.css_redondear_obj {text-align:left;width:300px;}
+.css_pie_facturapdf_label { }
+.css_pie_facturapdf_line { }
+.css_pie_facturapdf_obj { }
+.css_pie_facturapos_label { }
+.css_pie_facturapos_line { }
+.css_pie_facturapos_obj { }
+.css_pie_cotizacion_label { }
+.css_pie_cotizacion_line { }
+.css_pie_cotizacion_obj { }
+.css_calculo_rent_label { }
+.css_calculo_rent_line {text-align:left;}
+.css_calculo_rent_obj {text-align:left;width:300px;}
+.css_traslado_sin_exi_label { }
+.css_traslado_sin_exi_line {text-align:left;}
+.css_traslado_sin_exi_obj {text-align:left;}
+.css_precio_notadebito_prov_label { }
+.css_precio_notadebito_prov_line {text-align:left;}
+.css_precio_notadebito_prov_obj {text-align:left;}
+.css_parametro_devolucion_label { }
+.css_parametro_devolucion_line {text-align:left;}
+.css_parametro_devolucion_obj {text-align:left;width:300px;}
+.css_param_inv_manual_label { }
+.css_param_inv_manual_line {text-align:left;}
+.css_param_inv_manual_obj {text-align:left;width:300px;}
+.css_refe_art_label { }
+.css_refe_art_line {text-align:left;}
+.css_refe_art_obj {text-align:left;width:300px;}
+.css_pvp_x_sede_label { }
+.css_pvp_x_sede_line {text-align:left;}
+.css_pvp_x_sede_obj {text-align:left;width:300px;}
+.css_resp_causacion1_label { }
+.css_resp_causacion1_line { }
+.css_resp_causacion1_obj { }
+.css_resp_causacion2_label { }
+.css_resp_causacion2_line { }
+.css_resp_causacion2_obj { }
+.css_lista_proveedor_label { }
+.css_lista_proveedor_line {text-align:left;}
+.css_lista_proveedor_obj {text-align:left;}
+.css_deo_elect_formato_pdf_label { }
+.css_deo_elect_formato_pdf_line {text-align:left;}
+.css_deo_elect_formato_pdf_obj {text-align:left;}
+.css_rentabilidad_con_impuestos_label { }
+.css_rentabilidad_con_impuestos_line {text-align:left;}
+.css_rentabilidad_con_impuestos_obj {text-align:left;}
+.css_inv_precio_venta_unico_label { }
+.css_inv_precio_venta_unico_line {text-align:left;}
+.css_inv_precio_venta_unico_obj {text-align:left;}
+.css_sol_bodegasal_label { }
+.css_sol_bodegasal_line {text-align:left;}
+.css_sol_bodegasal_obj {text-align:left;}
+.css_firma_salida_label { }
+.css_firma_salida_line {text-align:left;}
+.css_firma_salida_obj {text-align:left;}
+.css_cont_manual_label { }
+.css_cont_manual_line {text-align:left;}
+.css_cont_manual_obj {text-align:left;}

@@ -1,0 +1,25 @@
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_num_credito_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_num_credito_grid_line {vertical-align: top;text-align: right;}
+.css_ter_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_ter_grid_line {vertical-align: top;text-align: right;}
+.css_plazo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_plazo_grid_line {vertical-align: top;text-align: right;}
+.css_tipo_interes_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_interes_grid_line {vertical-align: top;text-align: right;}
+.css_saldo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_saldo_grid_line {vertical-align: top;text-align: right;}
+.css_saldo_tot_ger {text-align: right;}
+.css_document_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_document_grid_line {vertical-align: middle;text-align: center;}
+.css_movim_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_movim_grid_line {text-align: right;}
+.css_banco_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_banco_grid_line {vertical-align: top;text-align: right;}
+.css_ibr_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_ibr_grid_line {vertical-align: top;text-align: right;}
+.css_tasa_interes_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_tasa_interes_grid_line {vertical-align: top;text-align: right;}

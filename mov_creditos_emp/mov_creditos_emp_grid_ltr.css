@@ -1,0 +1,28 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_ter_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_ter_grid_line {vertical-align: top;text-align: left;}
+.css_id_cre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_id_cre_grid_line {vertical-align: top;text-align: left;}
+.css_tipo_mov_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_mov_grid_line {vertical-align: top;text-align: left;}
+.css_entrada_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_entrada_grid_line {text-align: right;}
+.css_entrada_tot_ger {text-align: right;}
+.css_cap_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cap_grid_line {text-align: right;}
+.css_cap_tot_ger {text-align: right;}
+.css_int_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_int_grid_line {text-align: right;}
+.css_int_tot_ger {text-align: right;}
+.css_salida_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_salida_grid_line {text-align: right;}
+.css_salida_tot_ger {text-align: right;}
+.css_doc_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_doc_grid_line {text-align: left;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_id_doc_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_doc_grid_line {vertical-align: top;text-align: right;}

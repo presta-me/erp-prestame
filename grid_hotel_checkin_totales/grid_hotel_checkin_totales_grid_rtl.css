@@ -1,0 +1,28 @@
+.css_tipo_detalle_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tipo_detalle_grid_line {font-weight:bold;vertical-align: top;text-align: center;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_articulo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_articulo_grid_line {vertical-align: top;text-align: right;}
+.css_cant_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cant_grid_line {vertical-align: top;text-align: right;}
+.css_precio_venta_factura_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_precio_venta_factura_grid_line {vertical-align: top;text-align: right;}
+.css_iva_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_iva_grid_line {vertical-align: top;text-align: right;}
+.css_total_no_fac_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_no_fac_grid_line {vertical-align: top;text-align: right;}
+.css_total_no_fac_tot_ger {text-align: right;}
+.css_total_fac_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_fac_grid_line {vertical-align: top;text-align: right;}
+.css_total_fac_tot_ger {text-align: right;}
+.css_estado_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_estado_grid_line {text-align: right;}
+.css_link_venta_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_link_venta_grid_line {text-align: right;}
+.css_cancel_venta_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_cancel_venta_grid_line {text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_idmaestro_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_idmaestro_grid_line {vertical-align: top;text-align: right;}

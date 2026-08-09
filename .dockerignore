@@ -1,0 +1,5 @@
+.git
+.DS_Store
+_lib/tmp/*
+_lib/file/cache/*
+*.log

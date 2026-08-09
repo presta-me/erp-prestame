@@ -1,0 +1,33 @@
+.css_id__label { }
+.css_id__line {text-align:left;}
+.css_id__obj {text-align:left;}
+.css_codigo_proveedor__label { }
+.css_codigo_proveedor__line { }
+.css_codigo_proveedor__obj {width:135px;}
+.css_codigo_proveedor_adicional__label { }
+.css_codigo_proveedor_adicional__line { }
+.css_codigo_proveedor_adicional__obj {width:135px;}
+.css_producto_nombre__label { }
+.css_producto_nombre__line { }
+.css_producto_nombre__obj {width:135px;}
+.css_cantidad__label { }
+.css_cantidad__line {text-align:left;}
+.css_cantidad__obj {text-align:left;width:50px;}
+.css_descuento__label { }
+.css_descuento__line {text-align:left;}
+.css_descuento__obj {text-align:left;width:50px;}
+.css_precio__label { }
+.css_precio__line {text-align:left;}
+.css_precio__obj {text-align:left;width:100px;}
+.css_precio_orden__label { }
+.css_precio_orden__line {text-align:left;}
+.css_precio_orden__obj {text-align:left;}
+.css_precio_diferencia__label { }
+.css_precio_diferencia__line {text-align:left;}
+.css_precio_diferencia__obj {text-align:left;}
+.css_articulo_id__label { }
+.css_articulo_id__line {text-align:left;}
+.css_articulo_id__obj {text-align:left;width:300px;}
+.css_msg_error__label { }
+.css_msg_error__line {color:#FF0000;font-weight:bold;}
+.css_msg_error__obj {color:#FF0000;font-weight:bold;width:135px;}

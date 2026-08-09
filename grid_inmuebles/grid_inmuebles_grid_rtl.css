@@ -1,0 +1,24 @@
+.css_id_inmuebles_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_inmuebles_grid_line {vertical-align: top;text-align: right;}
+.css_propietario_id_propietario_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_propietario_id_propietario_grid_line {vertical-align: top;text-align: right;}
+.css_fechaingreso_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fechaingreso_grid_line {vertical-align: top;text-align: center;}
+.css_propiedad_id_propiedad_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_propiedad_id_propiedad_grid_line {vertical-align: top;text-align: right;}
+.css_ubicacion_id_ubicacion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_ubicacion_id_ubicacion_grid_line {vertical-align: top;text-align: right;}
+.css_area_id_zona_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_area_id_zona_grid_line {vertical-align: top;text-align: right;}
+.css_direccion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_direccion_grid_line {vertical-align: top;text-align: right;}
+.css_operacion_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_operacion_grid_line {vertical-align: top;text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_admoninmueble_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_admoninmueble_grid_line {vertical-align: top;text-align: right;}
+.css_correo_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_correo_grid_line {text-align: center;}
+.css_empleados_id_empleado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_empleados_id_empleado_grid_line {vertical-align: top;text-align: right;}

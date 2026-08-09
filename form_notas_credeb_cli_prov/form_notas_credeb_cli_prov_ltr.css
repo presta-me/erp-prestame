@@ -1,0 +1,60 @@
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj {width:280px;}
+.css_tipo_libro_label { }
+.css_tipo_libro_line {text-align:left;}
+.css_tipo_libro_obj {text-align:left;width:300px;}
+.css_serial_label { }
+.css_serial_line { }
+.css_serial_obj { }
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj { }
+.css_total_debito_label { }
+.css_total_debito_line {text-align:left;}
+.css_total_debito_obj {text-align:left;}
+.css_total_credito_label { }
+.css_total_credito_line {text-align:left;}
+.css_total_credito_obj {text-align:left;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:300px;}
+.css_descripcion_label { }
+.css_descripcion_line { }
+.css_descripcion_obj { }
+.css_proveedorn_label { }
+.css_proveedorn_line { }
+.css_proveedorn_obj {width:300px;}
+.css_valor_nota_label { }
+.css_valor_nota_line {text-align:left;}
+.css_valor_nota_obj {text-align:left;width:300px;}
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;}
+.css_factura_compra_label { }
+.css_factura_compra_line { }
+.css_factura_compra_obj {width:300px;}
+.css_idcausacion_label { }
+.css_idcausacion_line { }
+.css_idcausacion_obj { }
+.css_movinota_label { }
+.css_movinota_line { }
+.css_movinota_obj { }
+.css_saldo_label { }
+.css_saldo_line {font-size:16px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_saldo_obj {text-align:left;}
+.css_saldo_factura_label { }
+.css_saldo_factura_line {font-size:16px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_saldo_factura_obj {text-align:left;}
+.css_detalle_label { }
+.css_detalle_line { }
+.css_detalle_obj { }

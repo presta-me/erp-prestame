@@ -1,0 +1,42 @@
+.css_codigo_proveedor_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_proveedor_grid_line {text-align: right;}
+.css_razon_social_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_razon_social_grid_line {text-align: right;}
+.css_tipo_identificacion_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_tipo_identificacion_grid_line {text-align: right;}
+.css_numero_identificacion_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_identificacion_grid_line {text-align: right;}
+.css_numero_factura_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_factura_grid_line {text-align: right;}
+.css_fecha_f_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_f_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_min_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_min_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_max_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_max_grid_line {vertical-align: top;text-align: center;}
+.css_codigo_eapb_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_codigo_eapb_grid_line {text-align: right;}
+.css_nombre_eapb_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_nombre_eapb_grid_line {text-align: right;}
+.css_numero_contrato_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_contrato_grid_line {text-align: right;}
+.css_plan_beneficios_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_plan_beneficios_grid_line {text-align: right;}
+.css_numero_poliza_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_numero_poliza_grid_line {text-align: right;}
+.css_valor_copago_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_copago_grid_line {text-align: right;}
+.css_valor_comision_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_comision_grid_line {text-align: right;}
+.css_valor_descuento_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_descuento_grid_line {text-align: right;}
+.css_valor_neto_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_valor_neto_grid_line {text-align: right;}
+.css_id_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_consulta_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_consulta_grid_line {vertical-align: top;text-align: right;}
+.css_control_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_control_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}

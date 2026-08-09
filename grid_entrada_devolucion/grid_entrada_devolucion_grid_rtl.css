@@ -1,0 +1,16 @@
+.css_fecha_creacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_creacion_grid_line {vertical-align: top;text-align: center;}
+.css_codigo_entrega_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_codigo_entrega_grid_line {vertical-align: top;text-align: right;}
+.css_subcentro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_solicitud_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_solicitud_id_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_envio_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_fecha_envio_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: center;}

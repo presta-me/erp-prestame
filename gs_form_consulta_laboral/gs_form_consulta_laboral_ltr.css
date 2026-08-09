@@ -1,0 +1,123 @@
+.css_fisicos_label { }
+.css_fisicos_line {width:300px;}
+.css_fisicos_obj {width:300px;}
+.css_observaciones_fisicos_label { }
+.css_observaciones_fisicos_line { }
+.css_observaciones_fisicos_obj {width:300px;}
+.css_biologicos_label { }
+.css_biologicos_line {width:300px;}
+.css_biologicos_obj {width:300px;}
+.css_observaciones_biologicos_label { }
+.css_observaciones_biologicos_line { }
+.css_observaciones_biologicos_obj {width:300px;}
+.css_biomecanicos_label { }
+.css_biomecanicos_line {width:300px;}
+.css_biomecanicos_obj {width:300px;}
+.css_observaciones_biomecanicos_label { }
+.css_observaciones_biomecanicos_line { }
+.css_observaciones_biomecanicos_obj {width:300px;}
+.css_quimicos_label { }
+.css_quimicos_line {width:300px;}
+.css_quimicos_obj {width:300px;}
+.css_observaciones_quimicos_label { }
+.css_observaciones_quimicos_line { }
+.css_observaciones_quimicos_obj {width:300px;}
+.css_psicosociales_label { }
+.css_psicosociales_line {width:300px;}
+.css_psicosociales_obj {width:300px;}
+.css_observaciones_psicosocial_label { }
+.css_observaciones_psicosocial_line { }
+.css_observaciones_psicosocial_obj {width:300px;}
+.css_epp_label { }
+.css_epp_line { }
+.css_epp_obj { }
+.css_epp_observaciones_label { }
+.css_epp_observaciones_line { }
+.css_epp_observaciones_obj { }
+.css_enf_laborales_label { }
+.css_enf_laborales_line {text-align:left;}
+.css_enf_laborales_obj {text-align:left;}
+.css_acc_laborales_label { }
+.css_acc_laborales_line {text-align:left;}
+.css_acc_laborales_obj {text-align:left;}
+.css_acci_atencion_label { }
+.css_acci_atencion_line { }
+.css_acci_atencion_obj {width:200px;}
+.css_acci_incap_label { }
+.css_acci_incap_line { }
+.css_acci_incap_obj {text-align:right;}
+.css_acci_parte_label { }
+.css_acci_parte_line { }
+.css_acci_parte_obj {width:200px;}
+.css_acti_cantidad_label { }
+.css_acti_cantidad_line { }
+.css_acti_cantidad_obj {text-align:right;}
+.css_acti_frecuencia_label { }
+.css_acti_frecuencia_line { }
+.css_acti_frecuencia_obj { }
+.css_acti_nombre_label { }
+.css_acti_nombre_line { }
+.css_acti_nombre_obj { }
+.css_acti_observaciones_label { }
+.css_acti_observaciones_line { }
+.css_acti_observaciones_obj {width:300px;}
+.css_boton_accidentes_label { }
+.css_boton_accidentes_line { }
+.css_boton_accidentes_obj { }
+.css_boton_actividad_label { }
+.css_boton_actividad_line { }
+.css_boton_actividad_obj { }
+.css_boton_enfermedades_label { }
+.css_boton_enfermedades_line { }
+.css_boton_enfermedades_obj { }
+.css_boton_habitos_label { }
+.css_boton_habitos_line { }
+.css_boton_habitos_obj { }
+.css_detalle_accidentes_label { }
+.css_detalle_accidentes_line { }
+.css_detalle_accidentes_obj { }
+.css_detalle_actividad_label { }
+.css_detalle_actividad_line { }
+.css_detalle_actividad_obj { }
+.css_detalle_enfermedades_label { }
+.css_detalle_enfermedades_line { }
+.css_detalle_enfermedades_obj { }
+.css_detalle_habitos_label { }
+.css_detalle_habitos_line { }
+.css_detalle_habitos_obj { }
+.css_enf_cod_label { }
+.css_enf_cod_line { }
+.css_enf_cod_obj { }
+.css_enf_descripcion_label { }
+.css_enf_descripcion_line { }
+.css_enf_descripcion_obj {text-align:left;width:300px;}
+.css_enf_fecha_label { }
+.css_enf_fecha_line { }
+.css_enf_fecha_obj { }
+.css_habi_cantidad_label { }
+.css_habi_cantidad_line { }
+.css_habi_cantidad_obj { }
+.css_habi_empresa_label { }
+.css_habi_empresa_line { }
+.css_habi_empresa_obj { }
+.css_habi_fecha_label { }
+.css_habi_fecha_line { }
+.css_habi_fecha_obj { }
+.css_habi_frecuencia_label { }
+.css_habi_frecuencia_line { }
+.css_habi_frecuencia_obj { }
+.css_habi_nombre_label { }
+.css_habi_nombre_line { }
+.css_habi_nombre_obj { }
+.css_habi_observaciones_label { }
+.css_habi_observaciones_line { }
+.css_habi_observaciones_obj {width:300px;}
+.css_habi_reportado_label { }
+.css_habi_reportado_line { }
+.css_habi_reportado_obj { }
+.css_habi_secuelas_label { }
+.css_habi_secuelas_line { }
+.css_habi_secuelas_obj {width:200px;}
+.css_habi_tipo_label { }
+.css_habi_tipo_line { }
+.css_habi_tipo_obj {width:200px;}

@@ -1,0 +1,18 @@
+.css_id_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: center;}
+.css_tipo_mantenimiento_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_tipo_mantenimiento_grid_line {text-align: center;}
+.css_fecha_creacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_creacion_grid_line {vertical-align: top;text-align: center;}
+.css_vehiculo_id_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_vehiculo_id_grid_line {vertical-align: top;text-align: center;}
+.css_falla_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_falla_id_grid_line {vertical-align: top;text-align: left;}
+.css_vehiculo_kilometraje_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_vehiculo_kilometraje_grid_line {vertical-align: top;text-align: right;}
+.css_total_orden_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_orden_grid_line {text-align: right;}
+.css_estado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: center;}
+.css_usuario_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: left;}

@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+serial_inventario
+SIM
+blank
+serial_inventario
+LigMd5

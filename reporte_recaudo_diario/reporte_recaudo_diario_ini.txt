@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+reporte_recaudo_diario
+SIM
+cons
+reporte_recaudo_diario
+LigMd5

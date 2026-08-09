@@ -1,0 +1,15 @@
+.css_descripcion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_descripcion_grid_line {vertical-align: top;text-align: right;}
+.css_unidad_medida_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_unidad_medida_grid_line {vertical-align: top;text-align: right;}
+.css_cant_inv_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_cant_inv_grid_line {text-align: center;}
+.css_cant_rec_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_cant_rec_grid_line {text-align: center;}
+.css_cantidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_cos_pro_label {text-align:;vertical-align:middle;font-weight:bold;}
+.css_cos_pro_grid_line {text-align: center;}
+.css_tot_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_tot_grid_line {vertical-align: top;text-align: right;}
+.css_tot_tot_ger {text-align: right;}

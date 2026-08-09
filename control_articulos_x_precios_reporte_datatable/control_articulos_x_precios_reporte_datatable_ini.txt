@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+control_articulos_x_precios_reporte_datatable
+NAO
+contr
+control_articulos_x_precios_reporte_datatable
+LigMd5

@@ -1,0 +1,36 @@
+.css_fecha__label { }
+.css_fecha__line {text-align:center;}
+.css_fecha__obj { }
+.css_origen_enfermedad__label {text-align:center;}
+.css_origen_enfermedad__line {text-align:left;}
+.css_origen_enfermedad__obj { }
+.css_lab_empresa__label {text-align:center;}
+.css_lab_empresa__line {text-align:left;}
+.css_lab_empresa__obj {text-align:left;width:200px;}
+.css_lab_cargo__label {text-align:center;}
+.css_lab_cargo__line { }
+.css_lab_cargo__obj {width:200px;}
+.css_dias_incapacidad__label {text-align:;}
+.css_dias_incapacidad__line {text-align:left;}
+.css_dias_incapacidad__obj {text-align:left;}
+.css_fecha_incap__label { }
+.css_fecha_incap__line { }
+.css_fecha_incap__obj { }
+.css_estado__label {text-align:;}
+.css_estado__line {text-align:left;}
+.css_estado__obj {text-align:left;}
+.css_id_portafolio__label {text-align:center;}
+.css_id_portafolio__line {text-align:left;}
+.css_id_portafolio__obj {text-align:left;}
+.css_convenio__label {text-align:center;}
+.css_convenio__line {text-align:left;}
+.css_convenio__obj {text-align:left;}
+.css_numero_autorizacion__label { }
+.css_numero_autorizacion__line { }
+.css_numero_autorizacion__obj { }
+.css_medico__label {text-align:center;}
+.css_medico__line { }
+.css_medico__obj { }
+.css_paciente__label {text-align:center;}
+.css_paciente__line { }
+.css_paciente__obj { }

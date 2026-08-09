@@ -1,0 +1,9 @@
+.css_fc_fecha_fact_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fc_fecha_fact_grid_line {vertical-align: top;text-align: center;}
+.css_fc_doc_factura_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fc_doc_factura_grid_line {font-weight:bold;vertical-align: top;text-align: center;}
+.css_fc_valor_neto_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_fc_valor_neto_grid_line {vertical-align: top;text-align: right;}
+.css_fc_valor_neto_tot_ger {text-align: right;}
+.css_documento_pdf_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_documento_pdf_grid_line {text-align: center;}

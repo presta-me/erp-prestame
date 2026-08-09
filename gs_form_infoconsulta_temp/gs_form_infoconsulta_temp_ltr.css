@@ -1,0 +1,78 @@
+.css_departamento_label { }
+.css_departamento_line {text-align:left;}
+.css_departamento_obj {text-align:left;width:300px;}
+.css_ciudad_label { }
+.css_ciudad_line {text-align:left;}
+.css_ciudad_obj {text-align:left;width:300px;}
+.css_nombre_ac_label { }
+.css_nombre_ac_line { }
+.css_nombre_ac_obj {width:300px;}
+.css_parentesco_ac_label { }
+.css_parentesco_ac_line { }
+.css_parentesco_ac_obj {width:300px;}
+.css_responsable_ac_label { }
+.css_responsable_ac_line {text-align:left;}
+.css_responsable_ac_obj {text-align:left;}
+.css_telefono_ac_label { }
+.css_telefono_ac_line { }
+.css_telefono_ac_obj {width:300px;}
+.css_finalidad_consulta_label { }
+.css_finalidad_consulta_line { }
+.css_finalidad_consulta_obj {width:300px;}
+.css_causa_externa_label { }
+.css_causa_externa_line { }
+.css_causa_externa_obj {width:300px;}
+.css_lab_tipo_consulta_label {font-weight:bold;}
+.css_lab_tipo_consulta_line {text-align:left;}
+.css_lab_tipo_consulta_obj {text-align:left;}
+.css_lab_aptitud_especifica_label {font-weight:bold;}
+.css_lab_aptitud_especifica_line { }
+.css_lab_aptitud_especifica_obj { }
+.css_lab_empresa_label {font-weight:normal;}
+.css_lab_empresa_line {text-align:left;}
+.css_lab_empresa_obj {text-align:left;width:300px;}
+.css_lab_cargo_label { }
+.css_lab_cargo_line { }
+.css_lab_cargo_obj {width:300px;}
+.css_lab_paraclinicos_label {font-weight:bold;}
+.css_lab_paraclinicos_line { }
+.css_lab_paraclinicos_obj { }
+.css_id_portafolio_label { }
+.css_id_portafolio_line {text-align:left;width:300px;}
+.css_id_portafolio_obj {text-align:left;width:300px;}
+.css_convenio_label { }
+.css_convenio_line {text-align:left;}
+.css_convenio_obj {text-align:left;width:600px;}
+.css_nombre_responsable_label { }
+.css_nombre_responsable_line { }
+.css_nombre_responsable_obj {width:300px;}
+.css_tel_responsable_label { }
+.css_tel_responsable_line { }
+.css_tel_responsable_obj {width:300px;}
+.css_parentesco_resp_label { }
+.css_parentesco_resp_line { }
+.css_parentesco_resp_obj {width:300px;}
+.css_tipo_usuario_label { }
+.css_tipo_usuario_line { }
+.css_tipo_usuario_obj {width:300px;}
+.css_numero_autorizacion_label { }
+.css_numero_autorizacion_line { }
+.css_numero_autorizacion_obj {width:300px;}
+.css_cobertura_plan_beneficios_label { }
+.css_cobertura_plan_beneficios_line {text-align:left;}
+.css_cobertura_plan_beneficios_obj {text-align:left;width:300px;}
+.css_numero_contrato_label { }
+.css_numero_contrato_line { }
+.css_numero_contrato_obj {width:300px;}
+.css_numero_poliza_label { }
+.css_numero_poliza_line { }
+.css_numero_poliza_obj {width:300px;}
+.css_modalidad_servicios_label { }
+.css_modalidad_servicios_line {width:300px;}
+.css_modalidad_servicios_obj {width:300px;}
+.css_grupo_servicios_label { }
+.css_grupo_servicios_line {width:300px;}
+.css_grupo_servicios_obj {width:300px;}
+.css_codigo_servicios_label { }
+.css_codigo_servicios_line {width:300px;}
+.css_codigo_servicios_obj {width:300px;}

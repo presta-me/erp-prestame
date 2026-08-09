@@ -1,0 +1,40 @@
+.css_pedido_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_pedido_grid_line {color:#3399FF;font-weight:bold;vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_destino_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_destino_grid_line {vertical-align: top;text-align: right;}
+.css_subcentro_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_fecha_limite_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_limite_grid_line {vertical-align: top;text-align: center;}
+.css_proveedorid_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_proveedorid_grid_line {vertical-align: top;text-align: right;}
+.css_fechaenviop_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fechaenviop_grid_line {vertical-align: top;text-align: center;}
+.css_fechaenbodega_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fechaenbodega_grid_line {vertical-align: top;text-align: center;}
+.css_fechacausa_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fechacausa_grid_line {vertical-align: top;text-align: center;}
+.css_usuario_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_total_tot_ger {text-align: right;}
+.css_total_recibido_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_recibido_grid_line {vertical-align: top;text-align: right;}
+.css_total_recibido_tot_ger {text-align: right;}
+.css_previo_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_previo_grid_line {text-align: center;}
+.css_items_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_items_grid_line {text-align: center;}
+.css_usuario_nocausa_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usuario_nocausa_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_nocausa_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_nocausa_grid_line {vertical-align: top;text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_ccostos_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_ccostos_grid_line {vertical-align: top;text-align: right;}

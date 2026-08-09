@@ -1,0 +1,16 @@
+.css_flota_taller_vehiculos_fecha_ingreso_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_flota_taller_vehiculos_fecha_ingreso_grid_line {vertical-align: top;text-align: center;}
+.css_orden_pedidos_detalle_articulo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_orden_pedidos_detalle_articulo_grid_line {vertical-align: top;text-align: right;}
+.css_orden_pedidos_detalle_cantidad_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_orden_pedidos_detalle_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_orden_pedidos_detalle_cantidad_sub_tot {text-align: right;}
+.css_orden_pedidos_detalle_cantidad_tot_ger {text-align: right;}
+.css_orden_pedidos_detalle_total_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_orden_pedidos_detalle_total_grid_line {vertical-align: top;text-align: right;}
+.css_orden_pedidos_detalle_total_sub_tot {text-align: right;}
+.css_orden_pedidos_detalle_total_tot_ger {text-align: right;}
+.css_flota_taller_vehiculos_placa_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_flota_taller_vehiculos_placa_grid_line {vertical-align: top;text-align: left;}
+.css_orden_pedidos_cliente_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_orden_pedidos_cliente_id_grid_line {vertical-align: top;text-align: right;}

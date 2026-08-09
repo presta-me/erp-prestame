@@ -1,0 +1,16 @@
+.css_fecha_hora_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_hora_grid_line {vertical-align: top;text-align: center;}
+.css_clie_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_clie_grid_line {vertical-align: top;text-align: left;}
+.css_documento_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_documento_grid_line {vertical-align: top;text-align: right;}
+.css_id_bodeguero_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_bodeguero_grid_line {vertical-align: top;text-align: right;}
+.css_id_cajero_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_cajero_grid_line {vertical-align: top;text-align: right;}
+.css_observacion_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_observacion_grid_line {vertical-align: top;text-align: left;}
+.css_estado_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: right;}
+.css_id_pack_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_pack_grid_line {vertical-align: top;text-align: right;}

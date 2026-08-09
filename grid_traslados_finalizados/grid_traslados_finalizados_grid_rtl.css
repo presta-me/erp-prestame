@@ -1,0 +1,14 @@
+.css_fecha_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_centro_destino_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_centro_destino_grid_line {vertical-align: top;text-align: right;}
+.css_id_traslado_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_id_traslado_grid_line {vertical-align: top;text-align: right;}
+.css_id_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_centro_origen_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_centro_origen_grid_line {vertical-align: top;text-align: right;}
+.css_usuario_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_usuario_grid_line {vertical-align: top;text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}

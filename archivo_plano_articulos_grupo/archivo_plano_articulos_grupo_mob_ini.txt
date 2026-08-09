@@ -1,0 +1,7 @@
+archivo_plano_articulos_grupo_mob.php
+gestion_erp
+archivo_plano_articulos_grupo_mob
+NAO
+contr
+archivo_plano_articulos_grupo
+LigMd5

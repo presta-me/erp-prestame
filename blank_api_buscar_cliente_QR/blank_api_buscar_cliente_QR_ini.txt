@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+blank_api_buscar_cliente_QR
+NAO
+blank
+blank_api_buscar_cliente_QR
+LigMd5

@@ -1,0 +1,1 @@
+control_indicadores_inventario

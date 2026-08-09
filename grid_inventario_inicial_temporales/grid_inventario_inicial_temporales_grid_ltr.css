@@ -1,0 +1,29 @@
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_refe_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_refe_grid_line {vertical-align: top;text-align: left;}
+.css_articulo_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_articulo_grid_line {vertical-align: top;text-align: left;}
+.css_cantidad_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_cantidad_tot_ger {text-align: right;}
+.css_valor_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_grid_line {vertical-align: top;text-align: right;}
+.css_valor_niif_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_niif_grid_line {vertical-align: top;text-align: right;}
+.css_centro_costo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_centro_costo_grid_line {vertical-align: top;text-align: right;}
+.css_linea_negocio_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_linea_negocio_grid_line {vertical-align: top;text-align: left;}
+.css_lote_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_lote_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_vence_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_vence_grid_line {vertical-align: top;text-align: center;}
+.css_serie_numero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_serie_numero_grid_line {vertical-align: top;text-align: left;}
+.css_codigo_barra_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_codigo_barra_grid_line {vertical-align: top;text-align: left;}
+.css_atributo_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_atributo_nombre_grid_line {vertical-align: top;text-align: left;}
+.css_id_t_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_t_grid_line {vertical-align: top;text-align: right;}

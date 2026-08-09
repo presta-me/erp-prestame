@@ -1,0 +1,90 @@
+.css_id_label {font-size:24px;color:#0000FF;font-weight:bold;text-align:left;}
+.css_id_line {font-size:24px;color:#0033FF;font-weight:bold;text-align:left;}
+.css_id_obj {text-align:left;}
+.css_cliente_id_label { }
+.css_cliente_id_line {text-align:left;}
+.css_cliente_id_obj {text-align:left;width:265px;}
+.css_cantidad_noches_label { }
+.css_cantidad_noches_line {text-align:left;}
+.css_cantidad_noches_obj {background-color:#DFDFDF;width:300px;}
+.css_en_grupos_label { }
+.css_en_grupos_line {text-align:left;}
+.css_en_grupos_obj {text-align:left;width:300px;}
+.css_observaciones_label { }
+.css_observaciones_line { }
+.css_observaciones_obj {width:684px;}
+.css_cant_adultos_label { }
+.css_cant_adultos_line {text-align:left;}
+.css_cant_adultos_obj {text-align:left;width:300px;}
+.css_cant_ninnos_label { }
+.css_cant_ninnos_line {text-align:left;}
+.css_cant_ninnos_obj {text-align:left;width:300px;}
+.css_sc_field_0_label { }
+.css_sc_field_0_line { }
+.css_sc_field_0_obj { }
+.css_direccion_label { }
+.css_direccion_line { }
+.css_direccion_obj {width:300px;}
+.css_dt_habitaciones_label { }
+.css_dt_habitaciones_line { }
+.css_dt_habitaciones_obj { }
+.css_email_label { }
+.css_email_line { }
+.css_email_obj {width:300px;}
+.css_fecha_hora_label { }
+.css_fecha_hora_line { }
+.css_fecha_hora_obj {width:300px;}
+.css_habi_principal_label { }
+.css_habi_principal_line { }
+.css_habi_principal_obj {width:400px;}
+.css_hb_boton_insertar_label { }
+.css_hb_boton_insertar_line { }
+.css_hb_boton_insertar_obj { }
+.css_hb_es_principal_label { }
+.css_hb_es_principal_line { }
+.css_hb_es_principal_obj { }
+.css_hb_habitacion_label { }
+.css_hb_habitacion_line { }
+.css_hb_habitacion_obj {width:320px;}
+.css_hb_tarifa_label { }
+.css_hb_tarifa_line { }
+.css_hb_tarifa_obj {width:320px;}
+.css_nombre_label { }
+.css_nombre_line { }
+.css_nombre_obj {width:300px;}
+.css_tarifa_habitacion_label { }
+.css_tarifa_habitacion_line { }
+.css_tarifa_habitacion_obj {width:320px;}
+.css_telefono_label { }
+.css_telefono_line { }
+.css_telefono_obj {width:300px;}
+.css_ant_fecha_label { }
+.css_ant_fecha_line { }
+.css_ant_fecha_obj { }
+.css_ant_tipo_ingreso_label { }
+.css_ant_tipo_ingreso_line { }
+.css_ant_tipo_ingreso_obj { }
+.css_ant_valor_label { }
+.css_ant_valor_line { }
+.css_ant_valor_obj {text-align:right;}
+.css_ant_medio_pago_efect_label { }
+.css_ant_medio_pago_efect_line { }
+.css_ant_medio_pago_efect_obj { }
+.css_ant_medio_pago_banco_label { }
+.css_ant_medio_pago_banco_line { }
+.css_ant_medio_pago_banco_obj { }
+.css_ant_operador_label { }
+.css_ant_operador_line { }
+.css_ant_operador_obj { }
+.css_ant_recibo_label { }
+.css_ant_recibo_line { }
+.css_ant_recibo_obj {width:280px;}
+.css_ant_cuenta_banco_label { }
+.css_ant_cuenta_banco_line { }
+.css_ant_cuenta_banco_obj { }
+.css_btn_insertar_anticipo_label { }
+.css_btn_insertar_anticipo_line { }
+.css_btn_insertar_anticipo_obj { }
+.css_ant_detalle_label { }
+.css_ant_detalle_line { }
+.css_ant_detalle_obj { }

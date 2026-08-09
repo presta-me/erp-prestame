@@ -1,0 +1,24 @@
+.css_fecha_envio_label { }
+.css_fecha_envio_line { }
+.css_fecha_envio_obj { }
+.css_transportadora_label { }
+.css_transportadora_line {text-align:left;}
+.css_transportadora_obj {text-align:left;}
+.css_guia_label { }
+.css_guia_line { }
+.css_guia_obj { }
+.css_num_cajas_label { }
+.css_num_cajas_line {text-align:left;}
+.css_num_cajas_obj {text-align:left;}
+.css_idsoltraslado_label { }
+.css_idsoltraslado_line {text-align:left;}
+.css_idsoltraslado_obj {text-align:left;}
+.css_tipo_envio_label { }
+.css_tipo_envio_line {text-align:left;}
+.css_tipo_envio_obj {text-align:left;}
+.css_sede_destino_label { }
+.css_sede_destino_line {text-align:left;}
+.css_sede_destino_obj {text-align:left;}
+.css_proveedor_label { }
+.css_proveedor_line {text-align:left;}
+.css_proveedor_obj {text-align:left;}

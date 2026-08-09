@@ -1,0 +1,18 @@
+.css_serial_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_serial_grid_line {vertical-align: top;text-align: left;}
+.css_fecha_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_subcentro_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_subcentro_grid_line {vertical-align: top;text-align: left;}
+.css_tipo_egreso_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tipo_egreso_grid_line {vertical-align: top;text-align: left;}
+.css_total_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: left;}
+.css_document_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_document_grid_line {text-align: left;}
+.css_anular_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anular_grid_line {text-align: left;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}

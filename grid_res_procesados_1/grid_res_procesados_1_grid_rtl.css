@@ -1,0 +1,11 @@
+.css_nombre_producto_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_nombre_producto_grid_line {vertical-align: top;text-align: right;}
+.css_cantidad_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_cantidad_grid_line {vertical-align: top;text-align: right;}
+.css_state_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_state_grid_line {text-align: right;}
+.css_id_procesado_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_procesado_grid_line {vertical-align: top;text-align: right;}
+.css_unidad_medida_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_unidad_medida_grid_line {vertical-align: top;text-align: right;}
+.css_ordenes_grid_line {text-align: center;}

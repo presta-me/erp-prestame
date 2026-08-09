@@ -1,0 +1,14 @@
+.css_descripcion_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_descripcion_grid_line {text-align: left;}
+.css_cuenta_asi_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cuenta_asi_grid_line {vertical-align: top;text-align: right;}
+.css_debito_asi_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_debito_asi_grid_line {vertical-align: top;text-align: right;}
+.css_debito_asi_tot_ger {text-align: right;}
+.css_credito_asi_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_credito_asi_grid_line {vertical-align: top;text-align: right;}
+.css_credito_asi_tot_ger {text-align: right;}
+.css_tercero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tercero_grid_line {vertical-align: top;text-align: left;}
+.css_idasiento_formulario_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_idasiento_formulario_grid_line {vertical-align: top;text-align: right;}

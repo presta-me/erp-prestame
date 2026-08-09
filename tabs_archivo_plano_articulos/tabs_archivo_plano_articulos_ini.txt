@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+tabs_archivo_plano_articulos
+NAO
+
+tabs_archivo_plano_articulos
+LigMd5

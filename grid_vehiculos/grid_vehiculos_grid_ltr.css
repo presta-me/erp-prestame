@@ -1,0 +1,18 @@
+.css_placa_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_placa_grid_line {vertical-align: top;text-align: left;}
+.css_marca_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_marca_grid_line {vertical-align: top;text-align: left;}
+.css_kilometraje_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_kilometraje_grid_line {vertical-align: top;text-align: right;}
+.css_empresa_subcentrocosto_id_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_empresa_subcentrocosto_id_grid_line {vertical-align: top;text-align: left;}
+.css_estado_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: left;}
+.css_id_vehiculo_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_vehiculo_grid_line {vertical-align: top;text-align: right;}
+.css_cilindraje_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_cilindraje_grid_line {vertical-align: top;text-align: right;}
+.css_modelo_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_modelo_grid_line {vertical-align: top;text-align: center;}
+.css_motor_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_motor_grid_line {vertical-align: top;text-align: left;}

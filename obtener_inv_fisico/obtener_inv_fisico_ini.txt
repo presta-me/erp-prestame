@@ -1,0 +1,7 @@
+index.php
+gestion_erp
+obtener_inv_fisico
+SIM
+blank
+obtener_inv_fisico
+LigMd5

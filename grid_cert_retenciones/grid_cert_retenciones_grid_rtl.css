@@ -1,0 +1,18 @@
+.css_fecha_asiento_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_asiento_grid_line {vertical-align: top;text-align: center;}
+.css_tercero_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_tercero_grid_line {vertical-align: top;text-align: right;}
+.css_certificado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_certificado_grid_line {vertical-align: middle;text-align: center;}
+.css_correo_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_correo_grid_line {text-align: center;}
+.css_id_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_id_grid_line {vertical-align: top;text-align: right;}
+.css_retencion_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_retencion_grid_line {vertical-align: top;text-align: right;}
+.css_valor_rete_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_valor_rete_grid_line {vertical-align: top;text-align: right;}
+.css_descripcion_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_descripcion_grid_line {vertical-align: top;text-align: right;}
+.css_bases_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_bases_grid_line {vertical-align: top;text-align: right;}

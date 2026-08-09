@@ -1,0 +1,22 @@
+.css_cod_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_cod_grid_line {vertical-align: top;text-align: right;}
+.css_ser_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_ser_grid_line {vertical-align: top;text-align: right;}
+.css_fecha_creacion_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_fecha_creacion_grid_line {vertical-align: top;text-align: center;}
+.css_habit_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_habit_grid_line {text-align: right;}
+.css_nombre_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_nombre_grid_line {vertical-align: top;text-align: right;}
+.css_total_label {text-align:right;vertical-align:middle;justify-content:right;font-weight:bold;}
+.css_total_grid_line {vertical-align: top;text-align: right;}
+.css_usu_label {text-align:left;vertical-align:middle;justify-content:left;font-weight:bold;}
+.css_usu_grid_line {vertical-align: top;text-align: right;}
+.css_anulacion_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_anulacion_grid_line {text-align: right;}
+.css_ticket_label {text-align:;vertical-align:middle;justify-content:;font-weight:bold;}
+.css_ticket_grid_line {text-align: right;}
+.css_estado_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_estado_grid_line {vertical-align: top;text-align: center;}
+.css_idpedido_label {text-align:center;vertical-align:middle;justify-content:center;font-weight:bold;}
+.css_idpedido_grid_line {vertical-align: top;text-align: center;}

@@ -1,0 +1,22 @@
+.css_fecha_label {text-align:center;vertical-align:middle;font-weight:bold;}
+.css_fecha_grid_line {vertical-align: top;text-align: center;}
+.css_articulo_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_articulo_grid_line {vertical-align: top;text-align: left;}
+.css_cant_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_cant_grid_line {vertical-align: top;text-align: left;}
+.css_cant_sub_tot {text-align: left;}
+.css_cant_tot_ger {text-align: left;}
+.css_neto_label {text-align:left;vertical-align:middle;font-weight:bold;}
+.css_neto_grid_line {vertical-align: top;text-align: left;}
+.css_neto_sub_tot {text-align: left;}
+.css_neto_tot_ger {text-align: left;}
+.css_idarticulo_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_idarticulo_grid_line {vertical-align: top;text-align: right;}
+.css_grupo_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_grupo_grid_line {vertical-align: top;text-align: right;}
+.css_subgrupo_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_subgrupo_grid_line {vertical-align: top;text-align: right;}
+.css_marca_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_marca_grid_line {vertical-align: top;text-align: right;}
+.css_id_factura_label {text-align:right;vertical-align:middle;font-weight:bold;}
+.css_id_factura_grid_line {vertical-align: top;text-align: right;}

@@ -1,0 +1,114 @@
+.css_cliente_label { }
+.css_cliente_line {text-align:left;}
+.css_cliente_obj {text-align:left;width:300px;}
+.css_usuario_label { }
+.css_usuario_line { }
+.css_usuario_obj { }
+.css_centro_costo_label { }
+.css_centro_costo_line {text-align:left;}
+.css_centro_costo_obj {text-align:left;}
+.css_fecha_label { }
+.css_fecha_line { }
+.css_fecha_obj { }
+.css_valor_label { }
+.css_valor_line {font-size:24px;background-color:#33CC66;font-weight:bold;text-align:left;}
+.css_valor_obj {text-align:left;}
+.css_descuento_label { }
+.css_descuento_line {font-weight:bold;text-align:left;}
+.css_descuento_obj {text-align:left;}
+.css_iva_label { }
+.css_iva_line {font-weight:bold;text-align:left;}
+.css_iva_obj {text-align:left;}
+.css_subtotal_label { }
+.css_subtotal_line {font-weight:bold;text-align:left;}
+.css_subtotal_obj {text-align:left;}
+.css_reteiva_label { }
+.css_reteiva_line {font-weight:bold;text-align:left;}
+.css_reteiva_obj {text-align:left;}
+.css_reteica_label { }
+.css_reteica_line {font-weight:bold;text-align:left;}
+.css_reteica_obj {text-align:left;}
+.css_retefuente_label { }
+.css_retefuente_line {font-weight:bold;text-align:left;}
+.css_retefuente_obj {text-align:left;}
+.css_v_letras_label {font-size:24px;font-weight:bold;}
+.css_v_letras_line {font-size:24px;font-weight:bold;text-decoration:underline;text-align:left;}
+.css_v_letras_obj {text-align:left;}
+.css_factura_label { }
+.css_factura_line {text-align:left;}
+.css_factura_obj {text-align:left;}
+.css_cantitems_label { }
+.css_cantitems_line {font-weight:bold;text-align:left;}
+.css_cantitems_obj {text-align:right;}
+.css_observacion_label { }
+.css_observacion_line { }
+.css_observacion_obj {width:300px;}
+.css_tipocuenta_label { }
+.css_tipocuenta_line {text-align:left;}
+.css_tipocuenta_obj {text-align:left;}
+.css_tipo_devolucion_venta_label { }
+.css_tipo_devolucion_venta_line {text-align:left;}
+.css_tipo_devolucion_venta_obj {text-align:left;width:260px;}
+.css_estado_label { }
+.css_estado_line {text-align:left;}
+.css_estado_obj {text-align:left;}
+.css_otros_dscto_excento_label { }
+.css_otros_dscto_excento_line {font-weight:bold;text-align:left;}
+.css_otros_dscto_excento_obj {text-align:left;}
+.css_descuento_pronto_label { }
+.css_descuento_pronto_line {text-align:left;}
+.css_descuento_pronto_obj {text-align:left;}
+.css_consecutivo_label { }
+.css_consecutivo_line { }
+.css_consecutivo_obj {background-color:#DFDFDF;width:300px;}
+.css_documento_factura_label { }
+.css_documento_factura_line { }
+.css_documento_factura_obj { }
+.css_subcentro_label { }
+.css_subcentro_line {text-align:left;}
+.css_subcentro_obj {text-align:left;width:260px;}
+.css_mov_dinamico_label { }
+.css_mov_dinamico_line { }
+.css_mov_dinamico_obj { }
+.css_prefijo_label { }
+.css_prefijo_line { }
+.css_prefijo_obj { }
+.css_mov_inventario_label { }
+.css_mov_inventario_line {text-align:left;}
+.css_mov_inventario_obj {text-align:left;}
+.css_cod_prov_label { }
+.css_cod_prov_line {text-align:left;}
+.css_cod_prov_obj {text-align:left;}
+.css_factura_compra_label { }
+.css_factura_compra_line { }
+.css_factura_compra_obj { }
+.css_impo_consumo_label { }
+.css_impo_consumo_line {font-weight:bold;text-align:left;}
+.css_impo_consumo_obj {text-align:left;}
+.css_impo_consumo2_label { }
+.css_impo_consumo2_line {font-weight:bold;text-align:left;}
+.css_impo_consumo2_obj {text-align:left;}
+.css_total_debito_label { }
+.css_total_debito_line {font-size:16px;color:#3366FF;font-weight:bold;text-align:left;}
+.css_total_debito_obj {text-align:left;}
+.css_total_credito_label { }
+.css_total_credito_line {font-size:16px;color:#3366FF;font-weight:bold;text-align:left;}
+.css_total_credito_obj {text-align:left;}
+.css_id_sucursal_label { }
+.css_id_sucursal_line {text-align:left;}
+.css_id_sucursal_obj {text-align:left;}
+.css_fecha_creacion_label { }
+.css_fecha_creacion_line { }
+.css_fecha_creacion_obj { }
+.css_egreso_auto_label { }
+.css_egreso_auto_line {text-align:left;}
+.css_egreso_auto_obj {text-align:left;}
+.css_nc_sin_factura_referencia_label { }
+.css_nc_sin_factura_referencia_line {text-align:left;}
+.css_nc_sin_factura_referencia_obj {text-align:left;}
+.css_detalle_producto_label { }
+.css_detalle_producto_line { }
+.css_detalle_producto_obj { }
+.css_ver_asiento_label { }
+.css_ver_asiento_line {font-size:13px;color:#333;font-weight:bold;text-align:left;}
+.css_ver_asiento_obj {text-align:left;}

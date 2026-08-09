@@ -1,0 +1,51 @@
+.css_nombes_label { }
+.css_nombes_line { }
+.css_nombes_obj { }
+.css_apellidos_label { }
+.css_apellidos_line { }
+.css_apellidos_obj { }
+.css_direccion_label { }
+.css_direccion_line { }
+.css_direccion_obj { }
+.css_telefono_celular_label { }
+.css_telefono_celular_line { }
+.css_telefono_celular_obj { }
+.css_hoja_de_vida_label { }
+.css_hoja_de_vida_line { }
+.css_hoja_de_vida_obj { }
+.css_tipo_documentos_label { }
+.css_tipo_documentos_line {text-align:left;}
+.css_tipo_documentos_obj {text-align:left;}
+.css_identificacion_label { }
+.css_identificacion_line {text-align:left;}
+.css_identificacion_obj {text-align:left;}
+.css_sexo_label { }
+.css_sexo_line {text-align:left;}
+.css_sexo_obj {text-align:left;}
+.css_nacionalidad_label { }
+.css_nacionalidad_line {text-align:left;}
+.css_nacionalidad_obj {text-align:left;}
+.css_fecha_nacimiento_label { }
+.css_fecha_nacimiento_line { }
+.css_fecha_nacimiento_obj { }
+.css_pais_nac_label { }
+.css_pais_nac_line {text-align:left;}
+.css_pais_nac_obj {text-align:left;}
+.css_dpt_o_provincia_nac_label { }
+.css_dpt_o_provincia_nac_line {text-align:left;}
+.css_dpt_o_provincia_nac_obj {text-align:left;}
+.css_municipio_nac_label { }
+.css_municipio_nac_line {text-align:left;}
+.css_municipio_nac_obj {text-align:left;}
+.css_pais_rec_label { }
+.css_pais_rec_line {text-align:left;}
+.css_pais_rec_obj {text-align:left;}
+.css_dpt_rec_label { }
+.css_dpt_rec_line {text-align:left;}
+.css_dpt_rec_obj {text-align:left;}
+.css_municipio_rec_label { }
+.css_municipio_rec_line {text-align:left;}
+.css_municipio_rec_obj {text-align:left;}
+.css_email_label { }
+.css_email_line { }
+.css_email_obj { }
