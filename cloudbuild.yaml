@@ -1,0 +1,102 @@
+options:
+  logging: CLOUD_LOGGING_ONLY
+  logStreamingOption: STREAM_ON
+
+substitutions:
+  _SERVICE_NAME: erp-prestame-service
+  _APP_PORT: "8080"
+  _SC_DB_PROFILE: conn_mysql
+  _SC_DB_HOST: "127.0.0.1"
+  _SC_DB_NAME: erp_lubriya
+  _SC_DB_USER: prestame_erp
+  _SC_DB_TYPE: pdo_mysql
+  _SC_DB_ENCODING: utf8mb4
+
+steps:
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'prepare-image-tag'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        echo -n "erp-prestame/${_SERVICE_NAME}:$SHORT_SHA" > /workspace/image_tag.txt
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-docker-image'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        IMAGE_TAG=$(cat /workspace/image_tag.txt)
+        echo "Building Docker image $$IMAGE_TAG"
+        docker build -t us-central1-docker.pkg.dev/$PROJECT_ID/$$IMAGE_TAG .
+
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'configure-docker-auth'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'push-image-to-artifact-registry'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        IMAGE_TAG=$(cat /workspace/image_tag.txt)
+        echo "Pushing $$IMAGE_TAG to Artifact Registry"
+        docker push us-central1-docker.pkg.dev/$PROJECT_ID/$$IMAGE_TAG
+
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'deploy-to-cloud-run'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        IMAGE_TAG=$(cat /workspace/image_tag.txt)
+        ENV_VARS="^#^TZ=America/Bogota#APP_ROOT=/var/www/prestame-erp#SC_DB_PROFILE=${_SC_DB_PROFILE}#SC_DB_HOST=${_SC_DB_HOST}#SC_DB_NAME=${_SC_DB_NAME}#SC_DB_USER=${_SC_DB_USER}#SC_DB_TYPE=${_SC_DB_TYPE}#SC_DB_ENCODING=${_SC_DB_ENCODING}"
+        SECRET_VARS="SC_DB_PASSWORD=SC_DB_PASSWORD:latest"
+        echo "Deploying $$IMAGE_TAG to Cloud Run"
+        gcloud run deploy ${_SERVICE_NAME} \
+         --image us-central1-docker.pkg.dev/$PROJECT_ID/$$IMAGE_TAG \
+         --port ${_APP_PORT} \
+         --update-env-vars "$$ENV_VARS" \
+         --update-secrets "$$SECRET_VARS" \
+         --region us-central1 \
+         --platform managed \
+         --no-allow-unauthenticated \
+         --ingress internal \
+         --min-instances 0 \
+         --max-instances 1 \
+         --memory 512Mi \
+         --cpu 1 \
+         --network default \
+         --subnet default \
+         --vpc-egress all-traffic
+
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'verify-cloud-run-env'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        echo "Cloud Run env names for latest revision:"
+        gcloud run services describe ${_SERVICE_NAME} \
+         --region us-central1 \
+         --format export | sed -n '/env:/,/resources:/p' | grep 'name:' || true
+        if gcloud run services describe ${_SERVICE_NAME} \
+          --region us-central1 \
+          --format export | sed -n '/env:/,/resources:/p' | grep -q 'name: SC_DB_HOST'; then
+          echo "Cloud Run env verification: SC_DB_HOST=[PRESENT]"
+        else
+          echo "Cloud Run env verification: SC_DB_HOST=[MISSING]"
+          exit 1
+        fi
