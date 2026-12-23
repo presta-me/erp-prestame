@@ -5,7 +5,6 @@ options:
 substitutions:
   _SERVICE_NAME: lubriya-erp-service
   _APP_PORT: "8080"
-  _CLOUDSQL_INSTANCE: ""
 
 steps:
   - name: 'gcr.io/cloud-builders/gcloud'
@@ -61,6 +60,7 @@ steps:
         CLOUDSQL_ARGS=()
         if [ -n "${_CLOUDSQL_INSTANCE}" ]; then
           CLOUDSQL_ARGS=(--add-cloudsql-instances "${_CLOUDSQL_INSTANCE}")
+          ENV_VARS="$$ENV_VARS#CLOUDSQL_SOCKET=/cloudsql/${_CLOUDSQL_INSTANCE}"
         fi
         echo "Deploying $$IMAGE_TAG to Cloud Run"
         gcloud run deploy ${_SERVICE_NAME} \
@@ -78,7 +78,7 @@ steps:
          --cpu 1 \
          --network default \
          --subnet default \
-         --vpc-egress all-traffic \
+         --vpc-egress private-ranges-only \
          "$${CLOUDSQL_ARGS[@]}"
 
   - name: 'gcr.io/cloud-builders/gcloud'
