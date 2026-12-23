@@ -5,6 +5,7 @@ options:
 substitutions:
   _SERVICE_NAME: prestame-erp-service
   _APP_PORT: "8080"
+  _CLOUDSQL_INSTANCE: ""
 
 steps:
   - name: 'gcr.io/cloud-builders/gcloud'
@@ -57,6 +58,10 @@ steps:
         IMAGE_TAG=$(cat /workspace/image_tag.txt)
         ENV_VARS="^#^TZ=America/Bogota#APP_ROOT=/var/www/prestame-erp#SC_DB_PROFILE=${_SC_DB_PROFILE}#SC_DB_HOST=${_SC_DB_HOST}#SC_DB_NAME=${_SC_DB_NAME}#SC_DB_USER=${_SC_DB_USER}#SC_DB_TYPE=${_SC_DB_TYPE}#SC_DB_ENCODING=${_SC_DB_ENCODING}"
         SECRET_VARS="SC_DB_PASSWORD=SC_DB_PASSWORD:latest"
+        CLOUDSQL_ARGS=()
+        if [ -n "${_CLOUDSQL_INSTANCE}" ]; then
+          CLOUDSQL_ARGS=(--add-cloudsql-instances "${_CLOUDSQL_INSTANCE}")
+        fi
         echo "Deploying $$IMAGE_TAG to Cloud Run"
         gcloud run deploy ${_SERVICE_NAME} \
          --image us-central1-docker.pkg.dev/$PROJECT_ID/$$IMAGE_TAG \
@@ -65,14 +70,16 @@ steps:
          --update-secrets "$$SECRET_VARS" \
          --region us-central1 \
          --platform managed \
-         --ingress internal \
+         --allow-unauthenticated \
+         --ingress all \
          --min-instances 0 \
          --max-instances 1 \
          --memory 512Mi \
          --cpu 1 \
          --network default \
          --subnet default \
-         --vpc-egress all-traffic
+         --vpc-egress all-traffic \
+         "$${CLOUDSQL_ARGS[@]}"
 
   - name: 'gcr.io/cloud-builders/gcloud'
     id: 'verify-cloud-run-env'
