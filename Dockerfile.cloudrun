@@ -31,18 +31,18 @@ RUN sed -i '/ bullseye-security /s|http://deb.debian.org/debian-security|https:/
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-COPY docker/php.ini /usr/local/etc/php/conf.d/prestame-erp.ini
+COPY docker/php.ini /usr/local/etc/php/conf.d/lubriya-erp.ini
 COPY docker/configure-scriptcase.php /usr/local/bin/configure-scriptcase.php
-COPY docker/entrypoint.sh /usr/local/bin/prestame-erp-entrypoint
+COPY docker/entrypoint.sh /usr/local/bin/lubriya-erp-entrypoint
 COPY docker/cloudrun-nginx.conf /etc/nginx/conf.d/default.conf
-COPY docker/cloudrun-supervisord.conf /etc/supervisor/conf.d/prestame-erp.conf
+COPY docker/cloudrun-supervisord.conf /etc/supervisor/conf.d/lubriya-erp.conf
 
-RUN chmod +x /usr/local/bin/prestame-erp-entrypoint \
+RUN chmod +x /usr/local/bin/lubriya-erp-entrypoint \
     && rm -f /etc/nginx/sites-enabled/default
 
-WORKDIR /var/www/prestame-erp
+WORKDIR /var/www/lubriya-erp
 
-COPY . /var/www/prestame-erp
+COPY . /var/www/lubriya-erp
 
 RUN mkdir -p _lib/tmp _lib/file/cache _lib/file/doc _lib/file/img /run/nginx /var/log/supervisor \
     && chown -R www-data:www-data _lib/tmp _lib/file \
@@ -50,5 +50,5 @@ RUN mkdir -p _lib/tmp _lib/file/cache _lib/file/doc _lib/file/img /run/nginx /va
 
 EXPOSE 8080
 
-ENTRYPOINT ["prestame-erp-entrypoint"]
-CMD ["supervisord", "-c", "/etc/supervisor/conf.d/prestame-erp.conf"]
+ENTRYPOINT ["lubriya-erp-entrypoint"]
+CMD ["supervisord", "-c", "/etc/supervisor/conf.d/lubriya-erp.conf"]

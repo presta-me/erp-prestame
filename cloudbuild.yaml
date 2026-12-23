@@ -3,7 +3,7 @@ options:
   logStreamingOption: STREAM_ON
 
 substitutions:
-  _SERVICE_NAME: prestame-erp-service
+  _SERVICE_NAME: lubriya-erp-service
   _APP_PORT: "8080"
   _CLOUDSQL_INSTANCE: ""
 
@@ -15,7 +15,7 @@ steps:
       - '-c'
       - |
         set -euo pipefail
-        echo -n "prestame-erp/${_SERVICE_NAME}:$SHORT_SHA" > /workspace/image_tag.txt
+        echo -n "lubriya-erp/${_SERVICE_NAME}:$SHORT_SHA" > /workspace/image_tag.txt
 
   - name: 'gcr.io/cloud-builders/docker'
     id: 'build-docker-image'
@@ -56,7 +56,7 @@ steps:
       - |
         set -euo pipefail
         IMAGE_TAG=$(cat /workspace/image_tag.txt)
-        ENV_VARS="^#^TZ=America/Bogota#APP_ROOT=/var/www/prestame-erp#SC_DB_PROFILE=${_SC_DB_PROFILE}#SC_DB_HOST=${_SC_DB_HOST}#SC_DB_NAME=${_SC_DB_NAME}#SC_DB_USER=${_SC_DB_USER}#SC_DB_TYPE=${_SC_DB_TYPE}#SC_DB_ENCODING=${_SC_DB_ENCODING}"
+        ENV_VARS="^#^TZ=America/Bogota#APP_ROOT=/var/www/lubriya-erp#SC_DB_PROFILE=${_SC_DB_PROFILE}#SC_DB_HOST=${_SC_DB_HOST}#SC_DB_NAME=${_SC_DB_NAME}#SC_DB_USER=${_SC_DB_USER}#SC_DB_TYPE=${_SC_DB_TYPE}#SC_DB_ENCODING=${_SC_DB_ENCODING}"
         SECRET_VARS="SC_DB_PASSWORD=SC_DB_PASSWORD:latest"
         CLOUDSQL_ARGS=()
         if [ -n "${_CLOUDSQL_INSTANCE}" ]; then
